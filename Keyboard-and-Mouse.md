@@ -20,7 +20,7 @@
 | X | Pause tracking |
 | F / B | Frame forward / back (in semi-automatic mode, F *tracks* one frame forward) |
 | Shift+F / Shift+B | Jump forward / back by the *step* size (toolbar spinner) |
-| H | Pan tool — left-drag moves the view (middle-drag always pans) |
+| H | Pan tool — left-drag moves the view (middle-drag always pans). H or Esc ends it; so does picking Add (N) or Segment (S): only one of Pan / Add / Segment is on at a time |
 | + / − (or =) | Zoom the video in / out around the pointer |
 | Shift+ + / Shift+ − | Zoom the timeline's time axis (also Ctrl+wheel over it) |
 | ← / → (Shift: ±step) | Step frames |
@@ -30,7 +30,7 @@
 | Shift+C | Clear the frame cache and re-decode the current frame (failsafe for a stale/garbled picture) |
 | Shift+drag (timeline) | Select a frame window **and the lanes under the drag** — segment lane, point lanes, or both |
 | Delete | Clear the timeline selection (the lanes it covers decide: silhouettes, those points' tracks, or both) — or, with no selection, delete the selected point(s) |
-| Esc | In this order: leave the segment tool, cancel point placement (or a half-drawn region), cancel a half-marked event, clear the timeline selection, deselect the point |
+| Esc | In this order: leave the segment tool, cancel point placement (or a half-drawn region), leave the pan tool, cancel a half-marked event, clear the timeline selection, deselect the point |
 | Ctrl+Z | Undo the last tracking run or the last edit (a click, drag, Ctrl+click, Delete, Shift+X, a timeline clear) |
 | Ctrl+2 | Show only the working camera (hides the others and stops them decoding) |
 | Ctrl+1 | Show / hide the Segment & Points panel |
