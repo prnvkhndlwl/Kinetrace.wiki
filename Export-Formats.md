@@ -30,6 +30,21 @@ timeline colors red. If you marked events, CSV/TSV exports also write a
 `*_events.csv` sidecar (`name,start_frame,end_frame,note,author`, then one
 `note` row per frame note); the .mat embeds them directly.
 
+**Bringing tracks in from another program:** **File → Import → Tracks…**
+reads a DeepLabCut CSV (the one it writes when it analyses a video), a SLEAP
+CSV (SLEAP 1.x's analysis CSV, or any of sleap-io's layouts), a DLTdv / Argus
+xypts CSV (one camera or all of them) or another Kinetrace project's
+`tracks.csv` into the camera on screen. The format is recognised from the file
+itself; if no video is open, the program asks for it first. Points are matched
+by name (a new name becomes a new point), frames the file has no position for
+keep what they had, pixel conventions are converted (DLTdv counts from 1; the
+`_pointnames.csv` sidecar says when y counts from the bottom), DeepLabCut's
+likelihood and SLEAP's scores become the confidence, and SLEAP instances you
+labelled by hand arrive as hand-placed. The message afterwards says how many
+positions came in and how many were left out (outside the picture, or on frames
+the video does not have). One animal per video: multi-animal files are refused
+with the reason. Ctrl+Z undoes an import into one camera.
+
 **Continuing a point that left the frame:** when it comes back into view,
 select it in the right panel, press **N**, and click its new location (this
 continues the *same* point — no new point is created, because the selected
