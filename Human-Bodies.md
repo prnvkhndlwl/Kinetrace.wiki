@@ -7,7 +7,7 @@ skeleton template is needed.
 
 | Backend | Output | Availability |
 |---|---|---|
-| **SAM 3D Body** ([Meta, 11/2025](https://github.com/facebookresearch/sam-3d-body)) | metric **3D** joints on the 70-joint Momentum Human Rig from a *single* camera, plus the mesh — so the angles are true anatomical angles whichever way the subject faces | checkpoints are **gated** on Hugging Face and the inference code is a GitHub checkout; both are supplied locally, exactly like the gated SAM 3 weights |
+| **SAM 3D Body** ([Meta, 11/2025](https://github.com/facebookresearch/sam-3d-body)) | metric **3D** joints on the 70-joint Momentum Human Rig from a *single* camera, plus the mesh — so the angles are true anatomical angles whichever way the subject faces | checkpoints are **gated** on Hugging Face and the inference code is a GitHub checkout; both are supplied locally, exactly like the gated SAM 3 weights. **Needs an NVIDIA GPU** (Meta's code is CUDA-only): on a CPU-only PC or a Mac the dialog greys it out and says so |
 | **ViTPose base** (via `transformers`, ungated) | 17 COCO joints **in the image plane** | downloads 425 MB on first use; no new dependency, no gate to accept (Apache-2.0) |
 
 Supplying SAM 3D Body: request access at

@@ -17,6 +17,15 @@
 - Tracking speed is usually limited by video *decoding*, not the GPU
   (measured ≈40 fps at 1080p, ≈12–15 fps at 4K with refinement). A full 40k-frame
   4K pass is roughly an hour — pause/resume and autosave make that practical.
+- **Without an NVIDIA GPU** (a PC with no graphics card, or a Mac, which uses its
+  Metal GPU) everything runs, several times slower: AllTracker on the CPU
+  measured ~1.5 frames/s at 640×480 and ~1 frame/s on a full 4K frame, so a long
+  4K video is an overnight job. **SAM 3D Body is switched off** there (Meta's
+  code is CUDA-only; the Body dialog greys it out and offers the 2D model). On
+  computers with little memory AllTracker works on a smaller picture (the system
+  check names the size; a 4K full-frame window took 18 GB at the full size).
+  **Help → System Check…** lists, feature by feature, what this computer runs.
+- **Intel Macs** cannot run Kinetrace (PyTorch no longer builds for them).
 
 ---
 

@@ -1,56 +1,103 @@
+**In one sentence:** get the folder, double-click the launcher, wait once. The
+launcher sets up everything **inside the folder**, asks no questions, needs no
+Python or other software installed beforehand, and tells you at the end what
+your computer can run.
+
 **What you need**
 
 | | Windows 10 / 11 | Ubuntu 22.04 or newer | macOS 14 or newer |
 |---|---|---|---|
-| Computer | 64-bit PC | 64-bit PC (x86-64 or ARM) | a Mac with **Apple Silicon** (M1 or later); Intel Macs are not supported by PyTorch any more |
-| Python | 3.10 – 3.14 (3.12 recommended, from python.org) | the system `python3` (22.04 has 3.10, 24.04 has 3.12) plus `python3-venv` | 3.10 – 3.14 from python.org or Homebrew |
-| Graphics | an NVIDIA GPU with a recent driver (R580 or newer) is used automatically; without one, the CPU | the same | the Mac's own GPU (Metal) |
+| Computer | 64-bit PC (Intel / AMD) | 64-bit PC (x86-64 or ARM) | a Mac with **Apple Silicon** (M1 or later); Intel Macs are not supported by PyTorch any more |
+| Software | nothing — the launcher fetches a private Python if the PC has none | nothing — the same (a few system libraries for the window are installed by `apt` if missing; that step asks for your password) | nothing — the same |
+| Graphics | an NVIDIA GPU (driver 580 or newer) is used automatically; without one, the CPU | the same | the Mac's own GPU (Metal) |
+| Memory | 16 GB recommended (8 GB works; 4K videos are slower) | the same | the same |
 | Disk | about 5 GB for the environment, plus the models you use | the same | about 3 GB, plus models |
+| Internet | for the first run and the first use of each model; never afterwards | the same | the same |
 
-**Get the code**, with git (`git clone <this repository's URL>`) or GitHub's
-*Code → Download ZIP*, into a folder of your choice.
+**Get the code** with GitHub's *Code → Download ZIP* (unzip it anywhere you
+like — Documents, the Desktop, an external drive) or `git clone <this
+repository's URL>`.
 
-**Windows:** double-click `run.bat`.
+**Start it**
 
-**Ubuntu:** install the few system packages once, then start the launcher:
+- **Windows:** double-click `run.bat`. (If Windows shows *"Windows protected your
+  PC"*, click *More info → Run anyway*; it is a plain script you can open in
+  Notepad.)
+- **macOS:** double-click `Kinetrace.command`. The first time, macOS may say it
+  *cannot be opened because it is from an unidentified developer*: right-click
+  (or Control-click) the file, choose **Open**, and confirm once. (Or, in
+  Terminal, `./run.sh` in the folder.)
+- **Ubuntu:** open a terminal in the folder and run `./run.sh` (or double-click
+  `run.sh` in the file manager and choose *Run in Terminal*). If the window's
+  system libraries are missing, the launcher installs them with `apt` — the one
+  step that asks for your password.
 
-```bash
-sudo apt install python3 python3-venv libxcb-cursor0 libegl1 libxkbcommon-x11-0 libgl1
-```
+**What the first run does** (once; later launches start in seconds):
 
-```bash
-./run.sh
-```
+1. Looks for a usable Python 3.10 – 3.14 on the computer. If there is none — the
+   normal case on a fresh Windows PC or Mac — it downloads a private copy
+   (15–30 MB) into `.venv/base` inside the folder. Nothing is installed into
+   the operating system.
+2. Creates the private environment `.venv` and installs the packages into it:
+   up to about 4 GB, mostly PyTorch. `install.py` picks the PyTorch build for
+   the machine: the CUDA 13 build when an NVIDIA GPU is present, the CPU build
+   on a PC without one, the Metal build on a Mac.
+3. Fetches the code of AllTracker, the default point model (its 63 MB
+   checkpoint downloads on the first Track).
+4. Checks that everything imports and prints the **system check**: what was
+   found (graphics card, memory, PyTorch build) and, feature by feature, what
+   runs on this computer, what runs slower, and what is switched off.
 
-**macOS:** open *Terminal* in the folder and run `./run.sh`. (If macOS refuses
-to run it, `chmod +x run.sh` first.)
+If the download is interrupted, start the launcher again: it resumes where it
+stopped. If it fails twice, send the last lines of the window with your question.
 
-The **first run** creates a private Python environment in `.venv` inside the
-folder and installs everything into it — up to ~4 GB, mostly PyTorch — which
-takes a while; later launches start at once. `install.py` chooses the PyTorch
-build for the machine: the CUDA 13 build when an NVIDIA GPU is present, the
-CPU build on Linux without one, the standard build (Metal GPU) on a Mac. To
-force a choice, set `KINETRACE_TORCH=cuda`, `cpu` or `mps` before the first
-run (for example the CPU build on a PC whose NVIDIA driver is too old for CUDA
-13). If the download is interrupted, run the launcher again: it resumes.
+**Without a GPU** everything works; the models are several times slower (a 4K
+video takes hours rather than minutes) and **SAM 3D Body is switched off**,
+because Meta's code runs only on an NVIDIA card — the Body dialog greys it out
+and says so; the 2D model (ViTPose) is offered instead. For silhouettes, SAM 2.1
+base+ is the practical choice on a CPU. AllTracker works on a smaller picture on
+computers with little memory (the system check says which size). **The GPU is used whenever it is faster.** The first start times a small
+workload shaped like the models' inner loops on the GPU and on the CPU (a few
+seconds, remembered in `models/device_benchmark.json`), and the faster one does
+the work — on a normal machine the GPU wins by a wide margin, and a GPU that
+cannot run the workload (a broken driver) is simply not used. The status bar
+shows a coloured badge: green **● GPU** with the card's name, or amber **● CPU**
+(with "(… available)" when a GPU exists but lost the comparison). Hover over
+it for the measured times and what runs slower or is off here; while tracking,
+the speed readout also starts with GPU or CPU. **Help → System Check…** has the
+full report (with a **Copy** button for support requests). The same report
+prints from a terminal with `run.bat --check` / `./run.sh --check`, which also
+installs first if needed and never opens a window.
 
 **Models** are downloaded the first time a feature needs them, into `models/`
-inside the folder: the AllTracker point model (the default — the installer
-fetches its code, and its 63 MB checkpoint downloads on the first Track),
-CoTracker3 (~100 MB, only if you switch to it), SAM 2.1 for
-silhouettes (~620 MB), ViTPose + RT-DETR for human poses (~500 MB). **SAM 3**
-and **SAM 3D Body** are gated by Meta: request access on Hugging Face, then
-put the weights in `models/sam3` / `models/sam-3d-body-*` (the Settings dialog
-and the Body dialog say exactly what is missing). An internet connection is
-needed only for these first downloads.
+inside the folder: the AllTracker point model (63 MB on the first Track),
+CoTracker3 (~100 MB, only if you switch to it), SAM 2.1 for silhouettes
+(~620 MB), ViTPose + RT-DETR for human poses (~500 MB). **SAM 3** and **SAM 3D
+Body** are gated by Meta: request access on Hugging Face, then put the weights
+in `models/sam3` / `models/sam-3d-body-*` (the Settings dialog and the Body
+dialog say exactly what is missing). An internet connection is needed only for
+these first downloads.
 
 **Everything stays in the folder:** nothing is installed into the operating
-system, and deleting the folder removes Kinetrace completely. Kinetrace sends
+system, the folder can be moved or renamed (the launcher re-links its private
+Python), and deleting the folder removes Kinetrace completely. Kinetrace sends
 no usage data anywhere (Hugging Face telemetry is switched off); the only
-network traffic is the model downloads above.
+network traffic is the downloads above.
 
-The status bar always shows which device (CUDA GPU, Apple GPU or CPU) the app
-is using; on the CPU, tracking works but is several times slower.
+**Choices for experts** (environment variables, set before the first run or
+before starting):
+
+| Variable | Effect |
+|---|---|
+| `KINETRACE_TORCH=cuda` / `cpu` / `mps` | which PyTorch build `install.py` installs (e.g. the CPU build on a PC whose NVIDIA driver is too old for CUDA 13) |
+| `KINETRACE_DEVICE=cuda` / `mps` / `cpu` | which device the models run on at start (e.g. the CPU on a GPU machine, to test or to work around a driver problem) |
+| `KINETRACE_BOOTSTRAP_PYTHON=1` | the launcher ignores every Python on the computer and fetches its private copy (a broken system Python) |
+| `KINETRACE_ALLTRACKER_MAX_DIM=N` | AllTracker's working picture size (default 1024 on CUDA; memory-dependent elsewhere) |
+| `KINETRACE_DECODE`, `KINETRACE_CACHE_GB`, `KINETRACE_FFMPEG`, `KINETRACE_RECOVERY_DIR` | the video decoder backend, the frame-cache budget, an ffmpeg to use, where unsaved-work copies go |
+
+To install by hand (for example on a machine without the launchers): make a
+virtual environment with Python 3.10 – 3.14, then run `python install.py`
+inside it; `python install.py --force` reinstalls the packages.
 
 ---
 

@@ -44,7 +44,10 @@ The app therefore tracks the **animal as a whole** too:
   the default when its weights are in `models\sam3` (best masks, ~13 fps at 4K);
   SAM 2.1 base+ is the fast fallback (~27 fps). Robustness was chosen over speed
   by design. **Settings** (Ctrl+,) holds the same choice plus the Hugging Face
-  token and the mask opacity; the last menu entry opens it.
+  token and the mask opacity; the last menu entry opens it. Every model also
+  runs without a GPU (on the CPU, or a Mac's Metal GPU), several times slower —
+  there SAM 2.1 base+ is the practical choice, and **Help → System Check…** says
+  what this computer runs.
 
 A step-by-step guide for new users is in [docs/MANUAL.md](https://github.com/prnvkhndlwl/Kinetrace/blob/main/docs/MANUAL.md)
 (also in the app: **F1**).

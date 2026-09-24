@@ -1,15 +1,20 @@
 ```
-run.bat / run.sh        launchers (Windows / Linux + macOS; create .venv on first run)
-install.py              installs PyTorch for this machine, then requirements.txt
+run.bat / run.sh        launchers (Windows / Linux + macOS): fetch a private Python if the
+                        computer has none, create .venv, install, verify, start; --check = report only
+Kinetrace.command       macOS double-click launcher (opens Terminal and runs run.sh)
+install.py              installs PyTorch for this machine, then requirements.txt; verifies every
+                        import; writes .venv/kinetrace-install.json; prints the system check
 requirements.txt        the other dependencies
-kinetrace/          the application (calib.py / hull.py / view3d.py = the 3D layer)
+kinetrace/          the application (calib.py / hull.py / view3d.py = the 3D layer;
+                        device.py = which processor the models run on and what that switches off)
 docs/                   the user manual (also in the app, F1) and the developer handbook
 tests/                  verification suites and audit tools (tests/out/ is scratch)
 tools/                  developer tools (a decode benchmark)
 make_test_video.py      synthetic test videos with ground truth
 LICENSES/, THIRD_PARTY_LICENSES.md   licences of everything Kinetrace uses
 created on your computer (never in the repository):
-  .venv/                all Python dependencies
+  .venv/                all Python dependencies (.venv/base = the private Python, when the
+                        computer had none of its own)
   models/               the point, segmentation and body models
   skeletons/            your own skeleton templates (JSON)
 ```

@@ -22,7 +22,15 @@ camera timing and exports, undo and keyframes, the multi-camera, canvas and
 timeline behaviour (offscreen, no GPU, part of `--cpu`). The project file has
 `verify_projectfile.py` (exact round trips, files written by hand or on another
 operating system, speed budgets) and saving / unsaved-work recovery has
-`verify_recovery.py` (through the app, offscreen); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Two audit tools are
+`verify_recovery.py` (through the app, offscreen); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Portability has
+`verify_portable.py` (no GPU): the one device rule and the hardware report,
+SAM 3D Body greyed out without CUDA, `--check`, the installer's choices, the
+launchers' and CI's shared install marker and bootstrap URLs, and AllTracker
+tracking on the CPU. The GitHub workflow *Install check* (started by hand from
+the Actions tab) installs from scratch on Ubuntu 22.04 / 24.04, macOS 14 and
+Windows Server 2022 through the launchers' own `--check` mode — once with a
+Python on the machine and once with every Python hidden, so the launcher has
+to fetch its private copy — then runs the CPU suites. Two audit tools are
 not suites: `tests\audit_sweep.py` drives every enabled menu entry, hotkey and
 context-menu entry in every state offscreen and must end with 0 exceptions;
 `tests/audit_gui_real.py` drives the app with real mouse clicks and key
