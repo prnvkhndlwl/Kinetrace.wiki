@@ -6,6 +6,7 @@
 - [Several cameras & 3D](Cameras-and-3D)
 - [Human bodies](Human-Bodies)
 - [Export formats](Export-Formats)
+- [Working with other programs](Working-with-Other-Programs)
 - [Projects & autosave](Projects-and-Autosave)
 - [Keyboard & mouse](Keyboard-and-Mouse)
 - [Accuracy](Accuracy)

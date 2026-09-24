@@ -1,0 +1,89 @@
+Kinetrace can take over from another program at any stage, or hand its work
+on. Every conversion below is done by the program — pixel conventions (0- or
+1-based, y down or up), axis handedness, transposed MATLAB matrices — and the
+calibration files are checked against Kinetrace's own projection before they
+are written. The same conversions are in the menus and in a command-line
+converter for scripts.
+
+## In the app
+
+| You have | Menu | Kinetrace reads |
+|---|---|---|
+| 2D tracks | **File → Import → Tracks…** | DeepLabCut CSV (from analysing a video; single animal), SLEAP CSV (1.x analysis CSV, sleap-io's `sleap` / `instances` / `points` / `frames`; one track), DLTdv / Argus xypts (one camera or all; top-left or bottom-left, from the `_pointnames.csv` sidecar), a Kinetrace `tracks.csv`. Points are matched by name; frames the file has no position for keep yours |
+| a camera calibration | **File → Import → Calibration…** (also in the 3D menu) | Kinetrace `.kcal.json`, DLTdv / easyWand / Argus `dltCoefs.csv`, `easyWandData.mat`, a DLTdv8 project, **Anipose** `calibration.toml`, **OpenCV** `.yml` / `.json`, **MATLAB** `.mat` with a `cameras` struct, K + R/t JSON or text |
+| 3D points | **File → Import → 3D Points…** | Anipose `points_3d` CSV, DLTdv xyzpts, Kinetrace's xyz CSV — for the 3D view and the kinematics export |
+| camera offsets | **File → Import → Camera Offsets…** | CSV `camera, name, offset, rate` (matched by camera name) |
+| silhouettes | **File → Import → Silhouettes (mask images)…** | a folder of black / white masks named with their frame number (`mask_000012.png`), the size of the video |
+| a lens profile | 3D → Calibrate a Lens → *I already have a lens file…* (and the wand wizard's Cameras page) | Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, Argus profile lines |
+
+| You want | Menu | Kinetrace writes |
+|---|---|---|
+| the calibration for another program | **3D → Export Calibration…** (tick one or all) | `.kcal.json` + `dltCoefs.csv` (MATLAB pixels, for DLTdv / easyWand) + report; **Anipose** `calibration.toml`; **OpenCV** `.yml` / `.json` (K, distortion, R, t per camera); **MATLAB** `.mat` (MATLAB's fields — 1-based `K`, `IntrinsicMatrix`, `RotationMatrix` … — and OpenCV's); a **Blender** script that makes the cameras; lens profiles; `offsets.csv` |
+| 2D tracks | **File → Export Tracks…** (Ctrl+E) | wide CSV, DeepLabCut CSV, DLTdv8 xypts (one camera, or all cameras for 3D), sparse TSV, MATLAB |
+| 3D | Ctrl+E | Kinetrace xyz CSV, **Anipose** `points_3d` CSV, **DLTdv** xyzpts, 3D kinematics |
+| silhouettes | Ctrl+E | polygons per frame (JSON), one PNG mask per frame |
+
+Two things the calibration export tells you about when they happen:
+coefficients from easyWand or DLTdv usually describe a **mirrored**
+(left-handed) world, which K + R/t formats cannot hold, so the exported world
+is Kinetrace's mirrored in Z (and 3D points exported with it are mirrored the
+same way); and DLTdv's own lens correction is not an OpenCV model, so one is
+fitted to it and its largest error is named. Otherwise the exported cameras
+agree with Kinetrace's to about a thousandth of a pixel.
+
+## Using Kinetrace only for camera calibration
+
+1. Open one video per camera (File → Open Video, then ＋ Add video in the
+   CAMERAS panel), line the cameras up (3D → Sync Cameras), and calibrate
+   (3D → Calibrate a Lens for wide-angle cameras, then 3D → Calibrate Cameras
+   with a Wand).
+2. **3D → Export Calibration…** and tick the program you use next: Anipose's
+   `calibration.toml` goes in Anipose's calibration folder (rename it
+   `calibration.toml`); the OpenCV files load with `cv2.FileStorage`; the
+   MATLAB file with `load`; the Blender script runs in Blender's Scripting tab;
+   DLTdv8 and easyWand take the `dltCoefs.csv`.
+
+## The command-line converter
+
+For scripts and pipelines, with the environment's Python
+(`.venv\Scripts\python` on Windows, `.venv/bin/python` on Linux and macOS):
+
+```
+python -m kinetrace.convert info     FILE
+python -m kinetrace.convert check    FILE          # exit 0 clean, 1 warnings, 2 errors
+python -m kinetrace.convert calibration IN OUT [--to anipose|opencv-yaml|opencv-json|matlab|blender|dlt|kcal]
+                                             [--size WxH ...] [--pixels matlab|bottom-left|opencv]
+python -m kinetrace.convert tracks   IN OUT (--video V | --size WxH --frames N)
+                                             [--to dlc|dltdv|dltdv-bottomleft|wide|sparse|kinetrace]
+python -m kinetrace.convert points3d IN OUT [--to kinetrace|dltdv|anipose]
+python -m kinetrace.convert masks    PROJECT OUT [--camera NAME] [--to json|png]
+python -m kinetrace.convert offsets  PROJECT OUT
+python -m kinetrace.convert import   PROJECT --tracks FILE [--camera NAME] [--out NEW.kinetrace]
+python -m kinetrace.convert pack     FOLDER OUT.kinetrace
+```
+
+The output format follows `--to`, or else the output's name (`.toml`,
+`.yml`, `.mat`, `.kinetrace` …). A `dltCoefs.csv` records no picture sizes:
+give `--size` once for all cameras or once per camera. `import` writes the
+project back with the previous version kept as `.bak` (use `--out` for a new
+file); do not run it on a project that is open in Kinetrace.
+
+## The project file itself
+
+A `.kinetrace` project is a zip of CSV / JSON (and `.npy` for silhouettes
+and body poses), readable and writable without Kinetrace: every file and
+column is described in
+**[docs/FORMAT.md](https://github.com/prnvkhndlwl/Kinetrace/blob/main/docs/FORMAT.md)**,
+with a ten-line Python reader and a three-file project you can write by hand.
+
+## Pixel conventions at a glance
+
+| Program | first pixel | y |
+|---|---|---|
+| Kinetrace, OpenCV, DeepLabCut, SLEAP, Anipose | 0 (pixel centres on whole numbers) | down |
+| DLTdv8, easyWand, MATLAB | 1 | down |
+| older DLTdv, Argus Clicker | 1 | **up** from the bottom edge |
+
+---
+
+[← Export formats](Export-Formats) &nbsp;|&nbsp; [Home](Home) &nbsp;|&nbsp; [Projects & autosave →](Projects-and-Autosave)

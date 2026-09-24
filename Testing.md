@@ -22,7 +22,7 @@ camera timing and exports, undo and keyframes, the multi-camera, canvas and
 timeline behaviour (offscreen, no GPU, part of `--cpu`). The project file has
 `verify_projectfile.py` (exact round trips, files written by hand or on another
 operating system, speed budgets) and saving / unsaved-work recovery has
-`verify_recovery.py` (through the app, offscreen). Two audit tools are
+`verify_recovery.py` (through the app, offscreen); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Two audit tools are
 not suites: `tests\audit_sweep.py` drives every enabled menu entry, hotkey and
 context-menu entry in every state offscreen and must end with 0 exceptions;
 `tests/audit_gui_real.py` drives the app with real mouse clicks and key

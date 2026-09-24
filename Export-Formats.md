@@ -53,4 +53,4 @@ deselect first if you wanted a brand-new point instead.
 
 ---
 
-[← Human bodies](Human-Bodies) &nbsp;|&nbsp; [Home](Home) &nbsp;|&nbsp; [Projects & autosave →](Projects-and-Autosave)
+[← Human bodies](Human-Bodies) &nbsp;|&nbsp; [Home](Home) &nbsp;|&nbsp; [Working with other programs →](Working-with-Other-Programs)

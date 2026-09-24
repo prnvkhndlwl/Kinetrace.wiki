@@ -36,4 +36,4 @@
 
 ---
 
-[← Export formats](Export-Formats) &nbsp;|&nbsp; [Home](Home) &nbsp;|&nbsp; [Keyboard & mouse →](Keyboard-and-Mouse)
+[← Working with other programs](Working-with-Other-Programs) &nbsp;|&nbsp; [Home](Home) &nbsp;|&nbsp; [Keyboard & mouse →](Keyboard-and-Mouse)
