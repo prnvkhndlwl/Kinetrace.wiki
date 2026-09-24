@@ -38,9 +38,8 @@ and keep them in sync.
    tracks, silhouette and offset, and which one you were working in. Reopening a
    project reopens all the videos and asks you to locate any that moved. A
    camera whose video you cannot locate is left out of that session, and the
-   project file is then **not** overwritten (autosave goes next to the video and
-   Save asks for a new name), so reopening once the drive is back gives you
-   every camera again.
+   project file is then **not** overwritten (Save asks for a new name), so
+   reopening once the drive is back gives you every camera again.
 5. **Export for 3D**: choose **ALL CAMERAS — DLTdv8 xypts…** (Ctrl+E). It writes one
    file with `pt1_cam1_X, pt1_cam1_Y, pt1_cam2_X, …` columns, matching
    landmarks **by name** across cameras — the input DLTdv / Argus / a

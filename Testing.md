@@ -19,7 +19,10 @@ the synthetic test videos it needs first. Ball markers have
 `verify_balls.py` and the automatic re-track `verify_retrack.py` (both GPU);
 `verify_sweep_fixes.py` pins the fixes of the 2026-09-22 release sweep —
 camera timing and exports, undo and keyframes, the multi-camera, canvas and
-timeline behaviour (offscreen, no GPU, part of `--cpu`). Two audit tools are
+timeline behaviour (offscreen, no GPU, part of `--cpu`). The project file has
+`verify_projectfile.py` (exact round trips, files written by hand or on another
+operating system, speed budgets) and saving / unsaved-work recovery has
+`verify_recovery.py` (through the app, offscreen). Two audit tools are
 not suites: `tests\audit_sweep.py` drives every enabled menu entry, hotkey and
 context-menu entry in every state offscreen and must end with 0 exceptions;
 `tests/audit_gui_real.py` drives the app with real mouse clicks and key
