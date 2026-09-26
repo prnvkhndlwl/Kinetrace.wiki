@@ -4,8 +4,13 @@ and keep them in sync.
 1. Open the first camera's video as usual, then **＋ Add video** in the
    **CAMERAS** panel (top of the right dock) — pick one file or several at once.
    Each camera appears as its own view in a grid above the timeline, showing its
-   own tracked points and silhouette; a new camera gets the working camera's
-   skeleton, so the landmark names already match. Up to 15 cameras. Adding a
+   own tracked points and silhouette. **All cameras share one list of points**:
+   a point added in one camera appears (greyed, not placed yet) in every other
+   camera's POINTS list; select it there, click it on the video and track it.
+   Rename and delete act on every camera at once (one Ctrl+Z step), a skeleton
+   chosen in one camera is given to the others, and a camera added later gets the
+   whole list. Switching cameras keeps the selected point selected. Up to 15
+   cameras. Adding a
    camera to a calibrated project keeps the calibration, but 3D needs every
    camera calibrated: calibrate again with all of them, or remove the new one
    with its **×** to get 3D back.
@@ -48,8 +53,8 @@ and keep them in sync.
    through their offsets, and `NaN` fills every cell a camera has no data for.
    Pixels are DLTdv8's: top-left origin, first pixel = 1. The
    `*_pointnames.csv` sidecar names the points, the convention, the rows and
-   which video is cam1, cam2, …. Give the same landmark the same name in every
-   camera and it lines up. The ordinary 2D exports stay per camera and default
+   which video is cam1, cam2, …. The shared point list keeps the names equal in
+   every camera, so each landmark lines up. The ordinary 2D exports stay per camera and default
    to `<project>_<camera>_tracks.csv`, so one camera's files never overwrite
    another's.
 
@@ -114,8 +119,12 @@ carries its offset in its own frames.
    opens and follows the playhead, and a verdict comes with the numbers (GOOD /
    USABLE, with care / NOT TRUSTWORTHY, the worst landmark named). Where one
    camera disagrees with the others, a magenta band marks the stretch on that
-   camera's timeline lanes. **View → Epipolar guides from the other cameras**
-   draws the lines the selected landmark must lie on; right-click it → **Snap to
+   camera's timeline lanes. **Epipolar guides** (switched on whenever a
+   calibration is loaded or made; View → Epipolar guides from the other cameras)
+   draw, in every camera on screen, the line the selected landmark must lie on
+   given where the other cameras see it — place a point in camera 1 and camera 2
+   shows its line at once; with nothing selected, a click only draws where that
+   spot can be in the other cameras (Esc clears it); right-click it → **Snap to
    the other cameras' rays here** puts it there (one undo step); **3D →
    Re-track Disagreeing Stretches…** does that at the start of every magenta
    stretch, re-tracks it, reconstructs again and asks Keep / Undo with a
