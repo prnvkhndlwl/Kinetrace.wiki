@@ -66,7 +66,9 @@ The output format follows `--to`, or else the output's name (`.toml`,
 `.yml`, `.mat`, `.kinetrace` …). A `dltCoefs.csv` records no picture sizes:
 give `--size` once for all cameras or once per camera. `import` writes the
 project back with the previous version kept as `.bak` (use `--out` for a new
-file); do not run it on a project that is open in Kinetrace.
+file); do not run it on a project that is open in Kinetrace. New point names
+land in every camera's list, with data only in the camera imported into — the
+same shared list the app keeps.
 
 ## The project file itself
 
