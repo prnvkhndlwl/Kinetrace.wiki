@@ -14,9 +14,11 @@
 - **A damaged frame** stops tracking there ("Tracking stopped: frame N of the
   video could not be decoded") and keeps everything before it; scrubbing onto
   it shows a blank frame and says so (Shift+C retries).
-- Tracking speed is usually limited by video *decoding*, not the GPU
-  (measured ≈40 fps at 1080p, ≈12–15 fps at 4K with refinement). A full 40k-frame
-  4K pass is roughly an hour — pause/resume and autosave make that practical.
+- Tracking speed depends on the point model and the picture size (measured on
+  an NVIDIA GPU with refinement: ≈40 fps at 1080p with CoTracker3; at 4K ≈14 fps
+  with AllTracker, the default, and 32–42 fps with CoTracker3). A full 40k-frame
+  4K pass with AllTracker is roughly an hour — pause/resume and autosave make
+  that practical.
 - **Without an NVIDIA GPU** (a PC with no graphics card, or a Mac, which uses its
   Metal GPU) everything runs, several times slower: AllTracker on the CPU
   measured ~1.5 frames/s at 640×480 and ~1 frame/s on a full 4K frame, so a long
