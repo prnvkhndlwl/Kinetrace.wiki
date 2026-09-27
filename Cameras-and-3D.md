@@ -49,11 +49,15 @@ and keep them in sync.
    **＋ New point** above the POINTS list makes one with no position yet in every
    camera, ready to be clicked in each. **Track ▾ → Every camera** (or
    **Shift+T** once) tracks the selected points — or all — in each camera that has
-   them at this instant, ball markers included, one camera after another, each run
-   live on screen (the button reads "Track ▶ · 3 cams"; semi-automatic F steps a
-   frame in every camera; X stops it there; one Ctrl+Z undoes it in every camera;
-   a point lost in one camera does not stop the others, and the playhead ends
-   where it was lost).
+   them at this instant, ball markers included, all cameras at the same time, each
+   live in its own view (the button reads "Track ▶ · 3 cams"; semi-automatic F
+   steps a frame in every camera; X stops every camera at once; one Ctrl+Z undoes
+   it in every camera; a point lost in one camera does not stop the others, and
+   the playhead ends where it was lost). The cameras take turns on the graphics
+   card a frame at a time: the memory of one run, and each camera's result is
+   exactly what tracking it alone gives. The Track ▾ menu stays open while you
+   tick, so the run mode, Every camera and the point model combine; if only the
+   working camera has the point here, Track says which camera lacks it.
 4. **Everything is saved in the project** (Ctrl+S): every camera's video path,
    tracks, silhouette and offset, and which one you were working in. Reopening a
    project reopens all the videos and asks you to locate any that moved. A

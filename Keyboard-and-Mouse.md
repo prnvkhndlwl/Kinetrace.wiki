@@ -20,7 +20,7 @@
 | Segment ▾ | Pick the segmentation model (SAM 3 / SAM 2.1), with each entry's weight status; last entry opens Settings |
 | Ctrl+, | Settings: segmentation model (SAM 3 / SAM 2.1), Hugging Face token, mask opacity — also the last entry of the **Segment ▾** dropdown |
 | T | Start tracking / pause (semi-automatic mode: one step); with Track ▾ → Every camera, in each camera that has the points |
-| Shift+T | Several cameras: this run in every camera that has the points here, one after another (X stops it; one Ctrl+Z undoes all) |
+| Shift+T | Several cameras: this run in every camera that has the points here, all at the same time (X stops them all; one Ctrl+Z undoes all) |
 | Space | Play / pause preview — pauses tracking while a run is live |
 | X | Pause tracking |
 | F / B | Frame forward / back (in semi-automatic mode, F *tracks* one frame forward) |
