@@ -17,6 +17,7 @@ created on your computer (never in the repository):
                         computer had none of its own)
   models/               the point, segmentation and body models
   skeletons/            your own skeleton templates (JSON)
+  logs/                 the error log (kinetrace.log, kinetrace-crash.log; Help -> Error Report)
 ```
 
 

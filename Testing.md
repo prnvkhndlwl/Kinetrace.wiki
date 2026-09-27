@@ -19,7 +19,12 @@ the synthetic test videos it needs first. Ball markers have
 `verify_balls.py` and the automatic re-track `verify_retrack.py` (both GPU);
 `verify_sweep_fixes.py` pins the fixes of the 2026-09-22 release sweep —
 camera timing and exports, undo and keyframes, the multi-camera, canvas and
-timeline behaviour (offscreen, no GPU, part of `--cpu`). The project file has
+timeline behaviour (offscreen, no GPU, part of `--cpu`). The error log has
+`verify_crashlog.py` (no GPU): an error in a menu entry, a key handler, a
+background thread and a Python thread is logged with its context, the notice is
+rate-limited, Help → Error Report shows and copies it, the log rotates, a native
+crash and Qt's fatal message are recorded, an unwritable folder changes nothing,
+and the real `main()` opens and closes a logged session. The project file has
 `verify_projectfile.py` (exact round trips, files written by hand or on another
 operating system, speed budgets) and saving / unsaved-work recovery has
 `verify_recovery.py` (through the app, offscreen); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Portability has

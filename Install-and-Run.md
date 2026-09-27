@@ -69,6 +69,17 @@ full report (with a **Copy** button for support requests). The same report
 prints from a terminal with `run.bat --check` / `./run.sh --check`, which also
 installs first if needed and never opens a window.
 
+**When something goes wrong**, Kinetrace writes it down: every error (with
+where in the program it happened and what you were doing), Qt's own warnings,
+and — when the program dies of a native crash — the stack of every thread, go
+to `kinetrace.log` and `kinetrace-crash.log` in the `logs/` folder inside the
+Kinetrace folder (the per-user data folder when the Kinetrace folder is
+read-only). A red notice says so on screen (at most once every ten seconds).
+**Help → Error Report…** shows the recent errors plus the System Check, with
+**Copy** for a bug report and **Open the log folder** to attach the files; a
+session marked "did NOT end normally" is one that closed by itself. Nothing is
+ever sent anywhere.
+
 **Models** are downloaded the first time a feature needs them, into `models/`
 inside the folder: the AllTracker point model (63 MB on the first Track),
 CoTracker3 (~100 MB, only if you switch to it), SAM 2.1 for silhouettes
