@@ -57,7 +57,9 @@ and keep them in sync.
    card a frame at a time: the memory of one run, and each camera's result is
    exactly what tracking it alone gives. The Track ▾ menu stays open while you
    tick, so the run mode, Every camera and the point model combine; if only the
-   working camera has the point here, Track says which camera lacks it.
+   working camera has the point here, Track says which camera lacks it. While
+   Every camera is ticked, every camera draws its own trails (View → Trails: Off /
+   Last 10 frames / Custom…), during the run and while you scrub afterwards.
 4. **Everything is saved in the project** (Ctrl+S): every camera's video path,
    tracks, silhouette and offset, and which one you were working in. Reopening a
    project reopens all the videos and asks you to locate any that moved. A

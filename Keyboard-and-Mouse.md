@@ -13,7 +13,7 @@
 | Shift+X | Mark the selected point hidden on this frame: kept, not exported, not used for 3D (again to unmark; timeline selection → right-click marks a window) |
 | Shift+N | Note on this frame (green ▲ on the timeline; Edit → Annotator Name records who) |
 | O / L | Onion skin (ghosts of the previous / next frame) / loupe (magnifier under the cursor) |
-| View → Trails / Display filter | Fading trails with optional upcoming path; contrast / brighten / frame-difference view (display only) |
+| View → Trails / Display filter | Fading trails — Off / Last 10 frames / Custom… (any length up to 1000) — with optional upcoming path, in every camera while Track ▾ → Every camera is ticked; contrast / brighten / frame-difference view (display only) |
 | S | Segment tool: click the animal (Shift+click = not the animal, drag = box); S again or Esc when done |
 | SEGMENT row (right panel) | The tracked segment as its own row: checkbox shows/hides the silhouette, double-click renames, right-click jumps to its first/last silhouette, clears this frame / the selected window / all of them (clicks kept), or removes it |
 | Body (toolbar toggle) | Keep tracked points on the segment: a point a few pixels outside the silhouette is nudged back onto it; a landmark that really leaves it **stops the run at that frame** (its track ends on the frame before). Right-click a point → *May leave the segment (free point)* to exempt it |
