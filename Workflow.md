@@ -1,4 +1,7 @@
-1. **Open a video** (Ctrl+O) — any common format/codec via OpenCV/FFmpeg.
+1. **Open a video** (Ctrl+O) — any common format/codec via OpenCV/FFmpeg. A card
+   in the window shows each step while it opens (a 4K file takes a few seconds;
+   Cancel or Esc stops without changing anything); projects and extra cameras get
+   the same card, and several cameras are read at once.
 2. Press **N** (or the **Add** button in the control bar under the timeline; on
    a narrow window its buttons show only their icons — hover one for its name)
    — the cursor becomes a crosshair —

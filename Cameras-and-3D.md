@@ -1,7 +1,12 @@
 Filmed the animal from more than one angle? Put every camera in **one project**
 and keep them in sync.
 
-1. Open the first camera's video as usual, then **＋ Add video** in the
+1. **All the videos in one folder?** **File → Open Folder of Videos…** lists
+   every video in it (picture size, frame rate, length): tick the ones to import
+   and pick the **base** camera — camera 1, the reference clock — with the round
+   button in its row. They open as one project, each camera named after its
+   file, saved at once as `<folder>/<folder>.kinetrace` unless you untick that.
+   Or open the first camera's video as usual, then **＋ Add video** in the
    **CAMERAS** panel (top of the right dock) — pick one file or several at once.
    Each camera appears as its own view in a grid above the timeline, showing its
    own tracked points and silhouette. **All cameras share one list of points**:
@@ -35,10 +40,20 @@ and keep them in sync.
    panel (or just click its view). Points, silhouette, skeleton, events, undo and
    the timeline are all *that camera's*; the others stay visible but view-only,
    scrolling along with the playhead through their offsets. Switching cameras
-   keeps you on the same instant, so you never lose your place. It also disarms
-   N and S and drops a half-marked event (they belong to the camera you left),
+   keeps you on the same instant, so you never lose your place. A plain click on
+   another camera's picture only switches to it; with **N** (Add) armed the click
+   switches **and places the point there** in one go. A switch puts the segment
+   tool down and drops a half-marked event (they belong to the camera you left),
    while the toggles — Follow, Auto-pause, ROI, Body, the point model — stay as
-   you set them.
+   you set them. Every camera has the same list of points, in the same order;
+   **＋ New point** above the POINTS list makes one with no position yet in every
+   camera, ready to be clicked in each. **Track ▾ → Every camera** (or
+   **Shift+T** once) tracks the selected points — or all — in each camera that has
+   them at this instant, ball markers included, one camera after another, each run
+   live on screen (the button reads "Track ▶ · 3 cams"; semi-automatic F steps a
+   frame in every camera; X stops it there; one Ctrl+Z undoes it in every camera;
+   a point lost in one camera does not stop the others, and the playhead ends
+   where it was lost).
 4. **Everything is saved in the project** (Ctrl+S): every camera's video path,
    tracks, silhouette and offset, and which one you were working in. Reopening a
    project reopens all the videos and asks you to locate any that moved. A
@@ -58,8 +73,16 @@ and keep them in sync.
    to `<project>_<camera>_tracks.csv`, so one camera's files never overwrite
    another's.
 
-**Ctrl+2** hides the other cameras when you want the full window (and stops them
-decoding, which gives scrubbing the whole disk back). Cameras may run at
+**View → Other cameras** (or **Sync all** in the CAMERAS panel) decides how the
+other cameras follow the playhead: **Sync all views** (the default — every
+camera shows the playhead's instant, and a single step shows every camera's new
+picture at once), **Active view only** (Ctrl+Shift+2 — only the working camera
+reads its video; the others stay on the picture they last showed, dimmed and
+captioned "not following", whatever you do, until Sync all views is back or you
+click one to work in it; the guides in the working camera keep working, because
+they come from the other cameras' tracks) or
+**Only the working camera** (Ctrl+2 — the others are hidden and stop decoding,
+which gives scrubbing the whole disk back). Cameras may run at
 *different frame rates and resolutions*: a camera at twice the reference rate is
 marked **×2** in the panel, steps two of its frames per reference frame, and
 carries its offset in its own frames.
@@ -123,8 +146,19 @@ carries its offset in its own frames.
    calibration is loaded or made; View → Epipolar guides from the other cameras)
    draw, in every camera on screen, the line the selected landmark must lie on
    given where the other cameras see it — place a point in camera 1 and camera 2
-   shows its line at once; with nothing selected, a click only draws where that
-   spot can be in the other cameras (Esc clears it); right-click it → **Snap to
+   shows its line at once. Each line is computed exactly and runs to the
+   picture's edges (or ends at the vanishing point / the other camera when that
+   is in the picture; dotted where a lens model is only guessing). Once **two
+   cameras** have the landmark, each of them shows its **3D rmse** beside it (the
+   reconstruction residual in px, DLTdv's definition: green good, amber usable,
+   red poor; also in the status bar) and the lines turn faint in every camera.
+   Once **two other** cameras have it, a **◇** shows where they put it: **A**, or a click on the ◇, places it exactly there; in a camera that
+   already has it, the ◇ says how many px apart the placements are; no ◇ when
+   those cameras disagree or see it along one line (the label says why).
+   **Alt+click** draws where any spot can be in the other cameras, editing
+   nothing (Esc clears it); a plain click with nothing selected places nothing
+   and says so. A camera added after calibrating gets no guides; the calibrated
+   ones keep theirs. Right-click a landmark → **Snap to
    the other cameras' rays here** puts it there (one undo step); **3D →
    Re-track Disagreeing Stretches…** does that at the start of every magenta
    stretch, re-tracks it, reconstructs again and asks Keep / Undo with a

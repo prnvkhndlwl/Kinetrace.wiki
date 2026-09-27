@@ -33,8 +33,9 @@ agree with Kinetrace's to about a thousandth of a pixel.
 
 ## Using Kinetrace only for camera calibration
 
-1. Open one video per camera (File → Open Video, then ＋ Add video in the
-   CAMERAS panel), line the cameras up (3D → Sync Cameras), and calibrate
+1. Open one video per camera (File → Open Folder of Videos… for a folder of them,
+   or File → Open Video, then ＋ Add video in the CAMERAS panel), line the
+   cameras up (3D → Sync Cameras), and calibrate
    (3D → Calibrate a Lens for wide-angle cameras, then 3D → Calibrate Cameras
    with a Wand).
 2. **3D → Export Calibration…** and tick the program you use next: Anipose's
