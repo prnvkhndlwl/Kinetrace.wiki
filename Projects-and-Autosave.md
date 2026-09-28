@@ -10,7 +10,8 @@
   a recovery copy in the `recovery` folder inside the Kinetrace folder — never in
   your project. If the app or the machine dies, you lose at most 30 seconds:
   reopening the project (or, if it was never saved, the video) offers the
-  unsaved work. **File → Recover Unsaved Work…** lists everything waiting.
+  unsaved work. At start-up a notice says when unsaved work is waiting:
+  click it (or **File → Recover Unsaved Work…**) for the list.
 - The recovery copy is found by the project itself, so **moving or renaming the
   project file does not lose it**. Unsaved work from another copy of the same
   project opens as a separate, unsaved copy — two versions are never mixed.

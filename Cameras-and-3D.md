@@ -91,7 +91,21 @@ they come from the other cameras' tracks) or
 which gives scrubbing the whole disk back). Cameras may run at
 *different frame rates and resolutions*: a camera at twice the reference rate is
 marked **×2** in the panel, steps two of its frames per reference frame, and
-carries its offset in its own frames.
+carries its offset in its own frames. Each camera's row shows the rate it
+recorded at (**30 fps**): high-speed footage is often saved for slow-motion
+playback, so the file says 30 while the camera filmed at 240 or 1000 — click
+the button and enter the real rate (marked **\***; offsets are kept, the ×n and
+every time in seconds follow). The same button fixes a single camera's speeds.
+
+**Identical cameras share one lens calibration.** Ten cameras of the same model,
+lens, zoom and recording mode need only one checkerboard: the lens wizard's last
+page offers *Also use it for the other cameras with … pictures*, and the wand
+wizard's Cameras page has **Use for all** on each camera's lens row (a camera
+with a different profile of its own is replaced only after a yes). Units of one
+model still differ slightly, so the wand fine-tunes the focal length of every
+camera sharing a profile. On a test rig that made a shared profile as accurate
+as one per camera (0.34 % camera spacing error against 2.1 % with the focal
+lengths held).
 
 ### From cameras to 3D (the **3D** menu)
 

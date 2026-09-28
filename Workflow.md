@@ -17,9 +17,9 @@
    **Balls** — wand balls, reflective markers, a dropped ball — get **Add ▾ →
    Ball marker (SAM circle)** instead: click the ball, and on every frame SAM
    outlines it, a circle is fitted and its centre is the point (balls about
-   5 px across still work). Balls tracked in one run share one 960-px window:
-   if two are more than about 740 px apart the run stops and says to track
-   each ball on its own (select it alone in the POINTS list, then Track).
+   5 px across still work). Balls tracked in one run share one 960-px window;
+   balls too far apart for it (about 740 px) are split into groups with a
+   window each, and merged back when they come close, so any spacing works.
    **Segment the animal (optional):** press **S** (or the **Segment** button) and **click the animal**.
    Nothing waits for this step — points alone track fine, and for an animal
    only a few pixels across (a small fish or a bird seen from far away) **skip it**:
