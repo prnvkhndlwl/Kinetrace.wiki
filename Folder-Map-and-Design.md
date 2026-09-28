@@ -9,7 +9,8 @@ install.py              installs PyTorch for this machine, then requirements.txt
 requirements.txt        the other dependencies
 kinetrace/          the application (calib.py / hull.py / view3d.py = the 3D layer;
                         device.py = which processor the models run on and what that switches off;
-                        update.py / updatedialog.py = Help -> About and Check for Updates)
+                        update.py / updatedialog.py = Help -> About and Check for Updates;
+                        appicon.py = the app icon, drawn in code: a viewfinder, three tracked trails)
 .github/workflows/      install-check.yml (install on every OS, by hand) and release.yml
                         (publishes a release when APP_VERSION changes on main)
 docs/                   the user manual (also in the app, F1) and the developer handbook
