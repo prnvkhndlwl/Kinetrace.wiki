@@ -12,7 +12,7 @@ your computer can run.
 | Graphics | an NVIDIA GPU (driver 580 or newer) is used automatically; without one, the CPU | the same | the Mac's own GPU (Metal) |
 | Memory | 16 GB recommended (8 GB works; 4K videos are slower) | the same | the same |
 | Disk | about 5 GB for the environment, plus the models you use | the same | about 3 GB, plus models |
-| Internet | for the first run and the first use of each model; never afterwards | the same | the same |
+| Internet | for the first run and the first use of each model; afterwards only to update, when you ask | the same | the same |
 
 **Get the code** with GitHub's *Code → Download ZIP* (unzip it anywhere you
 like — Documents, the Desktop, an external drive) or `git clone <this
@@ -93,7 +93,32 @@ these first downloads.
 system, the folder can be moved or renamed (the launcher re-links its private
 Python), and deleting the folder removes Kinetrace completely. Kinetrace sends
 no usage data anywhere (Hugging Face telemetry is switched off); the only
-network traffic is the downloads above.
+network traffic is the downloads above and, when you ask for it, the update
+check below.
+
+**Updating.** *Help → Check for Updates…* asks GitHub for the newest published
+version (one request; nothing about you or your computer is sent, and nothing
+is checked unless you ask), shows what is new, and **Update now** installs it:
+
+- a folder from *Download ZIP*: the release is downloaded into `update/`,
+  checked, and only the files that changed are replaced. `.venv/`, `models/`,
+  `recovery/`, `logs/`, `skeletons/` and any footage are never touched; files
+  an older version had and the new one dropped are removed (the list of
+  installed files is kept in `.kinetrace-release.json`);
+- a `git clone`: moved forward to the release tag with git (refused, with the
+  reason, if you changed one of Kinetrace's own files).
+
+**Restart now** closes Kinetrace the usual way (Save / Discard / Cancel for
+unsaved work) and starts the new version through the launcher. If the new
+version needs another package, that start installs it first. When the app will
+not start, update it with the app closed: double-click `update.bat` (Windows)
+or `Update.command` (macOS), or run `bash update.sh` (`--check` only looks).
+
+A new version is published by changing `APP_VERSION` in
+`kinetrace/__init__.py` and pushing it to main: the *Release* workflow
+(`.github/workflows/release.yml`) tags that commit `vX.Y.Z` and publishes a
+GitHub Release with notes written from the commits. Pushes that leave the
+version alone are not offered to anyone.
 
 **Choices for experts** (environment variables, set before the first run or
 before starting):
@@ -105,6 +130,7 @@ before starting):
 | `KINETRACE_BOOTSTRAP_PYTHON=1` | the launcher ignores every Python on the computer and fetches its private copy (a broken system Python) |
 | `KINETRACE_ALLTRACKER_MAX_DIM=N` | AllTracker's working picture size (default 1024 on CUDA; memory-dependent elsewhere) |
 | `KINETRACE_DECODE`, `KINETRACE_CACHE_GB`, `KINETRACE_FFMPEG`, `KINETRACE_RECOVERY_DIR` | the video decoder backend, the frame-cache budget, an ffmpeg to use, where unsaved-work copies go |
+| `KINETRACE_UPDATE_API` | where Help → Check for Updates asks (the tests point it at a local server) |
 
 To install by hand (for example on a machine without the launchers): make a
 virtual environment with Python 3.10 – 3.14, then run `python install.py`

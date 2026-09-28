@@ -24,7 +24,13 @@ timeline behaviour (offscreen, no GPU, part of `--cpu`). The error log has
 background thread and a Python thread is logged with its context, the notice is
 rate-limited, Help → Error Report shows and copies it, the log rotates, a native
 crash and Qt's fatal message are recorded, an unwritable folder changes nothing,
-and the real `main()` opens and closes a logged session. The project file has
+and the real `main()` opens and closes a logged session. Updating has
+`verify_update.py` (no GPU, no internet — a local server stands in for
+GitHub): the version check and its errors in words, a ZIP install replacing
+only changed files and never the user's folders, refusing unsafe or foreign
+archives, a git checkout moved exactly to the release tag, the one-line
+launchers, the release workflow reading the version, and Help → About /
+Check for Updates driven by real clicks. The project file has
 `verify_projectfile.py` (exact round trips, files written by hand or on another
 operating system, speed budgets) and saving / unsaved-work recovery has
 `verify_recovery.py` (through the app, offscreen); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Portability has

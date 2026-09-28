@@ -42,9 +42,10 @@
    need no clicking; the others you place: select one, press **N**, click it.
    Place the head landmark first — it anchors the midline.
 3. Press **Track ▶** (or **T**). Tracking runs forward *frame by frame, visibly* —
-   the progress bar shows position, the status bar shows speed and ETA, and
-   the **timeline panel** fills in live. (**Space** only plays the video; during
-   a run it pauses.)
+   the **timeline panel** fills in live with its playhead on the frame being
+   tracked, and the status bar shows speed and ETA. (**Space** only plays the video; during
+   a run it pauses.) A grey Track button means nothing has a position on this
+   frame: pressing it says what to do, and its dropdown still opens.
    The Track button's dropdown also picks the **point model**: **AllTracker**
    (the default; the installer fetches it) or **CoTracker3**. AllTracker tracks every point from the frame you
    started on with a high-resolution dense correlation, so it does not
