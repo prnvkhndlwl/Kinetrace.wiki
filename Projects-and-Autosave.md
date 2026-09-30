@@ -1,11 +1,47 @@
-- **One file holds everything: `name.kinetrace`.** **File → Save Project**
+- **One folder holds everything: `name.kinetrace`.** **File → Save Project**
   (Ctrl+S) writes every camera with its tracks, points, silhouette, events and
   notes, the offsets, the calibration, lens profiles, 3D results and body poses —
   and exactly how you left the program: frame, zoom, timeline zoom, the side
   panel, the camera you were in and every toggle. **Open Project**
-  (Ctrl+Shift+O) puts you back exactly there.
-- **The project file changes only when you save.** Each save keeps the one
-  before it as `name.kinetrace.bak`; rename it to `.kinetrace` to go back.
+  (Ctrl+Shift+O) puts you back exactly there: open the project folder and choose
+  its `kinetrace.json`.
+- **Every table is a CSV you can open directly** in Excel, MATLAB, R or Python —
+  there is nothing to unzip: one file per landmark and camera
+  (`cameras/cam1/tracks/snout.csv`: `frame,x,y,confidence,visible,hand_placed,hidden`,
+  one row per frame that has data, pixel centres counted from 0), the landmarks
+  and their settings in `points.csv`, `events.csv`, `notes.csv`, the segment per
+  frame in `silhouette/summary.csv`, the 3D result per landmark in
+  `reconstruction/points/`, JSON for the cameras, calibration and state, and NumPy
+  `.npy` arrays for the silhouette outlines and body poses. The folder's
+  `README.txt` says what every file is; every column is described in
+  **[docs/FORMAT.md](https://github.com/prnvkhndlwl/Kinetrace/blob/main/docs/FORMAT.md)**.
+- **Saving is quick for large projects:** a save writes only the files whose
+  data changed (correcting one point rewrites that point's file), and opening
+  reads binary copies kept in the folder's `.cache/`. Measured on 8 cameras × 30
+  landmarks × 40,000 frames: a save after an edit 1.4 s, opening 1.8 s, a first
+  full save 4.8 s (a single zip took 21 s for each).
+- **Move the whole folder** and it opens anywhere, on Windows, Linux or macOS:
+  keep the videos beside the project folder, or put them in its `videos/`
+  folder. A video that is not found where it was is looked for by name in the
+  project folder, its `videos/` folder and beside it; only then does the app ask.
+- **The project changes only when you save.** The files a save replaced are
+  kept in the folder's `.history/` — that is the previous save; to go back to
+  it run `python -m kinetrace.convert previous name.kinetrace`. A save that is
+  cut short (the program or the computer stops while saving) is undone the next
+  time you open the project, and the app says so.
+- **Editing files by hand:** close the project in Kinetrace first, and save CSVs
+  with `,` separators and `.` decimals. Kinetrace reads an edited CSV the next
+  time the project opens (the copy in `.cache/` is used only while the CSV is
+  unchanged).
+- **One file to send:** **File → Export Project as One File…** writes the whole
+  project as one `.kinetrace` file (a zip of the same files) to e-mail or
+  archive; File → Open Project opens it. A project saved before 2026-09-29 is
+  such a single file: its first Save offers to turn it into a folder (the file
+  is kept as `name.kinetrace.bak`).
+- **Files for other programs at every save:** **File → Keep Exports Up to Date…**
+  ticks DLTdv8 (one file per camera, or every camera for 3D), DeepLabCut, MATLAB,
+  a wide CSV or the 3D xyzpts; they are then written into the project's
+  `exports/` folder after every save, only when their data changed.
 - **Unsaved work is kept safe every 30 s** (also during tracking and at exit) in
   a recovery copy in the `recovery` folder inside the Kinetrace folder — never in
   your project. If the app or the machine dies, you lose at most 30 seconds:
@@ -13,27 +49,22 @@
   unsaved work. At start-up a notice says when unsaved work is waiting:
   click it (or **File → Recover Unsaved Work…**) for the list.
 - The recovery copy is found by the project itself, so **moving or renaming the
-  project file does not lose it**. Unsaved work from another copy of the same
+  project folder does not lose it**. Unsaved work from another copy of the same
   project opens as a separate, unsaved copy — two versions are never mixed.
   Work you decline is moved to `recovery/declined`, work that cannot be read to
   `recovery/damaged`; nothing is deleted automatically. When the Kinetrace folder
   is read-only, recovery copies go to your user folder
   (`%LOCALAPPDATA%\Kinetrace\recovery`, `~/Library/Application Support/Kinetrace/recovery`,
   `~/.local/share/kinetrace/recovery`) and the app says so once.
-- **Closing with unsaved changes** asks Save / Discard / Cancel. Moving through
+- **Closing** (the window's × or **File → Quit**, Ctrl+Q) **with unsaved changes** asks
+  Save / Discard / Cancel and lists what changed since your last save ("cam1: P1
+  (positions)") — a click on the video with a point selected places that point, so
+  a stray click shows up there before it is saved. Moving through
   the video, zooming and toggles are not changes to save: the project reopens
   where you left it anyway.
-- **Keep the project and its videos together** (same folders relative to each
-  other) and the project opens anywhere, on Windows, Linux or macOS. Otherwise
-  the app asks you to locate each video that moved.
-- **Readable without Kinetrace:** a `.kinetrace` file is a standard zip. Inside:
-  `tracks.csv` per camera (`frame,point,x,y,confidence,visible,hand_placed,hidden,radius`,
-  one row per tracked frame and point, pixel centres counted from 0),
-  `points.csv`, `events.csv`, `notes.csv`, JSON for the cameras, calibration and
-  state, and NumPy `.npy` arrays for silhouettes and body poses.
-- A Save that fails says so, writes nothing and leaves the previous save as it
-  was; your work stays in the program and in its recovery copy — use **File →
-  Save Project As…** to save somewhere else.
+- A Save that fails (a full disk, a CSV open in Excel) says so, undoes itself
+  and leaves the previous save as it was; your work stays in the program and in
+  its recovery copy — use **File → Save Project As…** to save somewhere else.
 
 ---
 

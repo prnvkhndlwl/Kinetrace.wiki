@@ -30,10 +30,14 @@ GitHub): the version check and its errors in words, a ZIP install replacing
 only changed files and never the user's folders, refusing unsafe or foreign
 archives, a git checkout moved exactly to the release tag, the one-line
 launchers, the release workflow reading the version, and Help → About /
-Check for Updates driven by real clicks. The project file has
-`verify_projectfile.py` (exact round trips, files written by hand or on another
-operating system, speed budgets) and saving / unsaved-work recovery has
-`verify_recovery.py` (through the app, offscreen); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Portability has
+Check for Updates driven by real clicks. The project folder has
+`verify_projectfile.py` (exact round trips from the CSVs and from the cache,
+a save writing only what changed, a hand-edited CSV winning over the cache, a
+save cut short by a crash undone on the next open, going back one save, files
+written by hand or on another operating system, speed budgets) and saving /
+unsaved-work recovery has `verify_recovery.py` (through the app, offscreen:
+also an older single-file project turned into a folder, Save As guards, Export
+Project as One File and the exports kept up to date on save); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Portability has
 `verify_portable.py` (no GPU): the one device rule and the hardware report,
 SAM 3D Body greyed out without CUDA, `--check`, the installer's choices, the
 launchers' and CI's shared install marker and bootstrap URLs, and AllTracker

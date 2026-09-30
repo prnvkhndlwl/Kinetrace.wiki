@@ -28,6 +28,13 @@ created on your computer (never in the repository):
   .kinetrace-release.json   the files the installed release put here (a ZIP install, after an update)
 ```
 
+A **project** is a folder of its own, `name.kinetrace/` (wherever you save it):
+`kinetrace.json`, `README.txt`, `project.json`, one `cameras/<camera>/` folder
+each (its landmarks in `tracks/<landmark>.csv`), `exports/` (files for other
+programs, when chosen), `videos/` (optional), and the program's `.cache/`
+(fast opening) and `.history/` (the previous save). See
+[Projects & autosave](Projects-and-Autosave).
+
 
 ## Appearance
 

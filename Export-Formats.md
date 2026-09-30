@@ -11,6 +11,12 @@
 | **Mesh (3D → Export Mesh of This Frame…)** | the carved volume hull of one frame as OBJ or PLY, in the calibration's world units | Blender, MeshLab, MATLAB `stlread`/`readSurfaceMesh` |
 | **Everything** | every format of the export dialog with one base name — the DLTdv8 convention once (no bottom-left copy), ALL CAMERAS only with two or more cameras, the 3D files only once there is a reconstruction (the mesh is exported from the 3D menu) | — |
 
+**Kept up to date at every save:** **File → Keep Exports Up to Date…** ticks
+formats (DLTdv8 per camera or every camera for 3D, DeepLabCut, MATLAB, wide
+CSV, the 3D xyzpts) that are then written into the project folder's
+`exports/` after every save — only the files whose data changed, in the
+background — so the latest tracks are always ready for the other program.
+
 When an animal is defined, CSV/TSV exports also write a `*_segment.csv` sidecar
 (`frame, present, score, bbox, centroid, area, mid0_x … mid31_y`: the
 32-point body midline for curvature / undulation analysis).
@@ -34,7 +40,8 @@ timeline colors red. If you marked events, CSV/TSV exports also write a
 reads a DeepLabCut CSV (the one it writes when it analyses a video), a SLEAP
 CSV (SLEAP 1.x's analysis CSV, or any of sleap-io's layouts), a DLTdv / Argus
 xypts CSV (one camera or all of them) or another Kinetrace project's
-`tracks.csv` into the camera on screen. The format is recognised from the file
+tracks (one landmark's `tracks/<landmark>.csv`, or an older project's
+`tracks.csv`) into the camera on screen. The format is recognised from the file
 itself; if no video is open, the program asks for it first. Points are matched
 by name (a new name becomes a new point), frames the file has no position for
 keep what they had, pixel conventions are converted (DLTdv counts from 1; the

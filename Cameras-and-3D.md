@@ -33,7 +33,9 @@ and keep them in sync.
    playhead near the clap first; then press **Apply the ticked offsets**. The manual way: scrub to something every camera saw — a flash, a
    clap, the first contact — then nudge that camera's offset with **◂ ▸**
    (or type it) until the same moment is on screen in both views, or press
-   **Align here** to take what you are looking at as the match. The panel
+   **Align here** to take what you are looking at as the match (on the
+   reference camera's row it retimes the camera you are working in, since
+   the reference is the clock and never moves). The panel
    then tells you the **overlap** — the frames for which every camera has a
    picture.
 3. **Work one camera at a time.** The camera you track is the one selected in the
@@ -64,7 +66,7 @@ and keep them in sync.
    tracks, silhouette and offset, and which one you were working in. Reopening a
    project reopens all the videos and asks you to locate any that moved. A
    camera whose video you cannot locate is left out of that session, and the
-   project file is then **not** overwritten (Save asks for a new name), so
+   project is then **not** overwritten (Save asks for a new name), so
    reopening once the drive is back gives you every camera again.
 5. **Export for 3D**: choose **ALL CAMERAS — DLTdv8 xypts…** (Ctrl+E). It writes one
    file with `pt1_cam1_X, pt1_cam1_Y, pt1_cam2_X, …` columns, matching

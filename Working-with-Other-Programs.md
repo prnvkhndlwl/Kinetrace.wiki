@@ -60,24 +60,31 @@ python -m kinetrace.convert points3d IN OUT [--to kinetrace|dltdv|anipose]
 python -m kinetrace.convert masks    PROJECT OUT [--camera NAME] [--to json|png]
 python -m kinetrace.convert offsets  PROJECT OUT
 python -m kinetrace.convert import   PROJECT --tracks FILE [--camera NAME] [--out NEW.kinetrace]
-python -m kinetrace.convert pack     FOLDER OUT.kinetrace
+python -m kinetrace.convert pack     PROJECT OUT.kinetrace         (a project folder -> one file)
+python -m kinetrace.convert unpack   FILE.kinetrace FOLDER.kinetrace (one file -> a project folder)
+python -m kinetrace.convert previous PROJECT                       (back one save)
 ```
 
 The output format follows `--to`, or else the output's name (`.toml`,
 `.yml`, `.mat`, `.kinetrace` …). A `dltCoefs.csv` records no picture sizes:
 give `--size` once for all cameras or once per camera. `import` writes the
-project back with the previous version kept as `.bak` (use `--out` for a new
-file); do not run it on a project that is open in Kinetrace. New point names
+project folder back, only the files that change, with the previous save kept
+in its `.history/` (`previous` goes back to it; a single-file project keeps its
+previous version as `.bak`; use `--out` for a new project); do not run it on a
+project that is open in Kinetrace. New point names
 land in every camera's list, with data only in the camera imported into — the
 same shared list the app keeps.
 
-## The project file itself
+## The project itself
 
-A `.kinetrace` project is a zip of CSV / JSON (and `.npy` for silhouettes
-and body poses), readable and writable without Kinetrace: every file and
-column is described in
+A `.kinetrace` project is a folder of CSV / JSON (and `.npy` for silhouette
+outlines and body poses) — one CSV per landmark and camera — readable and
+writable without Kinetrace: open `cameras/<camera>/tracks/<landmark>.csv` in
+any program. Every file and column is described in
 **[docs/FORMAT.md](https://github.com/prnvkhndlwl/Kinetrace/blob/main/docs/FORMAT.md)**,
-with a ten-line Python reader and a three-file project you can write by hand.
+with a Python reader and a three-file project you can write by hand. For
+DeepLabCut, DLTdv and MATLAB's own formats, **File → Keep Exports Up to Date…**
+writes them into the project's `exports/` folder at every save.
 
 ## Pixel conventions at a glance
 
