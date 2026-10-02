@@ -30,11 +30,28 @@ GitHub): the version check and its errors in words, a ZIP install replacing
 only changed files and never the user's folders, refusing unsafe or foreign
 archives, a git checkout moved exactly to the release tag, the one-line
 launchers, the release workflow reading the version, and Help → About /
-Check for Updates driven by real clicks. The project folder has
+Check for Updates driven by real clicks (also: a download link off GitHub is
+refused, Restart now really starts the launcher). Model downloads have
+`verify_downloads.py` (no GPU, no internet — a local server): every model in
+use is the pinned one, progress in bytes, a wrong checksum deleted and never
+used, a cut-off download resuming, Cancel between chunks, a stalled server
+ending in a sentence within the timeout, a code archive with an unsafe path or
+another version refused, a checkpoint that would run code refused, and the
+Track dialog naming the right model with MB and time left and a working
+Cancel. The Moving spot point model has `verify_spots.py` (no GPU): synthetic
+clips with exact ground truth (a flapping spot over water with glints, a dark
+bird against the sky, a bat among rocks as dark as it) followed by the right
+cue to a fraction of a pixel, its stops (vanished, two crossing, leaving the
+picture), the test's 20-click rule, the test recommending the right cue with 0
+corrections, and through the app: the Track ▾ choice saved with the project,
+a run that stops where the spot vanishes, the test dialog, the hints, the
+manual's section, a semi-automatic step and an every-camera run. The project folder has
 `verify_projectfile.py` (exact round trips from the CSVs and from the cache,
 a save writing only what changed, a hand-edited CSV winning over the cache, a
 save cut short by a crash undone on the next open, going back one save, files
-written by hand or on another operating system, speed budgets) and saving /
+written by hand or on another operating system, speed budgets, and a project
+made by someone else that tries to delete or write files outside its folder
+through its .history / exports / project id — refused) and saving /
 unsaved-work recovery has `verify_recovery.py` (through the app, offscreen:
 also an older single-file project turned into a folder, Save As guards, Export
 Project as One File and the exports kept up to date on save); files from and for other programs (DeepLabCut, SLEAP, DLTdv / Argus, Anipose, OpenCV, MATLAB, Blender) and the command-line converter have `verify_interop.py` (hand-written files as each program writes them, exact round trips, calibrations checked to a thousandth of a pixel). Portability has

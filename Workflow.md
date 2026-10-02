@@ -54,6 +54,14 @@
    halves the error on a small textured feature. CoTracker3 is about twice as
    fast and slightly sharper on high-contrast markers (0.74 px at 4K after
    refinement). Both get the same silhouette constraint and sub-pixel refinement.
+   The third, **Moving spot**, is only for a target small enough to be one
+   point — a dot with no visible shape, often over water, sky or leaves, where
+   both lose it without a word (anything whose shape you can see stays with
+   AllTracker); it uses no model and
+   stops where it cannot find the spot. **Track ▾ → Test the point models on my
+   clicks** (after placing the point by hand on 20 frames in a row) recommends
+   one — see [Small, fast targets](Small-Fast-Targets). The choice is saved with
+   the project and can be changed at any time.
    The Track button's dropdown offers two modes:
    - **Automatic** (default): run to the end of the video.
    - **Semi-automatic**: each press of **F** tracks *one* frame forward and
@@ -88,7 +96,10 @@
    jump by the *step* size in the control panel), arrow keys, or the frame
    box (type a number + Enter).
    Zoom with the mouse wheel or **+/−** (anchored under the pointer); pan
-   with middle-drag or the **✋ Pan** tool (**H**) for left-drag panning.
+   by holding the left button and moving (or middle-drag, or the **✋ Pan**
+   tool, **H**). On the video a click places the selected point, a right click
+   on a marker clears it on that frame, and holding the right button on a
+   marker opens its menu.
    The view never moves on its own unless you switch **⌖ Follow** on (it is
    off by default): then it keeps tracked points in sight while zoomed in,
    following the *selected* point (holding still across gaps in its track),

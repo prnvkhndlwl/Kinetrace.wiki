@@ -1,4 +1,4 @@
-- **Forward-only tracking** (both point models run online, forward in time): to fix the
+- **Forward-only tracking** (every point model runs online, forward in time): to fix the
   past, scrub back, correct, and re-track forward from there.
 - **Regions** can be circles, rectangles or polygons (Add ▾); their members are
   sampled inside the outline. The animal silhouette covers the deformable case.

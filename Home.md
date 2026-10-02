@@ -5,7 +5,10 @@ to correct a point with the mouse, and export the tracks. Built for long
 
 - **Point tracking** with **[AllTracker](https://github.com/aharley/alltracker)**
   (the default) or Meta's **[CoTracker3](https://github.com/facebookresearch/co-tracker)**,
-  plus a native-resolution sub-pixel refinement stage.
+  plus a native-resolution sub-pixel refinement stage; for a target small
+  enough to be one point (a dot over water or sky), the model-free **Moving
+  spot** point model and a test that
+  picks the point model from your own clicks ([Small, fast targets](Small-Fast-Targets)).
 - **Silhouettes** with Meta's **[SAM 3 / SAM 2](https://github.com/facebookresearch/sam3)**:
   tail tip, midline points, feet and wing tips come from the outline, so thin
   tails and textureless bodies no longer defeat tracking.

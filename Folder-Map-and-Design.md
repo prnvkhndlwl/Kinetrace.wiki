@@ -10,6 +10,10 @@ requirements.txt        the other dependencies
 kinetrace/          the application (calib.py / hull.py / view3d.py = the 3D layer;
                         device.py = which processor the models run on and what that switches off;
                         update.py / updatedialog.py = Help -> About and Check for Updates;
+                        downloads.py = every model download, pinned to a commit and checked;
+                        errors.py = errors in words for the user;
+                        spots.py / pointtest.py = the Moving spot point model and the
+                        test that picks a point model from the user's clicks;
                         appicon.py = the app icon, drawn in code: a viewfinder, three tracked trails)
 .github/workflows/      install-check.yml (install on every OS, by hand) and release.yml
                         (publishes a release when APP_VERSION changes on main)

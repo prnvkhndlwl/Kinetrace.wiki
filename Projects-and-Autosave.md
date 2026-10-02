@@ -4,7 +4,9 @@
   and exactly how you left the program: frame, zoom, timeline zoom, the side
   panel, the camera you were in and every toggle. **Open Project**
   (Ctrl+Shift+O) puts you back exactly there: open the project folder and choose
-  its `kinetrace.json`.
+  its `kinetrace.json`. Choosing an existing project folder in the save window
+  (which opens the folder when you pick its name) asks whether to save your work
+  *as* that project; the project already open is simply saved.
 - **Every table is a CSV you can open directly** in Excel, MATLAB, R or Python —
   there is nothing to unzip: one file per landmark and camera
   (`cameras/cam1/tracks/snout.csv`: `frame,x,y,confidence,visible,hand_placed,hidden`,

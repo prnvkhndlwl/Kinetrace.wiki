@@ -42,14 +42,18 @@ repository's URL>`.
    up to about 4 GB, mostly PyTorch. `install.py` picks the PyTorch build for
    the machine: the CUDA 13 build when an NVIDIA GPU is present, the CPU build
    on a PC without one, the Metal build on a Mac.
-3. Fetches the code of AllTracker, the default point model (its 63 MB
-   checkpoint downloads on the first Track).
+3. Fetches the code of AllTracker, the default point model, at a pinned
+   commit, and uses it only when its checksum is the expected one (its 66 MB
+   checkpoint downloads on the first Track). The installer numbers its steps
+   ("Step 2 of 4: PyTorch …") and says how big each one is.
 4. Checks that everything imports and prints the **system check**: what was
    found (graphics card, memory, PyTorch build) and, feature by feature, what
    runs on this computer, what runs slower, and what is switched off.
 
-If the download is interrupted, start the launcher again: it resumes where it
-stopped. If it fails twice, send the last lines of the window with your question.
+If the download is interrupted, start the launcher again: what is already
+installed is kept and it goes on from there (a package cut off half-way
+downloads again). If it fails twice, send the last lines of the window with
+your question.
 
 **Without a GPU** everything works; the models are several times slower (a 4K
 video takes hours rather than minutes) and **SAM 3D Body is switched off**,
@@ -81,13 +85,46 @@ session marked "did NOT end normally" is one that closed by itself. Nothing is
 ever sent anywhere.
 
 **Models** are downloaded the first time a feature needs them, into `models/`
-inside the folder: the AllTracker point model (63 MB on the first Track),
-CoTracker3 (~100 MB, only if you switch to it), SAM 2.1 for silhouettes
-(~620 MB), ViTPose + RT-DETR for human poses (~500 MB). **SAM 3** and **SAM 3D
-Body** are gated by Meta: request access on Hugging Face, then put the weights
-in `models/sam3` / `models/sam-3d-body-*` (the Settings dialog and the Body
-dialog say exactly what is missing). An internet connection is needed only for
-these first downloads.
+inside the folder: the AllTracker point model (66 MB on the first Track),
+CoTracker3 (~100 MB + its code, only if you switch to it), SAM 2.1 for
+silhouettes (~620 MB), ViTPose + RT-DETR for human poses (~500 MB). A window
+shows what is downloading, how far it has got and about how long is left, with
+**Cancel** (the next try carries on); a stalled connection gives up after 30 s
+with a sentence instead of hanging. **Every download is pinned and checked**:
+each file is the one of a fixed upstream version (a commit), its checksum is
+compared before use, and a file that differs is deleted, never run; model
+weights are read as plain numbers (`weights_only`), never as code. Once a model
+is in `models/`, loading it asks nothing of the internet. An internet
+connection is needed only for these first downloads.
+
+### Optional models that need Meta's permission (SAM 3, SAM 3D Body)
+
+Neither is needed to track animals: without them Kinetrace uses SAM 2.1 for
+outlines and ViTPose for human joints. Meta releases them only on request, so
+they cannot be fetched automatically.
+
+**SAM 3** (best outlines, 3.4 GB):
+
+1. With a free Hugging Face account, open `huggingface.co/facebook/sam3` and
+   request access; wait until it is granted.
+2. Hugging Face *Settings → Access Tokens → Create new token*, type **Read**.
+3. In Kinetrace: **Ctrl+,** (Settings) → paste the token → **Save token**
+   (stored in `models/hf/token`, sent only to Hugging Face).
+4. **Segment ▾ → SAM 3**: the first outline downloads it, then it works offline.
+
+Or put a full download of the repository in the folder yourself:
+`hf download facebook/sam3 --local-dir models/sam3` — a copy in `models/sam3/`
+is used first and makes SAM 3 the default (no token kept in the program).
+
+**SAM 3D Body** (3D human joints, NVIDIA GPU only): request access at
+`huggingface.co/facebook/sam-3d-body-dinov3`, then
+`hf download facebook/sam-3d-body-dinov3 --local-dir models/sam-3d-body-dinov3`
+(it must contain `model.ckpt` and `assets/mhr_model.pt`), and clone
+`github.com/facebookresearch/sam-3d-body` into `models/sam-3d-body/`. Its Python
+dependencies are already installed. See [Human bodies](Human-Bodies).
+
+The Segment ▾ menu and the Body dialog say for each model whether it is ready,
+needs downloading, or still needs access or a token.
 
 **Everything stays in the folder:** nothing is installed into the operating
 system, the folder can be moved or renamed (the launcher re-links its private

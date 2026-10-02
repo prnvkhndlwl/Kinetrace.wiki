@@ -8,7 +8,10 @@
 | Alt+click | With a calibration: where this spot can be in the other cameras (nothing is edited; Esc clears it) |
 | Shift+< / Shift+> | First / last frame the selected point has data on; with nothing selected, the segment's first / last silhouette |
 | , / . | Previous / next hand-placed frame of the selected point |
-| right-click a point | Rename, appearance lock, data source, hidden-here, *May leave the segment*, delete — plus go to its first / last / first hand-placed / last hand-placed / first doubtful frame; clear its position on this frame, in the selected window, or its whole track; fill the gaps between its hand placements with a smooth curve (or replace everything between them); and, with a calibration, snap it to the other cameras' rays or place it at the ◇ |
+| click (not armed) | Place the selected point here, by hand (nothing selected: a click on a marker selects it) |
+| hold left + move | Pan the view — from a marker too; points are never dragged |
+| right-click a marker | Clear that point on this frame only, and select it (one Ctrl+Z step) |
+| hold right on a marker (½ s), or right-click its name in POINTS | The point's menu: rename, appearance lock, data source, hidden-here, *May leave the segment*, delete — plus go to its first / last / first hand-placed / last hand-placed / first doubtful frame; clear its position on this frame, in the selected window, or its whole track; fill the gaps between its hand placements with a smooth curve (or replace everything between them); and, with a calibration, snap it to the other cameras' rays or place it at the ◇ |
 | J / Shift+J | Next / previous low-confidence (red) stretch |
 | Shift+X | Mark the selected point hidden on this frame: kept, not exported, not used for 3D (again to unmark; timeline selection → right-click marks a window) |
 | Shift+N | Note on this frame (green ▲ on the timeline; Edit → Annotator Name records who) |
@@ -36,7 +39,7 @@
 | Shift+drag (timeline) | Select a frame window **and the lanes under the drag** — segment lane, point lanes, or both |
 | Delete | Clear the timeline selection (the lanes it covers decide: silhouettes, those points' tracks, or both) — or, with no selection, delete the selected point(s) |
 | Esc | In this order: leave the segment tool, cancel point placement (or a half-drawn region), leave the pan tool, cancel a half-marked event, clear the timeline selection, clear the look-here line of an Alt+click, deselect the point |
-| Ctrl+Z | Undo the last tracking run or the last edit (a click, drag, Ctrl+click, Delete, Shift+X, a timeline clear) |
+| Ctrl+Z | Undo the last tracking run or the last edit (a click, a right-click clear, Ctrl+click, Delete, Shift+X, a timeline clear) |
 | Ctrl+2 | Show only the working camera (hides the others and stops them decoding); again to show them |
 | Ctrl+Shift+2 | Active view only: only the working camera reads its video, the others stay where they are; again for Sync all views (View → Other cameras; **Sync all** in the CAMERAS panel) |
 | Ctrl+1 | Show / hide the Segment & Points panel |

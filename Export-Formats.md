@@ -17,6 +17,13 @@ CSV, the 3D xyzpts) that are then written into the project folder's
 `exports/` after every save — only the files whose data changed, in the
 background — so the latest tracks are always ready for the other program.
 
+**Safe to open in a spreadsheet:** no landmark, event or segment name may
+start with `=`, `+`, `-` or `@` — Excel and other spreadsheets would run such a
+cell as a formula. A name typed like that is refused; one that arrives in a
+file (a project or tracks from someone else, a skeleton template) loses those
+characters. Long exports (*Everything*) run in the background, counting the
+files, and can be stopped between files.
+
 When an animal is defined, CSV/TSV exports also write a `*_segment.csv` sidecar
 (`frame, present, score, bbox, centroid, area, mid0_x … mid31_y`: the
 32-point body midline for curvature / undulation analysis).
