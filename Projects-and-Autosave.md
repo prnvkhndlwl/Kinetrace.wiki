@@ -7,6 +7,14 @@
   its `kinetrace.json`. Choosing an existing project folder in the save window
   (which opens the folder when you pick its name) asks whether to save your work
   *as* that project; the project already open is simply saved.
+- **What a save touches:** only the files the previous save wrote. Your own
+  files inside the project folder (a spreadsheet made from a table, a note) are
+  never removed, hidden files (`.DS_Store`, a Mac's `._…` files) are ignored,
+  a file in `.history/` open in another program does not block a save, renaming
+  a landmark in capital letters only (`snout` → `Snout`) keeps its data, and
+  after a failed first save the same name can be used again. If only the tidying
+  after a save fails, the notice reads *Saved. Not everything could be tidied
+  up: …* — the save itself is complete and the next save tries again.
 - **Every table is a CSV you can open directly** in Excel, MATLAB, R or Python —
   there is nothing to unzip: one file per landmark and camera
   (`cameras/cam1/tracks/snout.csv`: `frame,x,y,confidence,visible,hand_placed,hidden`,
@@ -34,7 +42,9 @@
 - **Editing files by hand:** close the project in Kinetrace first, and save CSVs
   with `,` separators and `.` decimals. Kinetrace reads an edited CSV the next
   time the project opens (the copy in `.cache/` is used only while the CSV is
-  unchanged).
+  unchanged); a file it cannot read is named in the message, with the row for a
+  table. A project that stores no video path for a camera asks you to locate
+  the video.
 - **One file to send:** **File → Export Project as One File…** writes the whole
   project as one `.kinetrace` file (a zip of the same files) to e-mail or
   archive; File → Open Project opens it. A project saved before 2026-09-29 is
@@ -48,7 +58,8 @@
   a recovery copy in the `recovery` folder inside the Kinetrace folder — never in
   your project. If the app or the machine dies, you lose at most 30 seconds:
   reopening the project (or, if it was never saved, the video) offers the
-  unsaved work. At start-up a notice says when unsaved work is waiting:
+  unsaved work — opening just one camera's video of an unsaved multi-camera
+  session brings back every camera, each on its own video. At start-up a notice says when unsaved work is waiting:
   click it (or **File → Recover Unsaved Work…**) for the list.
 - The recovery copy is found by the project itself, so **moving or renaming the
   project folder does not lose it**. Unsaved work from another copy of the same

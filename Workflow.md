@@ -19,7 +19,9 @@
    outlines it, a circle is fitted and its centre is the point (balls about
    5 px across still work). Balls tracked in one run share one 960-px window;
    balls too far apart for it (about 740 px) are split into groups with a
-   window each, and merged back when they come close, so any spacing works.
+   window each, and merged back when they come close, so any spacing works. A ball
+   that left the picture is picked up again by a later click on it (select it,
+   Add ▾ → Ball marker, click, Track).
    **Segment the animal (optional):** press **S** (or the **Segment** button) and **click the animal**.
    Nothing waits for this step — points alone track fine, and for an animal
    only a few pixels across (a small fish or a bird seen from far away) **skip it**:
@@ -54,7 +56,24 @@
    halves the error on a small textured feature. CoTracker3 is about twice as
    fast and slightly sharper on high-contrast markers (0.74 px at 4K after
    refinement). Both get the same silhouette constraint and sub-pixel refinement.
-   The third, **Moving spot**, is only for a target small enough to be one
+   **Only what is selected is tracked**: the points selected in POINTS
+   (Ctrl+A = everything) and the segment while its SEGMENT row is selected.
+   The selection is saved with the project, and with **Body** on a selected
+   landmark that is kept on the silhouette brings the segment into the run even
+   when the segment's own row is not selected. A new segment's row is selected
+   for you after **S** + click.
+   Each point has its own tracker (AT / CT / MS beside its name; right-click →
+   Tracker), and one Track press tracks each with its own — AllTracker and
+   CoTracker3 points one after the other over the same frames (the pass with
+   the head landmark first; the second pass reuses the silhouettes the first
+   one just made, so SAM runs once and the second pass's on-body points are
+   held to the same outlines), a point that stops ending the run for all. A
+   pass whose points have no position on this frame is left out and the other
+   still runs. The question before overwriting an already-tracked stretch counts
+   only the points being tracked, and a point you placed by hand on the frame
+   you start from keeps its ◆. A frame that fails to read once is read again; if
+   the second try works, the notice says "press Track again" instead of
+   blaming the file. The third, **Moving spot**, is only for a target small enough to be one
    point — a dot with no visible shape, often over water, sky or leaves, where
    both lose it without a word (anything whose shape you can see stays with
    AllTracker); it uses no model and
@@ -76,6 +95,8 @@
    unreliable frame, selects the point, and **cuts that point's track there** —
    what the run wrote for it from that frame on is cleared, so its data ends
    where it stopped being trustworthy. Ordinary occlusion does not trigger it.
+   A Moving spot that stops ends the run there, and the other points of the
+   run keep every frame up to that stop.
    With a segment and the **Body** toggle on, a landmark that **leaves the
    silhouette** stops the run at that frame as well (Auto-pause on or off): its
    track ends on the frame before. Click it where it really is and press Track
@@ -109,18 +130,22 @@
    zoomed way in), shrink the **marker px** size in the control panel —
    markers keep a fixed on-screen size by design, but you pick that size.
    Fix any point on any frame:
-   - **drag** the point marker, or
-   - select it, then **Ctrl+click** where it should be, or
    - select it in the POINTS list and simply **click** the video (no N): it is
      placed there on this frame by hand (◆ on the timeline) — the way to
-     digitize frames the tracker gets wrong.
+     digitize frames the tracker gets wrong; two quick clicks are two clicks,
+     so you can step with **F** and click as fast as you like, or
+   - select it, then **Ctrl+click** where it should be, or
+   - **right-click** its marker to clear it on that frame only (on one of
+     several selected markers: all the selected points, never the silhouette;
+     with the Pan tool on, a right click does nothing).
+   Markers are never dragged: holding the left button and moving pans the view.
    Each of these is one undo step (Ctrl+Z). A landmark derived from the
    silhouette cannot be placed by hand: switch it first with right-click →
    **Data source → Track by appearance**.
 6. Press **Track** again: the points **selected in the right panel** re-seed from
    their positions on the current frame (your corrections included) and re-track
-   forward, overwriting later frames. Select all, or nothing, to track every point;
-   Ctrl/Shift+click to pick several. `Ctrl+Z` (**Edit → Undo Last Run / Edit**) undoes the whole last tracking run — or the last hand edit — if needed.
+   forward, overwriting later frames. Press Ctrl+A to select every point and the
+   segment (nothing selected = nothing tracked); Ctrl/Shift+click to pick several. `Ctrl+Z` (**Edit → Undo Last Run / Edit**) undoes the whole last tracking run — or the last hand edit — if needed.
    **Bulk cleanup:** to wipe a bad stretch, **Shift+drag on the timeline**
    across the frames *and* the lanes you want gone, then press **Delete**.
    The drag is a marquee in both directions, so it picks the target for you:

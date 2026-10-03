@@ -13,7 +13,8 @@ to correct a point with the mouse, and export the tracks. Built for long
   tail tip, midline points, feet and wing tips come from the outline, so thin
   tails and textureless bodies no longer defeat tracking.
 - **Several cameras and 3D**: sync by sound or motion, wand and checkerboard
-  calibration, triangulation, visual-hull volume, speeds and accelerations.
+  calibration, triangulation, world axes of your own choosing, visual-hull
+  volume, speeds and accelerations.
 - **Human bodies**: joints and joint angles with
   **[SAM 3D Body](https://github.com/facebookresearch/sam-3d-body)** or ViTPose.
 - **Exports** for DeepLabCut, DLTdv8, MATLAB and plain CSV.

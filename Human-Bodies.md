@@ -22,7 +22,14 @@ default, or the **existing SAM silhouette** from the segment tool — which is
 what to use when the detector cannot see your subject, or when several people
 are in shot and you want one of them. A frame with no silhouette stays
 **blank**: a top-down pose model returns a confident skeleton for any box it is
-given, so "no prompt" must never become "pose the background".
+given, so "no prompt" must never become "pose the background". A silhouette-driven
+run says *from the silhouette* in the person list instead of quoting a detector
+confidence. The dialog says when it will first download the person detector, and
+Stop during that download (or a model load) ends the run with a plain notice.
+**Running again adds to what is there**: a re-run replaces the frames it examined
+and keeps every other pose, a frame where nobody is found this time keeps its
+earlier pose (the message counts and names those frames), and each person keeps
+their own column across re-runs.
 
 **Joint angles** are defined once, in canonical joint names, and resolved
 against whichever rig the backend speaks — so the same table serves a 70-joint
@@ -35,19 +42,24 @@ all the way into the CSV header, the report and the tooltip. Two examples:
 **neck flexion** is 0 with the ears over the shoulders in line with the trunk
 (a nod of the head alone barely changes it), and **thigh separation (stride)**
 is 0 with the thighs side by side, positive with the left knee ahead. A joint
-the model scores under 15 % gives no angle.
+the model scores under 15 % gives no angle. Shoulder flexion runs past 180° with
+the arm straight overhead instead of flipping sign. A signed 2D angle needs to
+know which way the subject faces: it uses the nose and toes where seen, else the
+way the person usually faces over the clip, and is left blank where even that is
+unclear.
 
 **Side-by-side view** (**Ctrl+6**) — the footage with the skeleton on it
 (left green, right orange, so a swapped leg is obvious), the pose on its own
 (orbitable when the backend gives 3D), and the joint angles against time with a
-playhead. The pose panel **stands the subject up** by default
+playhead; the **Plot angles** menu chooses which are drawn (a group — arms, legs,
+trunk — or single angles of all 14, up to 8 at a time). The pose panel **stands the subject up** by default
 (`bodyview.body_basis`): a monocular model reports joints in CAMERA
 coordinates, so a rig camera angled down renders a standing person lying at the
 camera's angle — the panel aligns the body's own long axis (pelvis→shoulders,
 median over the clip so it cannot rock per stride) to vertical, and its
 left-right axis to the screen, giving a canonical front view at azimuth 0.
 Verified to 0.000 deg from vertical for camera pitches up to 90 deg. When the
-backend returns a mesh it is drawn as a shaded **3D body shape** rather than a
+backend returns a mesh it is drawn (the right way out) as a shaded **3D body shape** rather than a
 stick figure (`BodyTrack.mesh`, float16, sparse per (frame, person), ~110 kB a
 frame; batched depth-sliced painter's algorithm with backface culling — 48 ms
 for a 113k-triangle body, against 259 ms for one `fillConvexPoly` per

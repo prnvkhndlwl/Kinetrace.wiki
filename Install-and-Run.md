@@ -30,12 +30,15 @@ repository's URL>`.
 - **Ubuntu:** open a terminal in the folder and run `./run.sh` (or double-click
   `run.sh` in the file manager and choose *Run in Terminal*). If the window's
   system libraries are missing, the launcher installs them with `apt` — the one
-  step that asks for your password.
+  step that asks for your password (when it cannot ask, the installer prints the
+  exact `sudo apt-get install …` line instead).
 
 **What the first run does** (once; later launches start in seconds):
 
-1. Looks for a usable Python 3.10 – 3.14 on the computer. If there is none — the
-   normal case on a fresh Windows PC or Mac — it downloads a private copy
+1. Looks for a usable Python 3.10 – 3.14 on the computer (one that can make a
+   virtual environment: Ubuntu's own `python3` often lacks `venv`, and then
+   counts as none). If there is none — the normal case on a fresh Windows PC or
+   Mac — it downloads a private copy
    (15–30 MB) into `.venv/base` inside the folder. Nothing is installed into
    the operating system.
 2. Creates the private environment `.venv` and installs the packages into it:
@@ -64,7 +67,8 @@ computers with little memory (the system check says which size). **The GPU is us
 workload shaped like the models' inner loops on the GPU and on the CPU (a few
 seconds, remembered in `models/device_benchmark.json`), and the faster one does
 the work — on a normal machine the GPU wins by a wide margin, and a GPU that
-cannot run the workload (a broken driver) is simply not used. The status bar
+cannot run the workload (a broken driver) is simply not used (and tried again at
+the next start — there is no file to delete). The status bar
 shows a coloured badge: green **● GPU** with the card's name, or amber **● CPU**
 (with "(… available)" when a GPU exists but lost the comparison). Hover over
 it for the measured times and what runs slower or is off here; while tracking,
@@ -80,7 +84,8 @@ to `kinetrace.log` and `kinetrace-crash.log` in the `logs/` folder inside the
 Kinetrace folder (the per-user data folder when the Kinetrace folder is
 read-only). A red notice says so on screen (at most once every ten seconds).
 **Help → Error Report…** shows the recent errors plus the System Check, with
-**Copy** for a bug report and **Open the log folder** to attach the files; a
+**Copy** for a bug report and **Open the log folder** to attach the files (two
+Kinetrace windows open at once share the log safely); a
 session marked "did NOT end normally" is one that closed by itself. Nothing is
 ever sent anywhere.
 
@@ -89,8 +94,9 @@ inside the folder: the AllTracker point model (66 MB on the first Track),
 CoTracker3 (~100 MB + its code, only if you switch to it), SAM 2.1 for
 silhouettes (~620 MB), ViTPose + RT-DETR for human poses (~500 MB). A window
 shows what is downloading, how far it has got and about how long is left, with
-**Cancel** (the next try carries on); a stalled connection gives up after 30 s
-with a sentence instead of hanging. **Every download is pinned and checked**:
+**Cancel** (the next try carries on); a connection cut half way resumes where it
+stopped, a stalled connection gives up after 30 s with a sentence instead of
+hanging, and a full disk is reported as a full disk. **Every download is pinned and checked**:
 each file is the one of a fixed upstream version (a commit), its checksum is
 compared before use, and a file that differs is deleted, never run; model
 weights are read as plain numbers (`weights_only`), never as code. Once a model
@@ -145,6 +151,9 @@ is checked unless you ask), shows what is new, and **Update now** installs it:
 - a `git clone`: moved forward to the release tag with git (refused, with the
   reason, if you changed one of Kinetrace's own files).
 
+A download cut off by a lost connection resumes where it stopped, and a full
+disk is reported as a full disk.
+
 **Restart now** closes Kinetrace the usual way (Save / Discard / Cancel for
 unsaved work) and starts the new version through the launcher. If the new
 version needs another package, that start installs it first. When the app will
@@ -171,7 +180,8 @@ before starting):
 
 To install by hand (for example on a machine without the launchers): make a
 virtual environment with Python 3.10 – 3.14, then run `python install.py`
-inside it; `python install.py --force` reinstalls the packages.
+inside it; `python install.py --force` really reinstalls the packages (even when
+everything already imports).
 
 ---
 

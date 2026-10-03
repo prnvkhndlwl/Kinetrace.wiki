@@ -5,7 +5,11 @@ and keep them in sync.
    every video in it (picture size, frame rate, length): tick the ones to import
    and pick the **base** camera — camera 1, the reference clock — with the round
    button in its row. They open as one project, each camera named after its
-   file, saved at once as `<folder>/<folder>.kinetrace` unless you untick that.
+   file (files that share a name, like a `GX010001.MP4` in each of eight
+   camera folders, are named after their folders instead, or get a *(2)* — every
+   camera name is unique, because offsets are matched by name), saved at once as
+   `<folder>/<folder>.kinetrace` unless you untick that; if a project of that
+   name is already there, you are asked before it is replaced.
    Or open the first camera's video as usual, then **＋ Add video** in the
    **CAMERAS** panel (top of the right dock) — pick one file or several at once.
    Each camera appears as its own view in a grid above the timeline, showing its
@@ -29,8 +33,12 @@ and keep them in sync.
    cameras' **sound tracks** (claps, voices — with a noise filter; the usual
    way for hand-started cameras) or from *how much the picture changes*
    frame to frame, each camera gets an offset and a verdict (CLEAR / WEAK /
-   NONE). It works on a stretch around the instant on screen, so park the
-   playhead near the clap first; then press **Apply the ticked offsets**. The manual way: scrub to something every camera saw — a flash, a
+   NONE). It works on a stretch around the instant on screen — the motion method looks in
+   exactly the window you ask for — so park the playhead near the clap first;
+   Cancel stops a running search at once (also while sound is being read), and a
+   silent track or a file that could not be read is named as such per camera;
+   then press **Apply the ticked offsets**. The manual way (the reference camera's offset box and ◂ ▸ are greyed out: it is
+   the clock): scrub to something every camera saw — a flash, a
    clap, the first contact — then nudge that camera's offset with **◂ ▸**
    (or type it) until the same moment is on screen in both views, or press
    **Align here** to take what you are looking at as the match (on the
@@ -119,8 +127,9 @@ lengths held).
    board (*Save the checkerboard to print…*). Print it, film it with that camera at the **same
    picture size** as its videos (another size is refused, naming both), and
    choose that video on the wizard's second page. The wizard finds the board,
-   fits the lens (standard or fisheye model, chosen automatically), shows a
-   verdict with reasons and a before/after picture, and **Attach to …** gives
+   fits the lens (standard or fisheye model, chosen automatically: *auto* fits
+   both to the same boards and says when it leaves the fisheye out because it
+   runs away at the edges), shows a verdict with reasons and a before/after picture, and **Attach to …** gives
    the profile to the camera; *I already have a lens file…* takes a
    `.klens.json` or an Argus / DLTdv profile instead and skips to the last page.
    The wand wizard's Cameras page opens the same wizard per camera
@@ -135,7 +144,10 @@ lengths held).
    ball for the vertical and an independent scale check, and the wizard solves
    the cameras (sparse bundle adjustment, the easyWand principle) and reports a
    plain-language verdict — good / usable / not good enough — with the reasons
-   and what to change; **Use this calibration** makes it the project's. It
+   and what to change. GOOD needs every camera to keep at least 30 usable
+   observations (and at least half of its own) and at most 5 % of all clicks
+   rejected as outliers; *Find it automatically* for the focal length works when
+   only some cameras have a lens profile; **Use this calibration** makes it the project's. It
    opens with one camera too, to review the wand tracking, and says a second
    camera is needed before it can calibrate. **3D → Export Calibration…** writes
    a self-describing `.kcal.json` for your animal projects, a `_dltCoefs.csv`
@@ -147,16 +159,20 @@ lengths held).
    `…easyWandData.mat`, a DLTdv8 `…dvProject.mat` saved as MATLAB v7, which
    also carries DLTdv's lens undistortion (its local-weighted-mean transform is
    rebuilt from the control points stored in the file), or OpenCV-style cameras
-   (a K matrix per camera plus R/t, as JSON or text). Map file columns to
-   cameras and state the pixel convention (DLTdv/easyWand count from 1, y down
-   — the default; a `.kcal.json` or a K + R/t file states its own and the
+   (a K matrix per camera plus R/t, as JSON or text; also an OpenCV `.yml` /
+   `.yaml` / `.xml` / `.json` camera file). Map file columns to
+   cameras (by picture size where the file records it) and state the pixel
+   convention (DLTdv/easyWand count from 1, y down — the default, chosen anew
+   for every file; a `.kcal.json` or a K + R/t file states its own and the
    choice is locked). A `dltCoefs.csv` records no picture sizes, so match its
    columns to your calibration software's camera order.
 7. **3D → Estimate Sub-frame Offsets…** — cameras that were not genlocked differ
    by a *fraction* of a frame; the fraction is found from the tracks themselves
    by minimising the triangulation residual (grid search, then a joint Powell
-   refinement) and applied after you confirm. Whole-frame alignment by eye first,
-   this afterwards.
+   refinement) and applied after you confirm. A card counts the tests and has a
+   Cancel; when the landmarks do not move enough in the window to time anything,
+   the verdict reads *flat: the landmarks do not move enough to time it* and it
+   advises against applying. Whole-frame alignment by eye first, this afterwards.
 8. **3D → Reconstruct 3D Landmarks** (Ctrl+3) — every landmark seen by ≥ 2
    cameras at an instant is triangulated (linear DLT), with DLTdv's residual
    `sqrt(Σe² / (2n−3))` per position. Tracks are interpolated at the fractional
@@ -174,6 +190,8 @@ lengths held).
    cameras** have the landmark, each of them shows its **3D rmse** beside it (the
    reconstruction residual in px, DLTdv's definition: green good, amber usable,
    red poor; also in the status bar) and the lines turn faint in every camera.
+   With only two cameras the 3D rmse never reads better than amber ("ok"): an
+   error along the line joining the two views is invisible to two cameras.
    Once **two other** cameras have it, a **◇** shows where they put it: **A**, or a click on the ◇, places it exactly there; in a camera that
    already has it, the ◇ says how many px apart the placements are; no ◇ when
    those cameras disagree or see it along one line (the label says why).
@@ -189,10 +207,26 @@ lengths held).
    every camera's silhouette agrees on, carved on a voxel grid, meshed (marching
    tetrahedra on the signed distance), with its volume in the caption. It needs
    the animal segmented in at least **three** cameras at that instant (two
-   silhouettes carve a long sliver, not the animal, and the app says so).
-   **3D → Export Mesh of This Frame…** writes OBJ/PLY. **Ctrl+E → 3D landmarks**
+   silhouettes carve a long sliver, not the animal, and the app says so). A
+   camera that frames the whole animal also votes against the space outside its
+   picture, so a tightly framed camera no longer leaves a two-camera sliver;
+   where a camera cuts the animal at its picture edge it cannot, and the app
+   warns (*Volume partly checked by two cameras only*) when more than about a
+   tenth of the volume was checked by fewer than three cameras.
+   **3D → Export Mesh of This Frame…** writes OBJ/PLY. **3D → Set World Axes…** (needs a 3D
+   result) lets you choose the world yourself: pick the landmark for the origin,
+   one that +X points toward and one that +Y points toward, either at the frame
+   on screen or as each landmark's median position over the whole result (for
+   markers that do not move); +Y is made perpendicular to X and +Z follows the
+   right-hand rule, which also gives a mirrored (left-handed) easyWand / DLTdv
+   world a proper right-handed one. The calibration and the 3D result are
+   re-expressed in that frame; the pictures and every camera's pixels are
+   unchanged. A volume carved earlier is cleared (carve again), and the
+   calibration and 3D points should be exported again. **Ctrl+E → 3D landmarks**
    writes the xyz CSV + residual sidecar, **Ctrl+E → 3D kinematics** smoothed
-   velocities and accelerations. Calibration, offsets and 3D live in the
+   velocities and accelerations. Exported 3D points are always in the same world as exported cameras. A
+   DLTdv xyzpts file keeps frames with no 3D position as empty frames, so later
+   frames stay on their own rows. Calibration, offsets and 3D live in the
    project. Most 3D entries stay clickable with one camera or no calibration
    yet, and say what is still missing.
 
@@ -226,7 +260,12 @@ board's own X/Y/Z axes from `solvePnP`, and that view's reprojection error
 colour-coded. **Click a board** to open the full-resolution frame and drag a
 corner onto where it belongs — the drop is `cornerSubPix`-refined, so a rough
 drag still lands sub-pixel. **Tick or untick any image** to choose what the fit
-uses, with *Best spread* / *All* / *None* / *Drop the worst* as shortcuts.
+uses, with *Best spread* / *All* / *None* / *Drop the worst* as shortcuts (*All* fits every
+ticked board). The board size is locked while the scan runs, holding the board
+still counts as one pose (distinct poses are what make a view count), the lens
+verdicts' pixel limits use the picture's longer side (a portrait video is judged
+like a landscape one), and the printable board saves into folders with accented
+names.
 After unticking a board or moving a corner, press **Fit the lens from the
 ticked boards**: *Next* waits for that refit, so the profile you attach is the
 one fitted from what you see. The last page's coverage map lights the boards

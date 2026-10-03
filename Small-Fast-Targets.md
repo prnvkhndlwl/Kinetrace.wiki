@@ -7,7 +7,9 @@ follow only the centre of a blob, and the test says so.
 
 Kinetrace has three **point models** — the methods that follow the points you
 click. They sit in the **Track ▾** menu; the choice applies to the next run, can
-be changed at any time, and is saved with the project.
+be changed at any time. **Each point has its own tracker** (AT / CT / MS beside
+its name in POINTS; right-click → Tracker), saved with the project, and a Track
+press tracks every selected point with its own.
 
 | Your footage | Point model | Clicking needed |
 |---|---|---|
@@ -48,7 +50,10 @@ are equally likely (two crossing, a glint on it): the track ends on the frame
 before, the run auto-pauses there with the point selected, and the user clicks
 it again. A spot whose prediction leaves the picture simply ends. With two
 clicks in a row it knows the speed; with one, the first search is wider and it
-stops if two spots there look alike. Regions are left out of a Moving spot run.
+stops if two spots there look alike, or if the click was a little off the spot
+(rather than following the strongest glint in the search area): click the spot
+more precisely, or on a second frame. In a run that holds other points too, they
+keep every frame up to a Moving spot's stop. Regions are left out of a Moving spot run.
 
 ## Test the point models on my clicks
 
@@ -66,9 +71,10 @@ them, 1.5 × its 90th-percentile miss + 2 px, then 1.6 and 2.5 × that — so a
 turning or dodging animal is offered a wide enough search;
 AllTracker and CoTracker3 (ticked by default with a GPU) are re-tracked from
 every correction. The fewest corrections win, then the fewest silent drifts,
-then the median error; a tie goes to AllTracker. **Use** sets the project's
-point model and, for Moving spot, stores the settings it found on that point
-(`cameras/<cam>/spots.json`).
+then the median error; a tie goes to AllTracker. The button names the winner and the point
+(*Use Moving spot for P1*) and sets the tracker of **that point only** (the project's default
+and your other points are untouched); for Moving spot it also stores the
+settings it found on that point (`cameras/<cam>/spots.json`).
 
 The app suggests the test in two situations: a point tracked by AllTracker /
 CoTracker3 corrected by hand on 5 of the last 20 frames, and a new point placed

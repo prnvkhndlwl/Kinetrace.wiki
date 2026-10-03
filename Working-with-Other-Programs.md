@@ -9,11 +9,11 @@ converter for scripts.
 
 | You have | Menu | Kinetrace reads |
 |---|---|---|
-| 2D tracks | **File → Import → Tracks…** | DeepLabCut CSV (from analysing a video; single animal), SLEAP CSV (1.x analysis CSV, sleap-io's `sleap` / `instances` / `points` / `frames`; one track), DLTdv / Argus xypts (one camera or all; top-left or bottom-left, from the `_pointnames.csv` sidecar), a Kinetrace `tracks.csv`. Points are matched by name; frames the file has no position for keep yours |
+| 2D tracks | **File → Import → Tracks…** | (the message counts only what was written and names any landmark it left alone because it comes from the silhouette or is a ball) DeepLabCut CSV (from analysing a video; single animal), SLEAP CSV (1.x analysis CSV, sleap-io's `sleap` / `instances` / `points` / `frames`; one track), DLTdv / Argus xypts (one camera or all; top-left or bottom-left, from the `_pointnames.csv` sidecar), a Kinetrace `tracks.csv`. Points are matched by name; frames the file has no position for keep yours |
 | a camera calibration | **File → Import → Calibration…** (also in the 3D menu) | Kinetrace `.kcal.json`, DLTdv / easyWand / Argus `dltCoefs.csv`, `easyWandData.mat`, a DLTdv8 project, **Anipose** `calibration.toml`, **OpenCV** `.yml` / `.json`, **MATLAB** `.mat` with a `cameras` struct, K + R/t JSON or text |
 | 3D points | **File → Import → 3D Points…** | Anipose `points_3d` CSV, DLTdv xyzpts, Kinetrace's xyz CSV — for the 3D view and the kinematics export |
-| camera offsets | **File → Import → Camera Offsets…** | CSV `camera, name, offset, rate` (matched by camera name) |
-| silhouettes | **File → Import → Silhouettes (mask images)…** | a folder of black / white masks named with their frame number (`mask_000012.png`), the size of the video |
+| camera offsets | **File → Import → Camera Offsets…** | CSV `camera, name, offset, rate` (matched by camera name). Re-based on your project's first camera — a table saying camA 120, camB 97, camC 130 becomes 0, −23, 10 when camA is first; a file with no row for your first camera asks whether to apply its numbers as written |
+| silhouettes | **File → Import → Silhouettes (mask images)…** | a folder of black / white masks named with their frame number (`mask_000012.png`), the size of the video. All or nothing: one wrong-sized or unreadable image refuses the folder, naming it, and nothing is stored |
 | a lens profile | 3D → Calibrate a Lens → *I already have a lens file…* (and the wand wizard's Cameras page) | Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, Argus profile lines |
 
 | You want | Menu | Kinetrace writes |
@@ -28,7 +28,11 @@ coefficients from easyWand or DLTdv usually describe a **mirrored**
 (left-handed) world, which K + R/t formats cannot hold, so the exported world
 is Kinetrace's mirrored in Z (and 3D points exported with it are mirrored the
 same way); and DLTdv's own lens correction is not an OpenCV model, so one is
-fitted to it and its largest error is named. Otherwise the exported cameras
+fitted to it and its largest error is named. **3D → Set World Axes…** (an origin
+and +X / +Y from three landmarks, +Z by the right-hand rule) gives such a
+calibration a right-handed world, so nothing is mirrored on export. Exported 3D
+points are always in the same world as the exported cameras. A DLTdv export
+(xypts or xyzpts) is only the points file and its quoted `_pointnames.csv`. Otherwise the exported cameras
 agree with Kinetrace's to about a thousandth of a pixel.
 
 ## Using Kinetrace only for camera calibration
@@ -56,7 +60,7 @@ python -m kinetrace.convert calibration IN OUT [--to anipose|opencv-yaml|opencv-
                                              [--size WxH ...] [--pixels matlab|bottom-left|opencv]
 python -m kinetrace.convert tracks   IN OUT (--video V | --size WxH --frames N)
                                              [--to dlc|dltdv|dltdv-bottomleft|wide|sparse|kinetrace]
-python -m kinetrace.convert points3d IN OUT [--to kinetrace|dltdv|anipose]
+python -m kinetrace.convert points3d IN OUT [--to kinetrace|dltdv|anipose] [--calibration CAL [--size WxH ...]]
 python -m kinetrace.convert masks    PROJECT OUT [--camera NAME] [--to json|png]
 python -m kinetrace.convert offsets  PROJECT OUT
 python -m kinetrace.convert import   PROJECT --tracks FILE [--camera NAME] [--out NEW.kinetrace]
@@ -65,12 +69,17 @@ python -m kinetrace.convert unpack   FILE.kinetrace FOLDER.kinetrace (one file -
 python -m kinetrace.convert previous PROJECT                       (back one save)
 ```
 
-The output format follows `--to`, or else the output's name (`.toml`,
+`tracks --camera K` refuses an all-cameras file for K above 1 (its rows are
+frames of the reference camera: use `import`, which maps them through the
+project's offsets); `points3d --calibration` writes the 3D points in the same
+world as the cameras `calibration` exports from that file. The output format
+follows `--to`, or else the output's name (`.toml`,
 `.yml`, `.mat`, `.kinetrace` …). A `dltCoefs.csv` records no picture sizes:
 give `--size` once for all cameras or once per camera. `import` writes the
 project folder back, only the files that change, with the previous save kept
 in its `.history/` (`previous` goes back to it; a single-file project keeps its
-previous version as `.bak`; use `--out` for a new project); do not run it on a
+previous version as `.bak`; use `--out` for a new project, which gets an identity
+of its own); do not run it on a
 project that is open in Kinetrace. New point names
 land in every camera's list, with data only in the camera imported into — the
 same shared list the app keeps.
