@@ -19,8 +19,10 @@
   there is nothing to unzip: one file per landmark and camera
   (`cameras/cam1/tracks/snout.csv`: `frame,x,y,confidence,visible,hand_placed,hidden`,
   one row per frame that has data, pixel centres counted from 0), the landmarks
-  and their settings in `points.csv`, `events.csv`, `notes.csv`, the segment per
-  frame in `silhouette/summary.csv`, the 3D result per landmark in
+  and their settings in `points.csv` (with the `animal` each belongs to; empty =
+  Scene), `events.csv`, `notes.csv`, each animal's silhouette per frame in
+  `silhouette/summary.csv` and its clicks, skeleton and settings in
+  `segment.json`, the 3D result per landmark in
   `reconstruction/points/`, JSON for the cameras, calibration and state, and NumPy
   `.npy` arrays for the silhouette outlines and body poses. The folder's
   `README.txt` says what every file is; every column is described in
@@ -75,6 +77,9 @@
   a stray click shows up there before it is saved. Moving through
   the video, zooming and toggles are not changes to save: the project reopens
   where you left it anyway.
+- **Opening another video or project** (Open Video, Open Project, Open Folder of
+  Videos, Recover Unsaved Work) with unsaved changes asks the same Save / Discard /
+  Cancel first; Cancel opens nothing.
 - A Save that fails (a full disk, a CSV open in Excel) says so, undoes itself
   and leaves the previous save as it was; your work stays in the program and in
   its recovery copy — use **File → Save Project As…** to save somewhere else.

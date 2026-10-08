@@ -19,9 +19,9 @@ converter for scripts.
 | You want | Menu | Kinetrace writes |
 |---|---|---|
 | the calibration for another program | **3D → Export Calibration…** (tick one or all) | `.kcal.json` + `dltCoefs.csv` (MATLAB pixels, for DLTdv / easyWand) + report; **Anipose** `calibration.toml`; **OpenCV** `.yml` / `.json` (K, distortion, R, t per camera); **MATLAB** `.mat` (MATLAB's fields — 1-based `K`, `IntrinsicMatrix`, `RotationMatrix` … — and OpenCV's); a **Blender** script that makes the cameras; lens profiles; `offsets.csv` |
-| 2D tracks | **File → Export Tracks…** (Ctrl+E) | wide CSV, DeepLabCut CSV, DLTdv8 xypts (one camera, or all cameras for 3D), sparse TSV, MATLAB |
+| 2D tracks | **File → Export Tracks…** (Ctrl+E) | wide CSV, DeepLabCut CSV, **DeepLabCut multi-animal** CSV (one individual per animal, Scene points under `single`), **SLEAP** analysis CSV (one track per animal + a `scene` track), DLTdv8 xypts (one camera, or all cameras for 3D), sparse TSV, MATLAB |
 | 3D | Ctrl+E | Kinetrace xyz CSV, **Anipose** `points_3d` CSV, **DLTdv** xyzpts, 3D kinematics |
-| silhouettes | Ctrl+E | polygons per frame (JSON), one PNG mask per frame |
+| silhouettes | Ctrl+E | polygons per frame (JSON), one PNG mask per frame — one file / folder per animal when there are several |
 
 Two things the calibration export tells you about when they happen:
 coefficients from easyWand or DLTdv usually describe a **mirrored**
@@ -61,7 +61,8 @@ python -m kinetrace.convert calibration IN OUT [--to anipose|opencv-yaml|opencv-
 python -m kinetrace.convert tracks   IN OUT (--video V | --size WxH --frames N)
                                              [--to dlc|dltdv|dltdv-bottomleft|wide|sparse|kinetrace]
 python -m kinetrace.convert points3d IN OUT [--to kinetrace|dltdv|anipose] [--calibration CAL [--size WxH ...]]
-python -m kinetrace.convert masks    PROJECT OUT [--camera NAME] [--to json|png]
+python -m kinetrace.convert masks    PROJECT OUT [--camera NAME] [--animal NAME] [--to json|png]
+                                             (--animal is needed when the camera has several animals)
 python -m kinetrace.convert offsets  PROJECT OUT
 python -m kinetrace.convert import   PROJECT --tracks FILE [--camera NAME] [--out NEW.kinetrace]
 python -m kinetrace.convert pack     PROJECT OUT.kinetrace         (a project folder -> one file)

@@ -1,9 +1,12 @@
 - **Forward-only tracking** (every point model runs online, forward in time): to fix the
   past, scrub back, correct, and re-track forward from there.
-- **Regions** can be circles, rectangles or polygons (Add ▾); their members are
+- **Regions** can be circles, rectangles or polygons (Point ▾); their members are
   sampled inside the outline. The animal silhouette covers the deformable case.
-- **One animal per project.** Several animals with identities are planned (the
-  segmentation sessions already support it; the UI does not yet).
+- **Several animals, no automatic re-identification.** Each animal is its own
+  layer in LAYERS, outlined and tracked in one pass, but identities come only
+  from your clicks: when an outline jumps to a look-alike, that animal's run
+  ends there (the others go on) rather than being matched back automatically.
+  Importing multi-animal track files is not supported yet (exporting is).
 - **Variable-frame-rate video** (some phone/screen recordings): frame numbers
   become ambiguous. The app detects and warns; re-encode first:
   `ffmpeg -i in.mp4 -vsync cfr -r 30 -c:v libx264 -crf 18 out.mp4`

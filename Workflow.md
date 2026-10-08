@@ -2,27 +2,45 @@
    in the window shows each step while it opens (a 4K file takes a few seconds;
    Cancel or Esc stops without changing anything); projects and extra cameras get
    the same card, and several cameras are read at once.
-2. Press **N** (or the **Add** button in the control bar under the timeline; on
+2. Press **N** (or the **Point** button in the control bar under the timeline; on
    a narrow window its buttons show only their icons — hover one for its name)
    — the cursor becomes a crosshair —
    then **click** the thing you want to track. One press, one placement:
    stray clicks never add or move anything. Points are listed in the right
-   panel (double-click to rename, checkbox to show/hide, right-click for
-   rename/appearance-lock/delete; Ctrl/Shift+click selects several).
+   panel's **LAYERS** tree: each animal with its points underneath, then
+   **Scene** for points of no animal (double-click to rename, checkbox to
+   show/hide, right-click for rename/appearance-lock/delete; a click selects
+   one row, Ctrl/Shift+click several). A new point joins the animal selected
+   in LAYERS; else the animal whose silhouette is under the click; else the
+   selected point's animal (so clicking point after point builds one animal);
+   else Scene — a notice says when a silhouette decided it, and clicking the
+   notice offers to move it. **Drag points** in LAYERS onto another animal or
+   onto Scene to move them (renamed "&lt;animal&gt; &lt;part&gt;" in every camera, one
+   Ctrl+Z step).
    **Or, while armed, drag a circle** around an object instead: the region is
    tracked as a cloud of internal points and exported as **one** point — its
    robustly fitted center. Regions survive rotation, partial occlusion, and background
    changes far better than a single point (draw the circle to match the
    object, not larger — the tracked points are sampled *inside* it).
-   **Balls** — wand balls, reflective markers, a dropped ball — get **Add ▾ →
+   **Balls** — wand balls, reflective markers, a dropped ball — get **Point ▾ →
    Ball marker (SAM circle)** instead: click the ball, and on every frame SAM
    outlines it, a circle is fitted and its centre is the point (balls about
    5 px across still work). Balls tracked in one run share one 960-px window;
    balls too far apart for it (about 740 px) are split into groups with a
    window each, and merged back when they come close, so any spacing works. A ball
    that left the picture is picked up again by a later click on it (select it,
-   Add ▾ → Ball marker, click, Track).
+   Point ▾ → Ball marker, click, Track).
    **Segment the animal (optional):** press **S** (or the **Segment** button) and **click the animal**.
+   S outlines the animal selected in LAYERS; the first click makes one (named "animal") when there is
+   none. Several animals or objects? **＋ Animal** in LAYERS adds another (with no silhouette yet: select
+   it, press S and click it, if you want its outline); every selected animal is tracked in one pass, each
+   with its own row, colour and timeline lanes, and one that is lost ends alone while the others go on.
+   With several animals and none (or several) selected, an S click does nothing and a notice asks you
+   to select one. **Delete** (above the tree) deletes what is selected — for an animal it asks whether
+   its points move to Scene (Yes) or go too (No); removing an animal cannot be undone. A skeleton template,
+   a landmark's *Data source*, *Import → Silhouettes*, *Carve Volume* and the Body run use the one
+   selected animal (they ask when several or none are selected); silhouette exports write one file per
+   animal.
    Nothing waits for this step — points alone track fine, and for an animal
    only a few pixels across (a small fish or a bird seen from far away) **skip it**:
    there is no silhouette at that size and the model grabs something bigger.
@@ -39,7 +57,9 @@
    part — one wing, one leg — track named points on it instead.
    Then choose **Skeleton ▾** in the right panel: a named landmark set for
    your study animal (lizard/iguana, quadruped, gliding mammal, flying lizard,
-   undulating body, bird/bat, or your own). Landmarks marked with a dotted square
+   undulating body, bird/bat, or your own), put on the animal selected in
+   LAYERS; its landmarks are named after that animal ("iguana snout"), so two
+   animals can share a template. Landmarks marked with a dotted square
    are *derived from the silhouette* (tail tip, midline %, feet, wing tips) and
    need no clicking; the others you place: select one, press **N**, click it.
    Place the head landmark first — it anchors the midline.
@@ -56,12 +76,14 @@
    halves the error on a small textured feature. CoTracker3 is about twice as
    fast and slightly sharper on high-contrast markers (0.74 px at 4K after
    refinement). Both get the same silhouette constraint and sub-pixel refinement.
-   **Only what is selected is tracked**: the points selected in POINTS
-   (Ctrl+A = everything) and the segment while its SEGMENT row is selected.
-   The selection is saved with the project, and with **Body** on a selected
-   landmark that is kept on the silhouette brings the segment into the run even
-   when the segment's own row is not selected. A new segment's row is selected
-   for you after **S** + click.
+   **Only what is selected in LAYERS is tracked**: a point row is that point,
+   an animal row is its silhouette and all its points (Ctrl+A = every animal
+   and every point). The button says what it covers (*Track · 3 points +
+   silhouette ▶*). A point selected alone is tracked alone — its animal's
+   silhouette does not come along — unless the animal has *Keep its points on
+   its silhouette* ticked (right-click the animal; off by default) or the point
+   is derived from the silhouette. The selection is saved with the project. An
+   animal's row is selected for you after **S** + click.
    Each point has its own tracker (AT / CT / MS beside its name; right-click →
    Tracker), and one Track press tracks each with its own — AllTracker and
    CoTracker3 points one after the other over the same frames (the pass with
@@ -97,10 +119,15 @@
    where it stopped being trustworthy. Ordinary occlusion does not trigger it.
    A Moving spot that stops ends the run there, and the other points of the
    run keep every frame up to that stop.
-   With a segment and the **Body** toggle on, a landmark that **leaves the
-   silhouette** stops the run at that frame as well (Auto-pause on or off): its
+   When an animal has *Keep its points on its silhouette* ticked, a landmark of
+   it that **leaves the silhouette** stops the run at that frame as well (Auto-pause on or off): its
    track ends on the frame before. Click it where it really is and press Track
-   again.
+   again. And when the segmentation model, having lost your animal, picks up
+   **another animal** (another bat of the colony) — the outline comes back far
+   from where yours was heading, or jumps several body lengths in one frame —
+   the run stops at the first frame your animal was missing (Auto-pause on or
+   off) and keeps nothing of the other one. Press S and click your animal where
+   it is visible again, then Track.
 5. **Review & correct**: scrub by **clicking or dragging anywhere on the
    timeline panel** — it is the scrubber, and each point's lane shows exactly
    which frames are tracked (red tint = the model was unsure there). Drag the
@@ -110,13 +137,16 @@
    ruler relabels itself at sensible 1/2/5-step intervals as you zoom, and a
    **scroll strip appears along the panel's bottom edge** showing where the
    view window sits in the whole video — click or drag it (or middle-drag
-   the lanes) to move around; the view also follows the playhead. The zoom
-   buttons next to the play controls do the same (the third shows the whole
-   video again). Hotkeys work wherever the keyboard focus is, except while you
+   the lanes) to move around; the view also follows the playhead. The three
+   magnifier buttons in the timeline's top-left corner, left of the frame
+   numbers, do the same (the third shows the whole video again). The timeline's
+   lanes follow LAYERS: each animal's silhouette lane, then its points (indented,
+   by part), then the Scene points. Hotkeys work wherever the keyboard focus is, except while you
    type a name. The full reference lives in **Help → Keyboard & Mouse Reference**. Use **F/B** keys (frame forward/back; hold Shift to
    jump by the *step* size in the control panel), arrow keys, or the frame
    box (type a number + Enter).
-   Zoom with the mouse wheel or **+/−** (anchored under the pointer); pan
+   Zoom with the mouse wheel, **+/−** (anchored under the pointer) or the zoom
+   buttons in the picture's lower-right corner (the third fits the picture); pan
    by holding the left button and moving (or middle-drag, or the **✋ Pan**
    tool, **H**). On the video a click places the selected point, a right click
    on a marker clears it on that frame, and holding the right button on a
@@ -130,7 +160,7 @@
    zoomed way in), shrink the **marker px** size in the control panel —
    markers keep a fixed on-screen size by design, but you pick that size.
    Fix any point on any frame:
-   - select it in the POINTS list and simply **click** the video (no N): it is
+   - select it in LAYERS and simply **click** the video (no N): it is
      placed there on this frame by hand (◆ on the timeline) — the way to
      digitize frames the tracker gets wrong; two quick clicks are two clicks,
      so you can step with **F** and click as fast as you like, or
@@ -142,14 +172,22 @@
    Each of these is one undo step (Ctrl+Z). A landmark derived from the
    silhouette cannot be placed by hand: switch it first with right-click →
    **Data source → Track by appearance**.
+   **Points under the wrong names** (left and right feet swapped where they
+   crossed, two balls that traded places): **Edit → Point Tools…** swaps two
+   points, moves a stretch of one point's data to another, fills one point's
+   empty frames from another, or splits a point in two at a frame, over the whole
+   video, from this frame on, the timeline's selected window or typed frames. Two
+   points selected → right-click → *Swap these two points…*; a point's right-click
+   menu → *Split it into a new point from frame N*. Each is one Ctrl+Z step, in
+   the working camera only.
 6. Press **Track** again: the points **selected in the right panel** re-seed from
    their positions on the current frame (your corrections included) and re-track
-   forward, overwriting later frames. Press Ctrl+A to select every point and the
-   segment (nothing selected = nothing tracked); Ctrl/Shift+click to pick several. `Ctrl+Z` (**Edit → Undo Last Run / Edit**) undoes the whole last tracking run — or the last hand edit — if needed.
+   forward, overwriting later frames. Press Ctrl+A to select every animal and
+   every point (nothing selected = nothing tracked); Ctrl/Shift+click to pick several. `Ctrl+Z` (**Edit → Undo Last Run / Edit**) undoes the whole last tracking run — or the last hand edit — if needed.
    **Bulk cleanup:** to wipe a bad stretch, **Shift+drag on the timeline**
    across the frames *and* the lanes you want gone, then press **Delete**.
    The drag is a marquee in both directions, so it picks the target for you:
-   drag along the **segment lane** to drop just the **silhouettes** in that
+   drag along an animal's **silhouette lane** to drop just its **silhouettes** in that
    stretch, along one or more **point lanes** to drop just **their** tracked
    data, or across both to drop both in a single undoable step. The band
    labels what Delete will clear, and right-clicking inside it offers the same
@@ -158,7 +196,7 @@
    falls back to the points selected in the right panel, asking first if none
    are. Either way the points themselves stay — only that stretch of their
    data goes. Delete with points (and no frame window) selected removes those
-   points entirely. All of it is undoable with Ctrl+Z.
+   points entirely (and their bones). All of it is undoable with Ctrl+Z.
 7. **Mark events** as you go: press **E** at a frame of interest, scrub, press
    **E** again — the name dialog offers your **existing event types in a
    dropdown**, so tagging another occurrence of "swing" is one click (type a

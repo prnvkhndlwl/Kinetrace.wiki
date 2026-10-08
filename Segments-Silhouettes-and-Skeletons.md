@@ -2,9 +2,25 @@ Point trackers hold textured features (an eye, a snout, a marker) but lose thin
 undulating tails and dark textureless bodies — measured on real 4K footage.
 The app therefore tracks the **animal as a whole** too:
 
+- **Animals are layers.** The right panel's **LAYERS** tree lists each animal
+  (an individual animal or object) with its points underneath, then **Scene**
+  for the points that belong to no animal (wand ends, reference markers on a
+  rock, calibration points). **＋ Animal** makes an animal with no silhouette —
+  the silhouette is optional — and **＋ Point** a point in the selected animal.
+  A point of an animal is named "&lt;animal&gt; &lt;part&gt;" everywhere (exports, 3D,
+  the other cameras), e.g. *squirrel snout*; the tree shows just *snout*.
+  Renaming an animal renames its points in every camera. A new point (N + click)
+  joins the selected animal, else the animal whose silhouette is under the
+  click, else the selected point's animal, else Scene. **Drag points** onto
+  another animal or onto Scene to move them (or right-click → *Move to ▸*; a
+  silhouette landmark needs its animal and does not go to Scene). Track tracks
+  exactly what is selected: an animal row = its silhouette and all its points.
+  **Delete** asks whether an animal's points move to Scene or go with it.
 - **One click defines the animal.** SAM 3 (or SAM 2.1) segments it on that frame
   and, during tracking, on every frame — following it through occlusion with a
-  memory of what it looks like. The crop that the point tracker works in follows
+  memory of what it looks like. **S** outlines the animal selected in LAYERS
+  (the first click makes one when there is none; with several animals, select
+  one first). The crop that the point tracker works in follows
   the silhouette, and extra hidden support points sampled inside the silhouette
   anchor the joint tracking to the body.
 - **Silhouette landmarks** are geometry, not appearance: the body midline
@@ -18,20 +34,30 @@ The app therefore tracks the **animal as a whole** too:
 - **Skeletons** give every landmark a fixed name so exports line up across
   videos and, later, across cameras. Built-in templates cover lizards, generic
   quadrupeds, gliding mammals, flying lizards, undulating bodies and birds/bats;
-  *Custom skeleton…* saves yours as JSON in `skeletons/`. Right-click any point
+  *Custom skeleton…* saves yours as JSON in `skeletons/`. A skeleton belongs to
+  one animal: **Skeleton ▾** puts it on the animal selected in LAYERS (asks when
+  several or none are; makes an animal when there is none), so two animals can
+  share a template ("squirrel snout", "chipmunk snout"). Select two points of one
+  animal → right-click → *Connect them with a bone*; a point's menu → *Use it as
+  &lt;animal&gt;'s head* sets the midline's anchor; the animal's menu → *Save its
+  points and bones as a skeleton template…* makes it reusable from Skeleton ▾.
+  Deleting a point removes its bones. Right-click any point
   → **Data source** to switch it between appearance tracking and a silhouette
   rule (it asks before erasing the point's existing track; Ctrl+Z brings it
   back).
-- **Points stay on the animal.** With the **Body** toggle on (default), a
+- **Points can be kept on the animal.** With the animal's *Keep its points on
+  its silhouette* ticked (right-click the animal; off by default), a
   tracked point the model puts just outside the silhouette (within about 3 % of
   the silhouette's diagonal, at least 8 px) is nudged back onto it — that is
   outline jitter. A landmark that goes further has **left** the animal: the run
   **stops at that frame**, its track ends on the frame before, and the app
   takes you there. Pulling it back onto the nearest silhouette pixel would put
   it on some other spot of the body and carry on as if nothing had happened.
-  Click it where it really is and press Track. Exempt a point that lives
-  elsewhere (a ground marker) with right-click → *May leave the segment (free
-  point)*.
+  Click it where it really is and press Track. Exempt one point of the animal
+  with right-click → *May leave its silhouette (free point)*; a mark that lives
+  elsewhere (a ground marker) belongs in Scene, whose points are never held.
+  With it ticked, selecting one of the animal's points brings its silhouette
+  into the run; without it, a point selected alone is tracked alone.
 - **Corrections are clicks.** Pause, go to the frame, press **S**, click (or
   Shift+click), press **Track**: the correction applies from that frame on. A
   landmark that leaves the silhouette stops the run (above); one that sits off

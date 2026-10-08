@@ -8,7 +8,7 @@ follow only the centre of a blob, and the test says so.
 Kinetrace has three **point models** — the methods that follow the points you
 click. They sit in the **Track ▾** menu; the choice applies to the next run, can
 be changed at any time. **Each point has its own tracker** (AT / CT / MS beside
-its name in POINTS; right-click → Tracker), saved with the project, and a Track
+its name in LAYERS; right-click → Tracker), saved with the project, and a Track
 press tracks every selected point with its own.
 
 | Your footage | Point model | Clicking needed |
@@ -16,10 +16,11 @@ press tracks every selected point with its own.
 | An animal, a person or an object whose shape you can see | **AllTracker** (default) + **Segment** (SAM 3) for the outline | one click per body part to start |
 | High-contrast painted dots or stickers, when speed matters | **CoTracker3** | one click per point |
 | A target that is only a dot — small enough to be one point (a few px to ~20 px), no shape of its own — often over a moving background (waves, ripples, sky, leaves) | **Moving spot** | the dot on two frames in a row to start; 20 frames in a row for the test |
-| A round marker (wand ball) | **Add ▾ → Ball marker** (any point model) | one click per ball |
+| A round marker (wand ball) | **Point ▾ → Ball marker** (any point model) | one click per ball |
 
 **AllTracker and SAM 3 stay the choice for animals**: they need no clicking
-beyond the first, and the silhouette keeps landmarks on the body. Moving spot
+beyond the first, and the silhouette can keep landmarks on the body (the
+animal's *Keep its points on its silhouette*). Moving spot
 is for the footage where they fail.
 
 ## Why the appearance trackers lose a small spot
@@ -78,7 +79,7 @@ settings it found on that point (`cameras/<cam>/spots.json`).
 
 The app suggests the test in two situations: a point tracked by AllTracker /
 CoTracker3 corrected by hand on 5 of the last 20 frames, and a new point placed
-on a small isolated spot in a camera with no segment.
+on a small isolated spot in a camera with no silhouette.
 
 ## Measured
 

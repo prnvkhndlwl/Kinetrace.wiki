@@ -3,20 +3,29 @@ and keep them in sync.
 
 1. **All the videos in one folder?** **File → Open Folder of Videos…** lists
    every video in it (picture size, frame rate, length): tick the ones to import
-   and pick the **base** camera — camera 1, the reference clock — with the round
-   button in its row. They open as one project, each camera named after its
+   and put them in **camera order** (Move up / Move down): camera 1 is the
+   reference clock, and the order is the order of the cameras in calibrations,
+   3D and exports — keep it the same as your calibration's. They open as one
+   project, each camera named after its
    file (files that share a name, like a `GX010001.MP4` in each of eight
    camera folders, are named after their folders instead, or get a *(2)* — every
    camera name is unique, because offsets are matched by name), saved at once as
    `<folder>/<folder>.kinetrace` unless you untick that; if a project of that
    name is already there, you are asked before it is replaced.
    Or open the first camera's video as usual, then **＋ Add video** in the
-   **CAMERAS** panel (top of the right dock) — pick one file or several at once.
+   **CAMERAS** panel (top of the right dock) — pick one file or several at once,
+   then put the project's cameras and the new ones in their order (the new ones
+   are marked *new*). **Camera order…** under the CAMERAS list reorders an open
+   project at any time: each camera keeps its points, offset, frame rate, lens and
+   calibration (offsets are re-measured from a new camera 1 — nothing moves in
+   time); a 3D result is dropped.
    Each camera appears as its own view in a grid above the timeline, showing its
    own tracked points and silhouette. **All cameras share one list of points**:
    a point added in one camera appears (greyed, not placed yet) in every other
-   camera's POINTS list; select it there, click it on the video and track it.
-   Rename and delete act on every camera at once (one Ctrl+Z step), a skeleton
+   camera's LAYERS tree, under the same animal; select it there, click it on the
+   video and track it. Animals are shared by name too (an animal made in one
+   camera appears, with no silhouette, in the others). Rename, delete and moving
+   a point to another animal act on every camera at once (one Ctrl+Z step), a skeleton
    chosen in one camera is given to the others, and a camera added later gets the
    whole list. Switching cameras keeps the selected point selected. Up to 15
    cameras. Adding a
@@ -51,12 +60,12 @@ and keep them in sync.
    the timeline are all *that camera's*; the others stay visible but view-only,
    scrolling along with the playhead through their offsets. Switching cameras
    keeps you on the same instant, so you never lose your place. A plain click on
-   another camera's picture only switches to it; with **N** (Add) armed the click
+   another camera's picture only switches to it; with **N** (Point) armed the click
    switches **and places the point there** in one go. A switch puts the segment
    tool down and drops a half-marked event (they belong to the camera you left),
-   while the toggles — Follow, Auto-pause, ROI, Body, the point model — stay as
+   while the toggles — Follow, Auto-pause, ROI, Mask, the point model — stay as
    you set them. Every camera has the same list of points, in the same order;
-   **＋ New point** above the POINTS list makes one with no position yet in every
+   **＋ Point** above the LAYERS tree makes one with no position yet in every
    camera, ready to be clicked in each. **Track ▾ → Every camera** (or
    **Shift+T** once) tracks the selected points — or all — in each camera that has
    them at this instant, ball markers included, all cameras at the same time, each
@@ -98,7 +107,20 @@ captioned "not following", whatever you do, until Sync all views is back or you
 click one to work in it; the guides in the working camera keep working, because
 they come from the other cameras' tracks) or
 **Only the working camera** (Ctrl+2 — the others are hidden and stop decoding,
-which gives scrubbing the whole disk back). Cameras may run at
+which gives scrubbing the whole disk back). With many cameras, choose which are on
+screen: each camera is ONE line in CAMERAS (its number, name and offset; **▶**
+opens its controls — Align here, the offset box, frame rate, remove) with an
+**eye** that shows / hides its view (a hidden camera is not decoded; its tracks
+still count for 3D and the guides; **Show all** brings them back). With
+**Track ▾ → Every camera**, a hidden camera is **tracked too, without being
+drawn** — the Track button says "(n hidden)" and a warning names them when the
+run starts (click it to show them all). Drag a view
+by its **title bar** onto another to move it there — only the screen changes,
+the cameras keep their numbers; right-click a title bar to hide it or put the
+views back in camera order. The choice is kept with the project. The timeline
+always shows the **working** camera (outlined in blue); where only another
+camera has a body part, its row shows a thin line (hover it: which cameras),
+so a point tracked in another view never looks lost. Cameras may run at
 *different frame rates and resolutions*: a camera at twice the reference rate is
 marked **×2** in the panel, steps two of its frames per reference frame, and
 carries its offset in its own frames. Each camera's row shows the rate it
@@ -106,6 +128,14 @@ recorded at (**30 fps**): high-speed footage is often saved for slow-motion
 playback, so the file says 30 while the camera filmed at 240 or 1000 — click
 the button and enter the real rate (marked **\***; offsets are kept, the ×n and
 every time in seconds follow). The same button fixes a single camera's speeds.
+
+**Keep a lens profile for later.** 3D → **Export Lens Profile…** saves any camera's
+lens profile at any time, however it was made (checkerboard, GoPro's lens model, a
+file): Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, or an Argus `.txt` line for a
+standard lens. 3D → **Load a Lens Profile for This Camera…** attaches a saved one to
+the working camera (the picture size must match; replacing is asked first) - for the
+same camera in another project, or another camera of the same model, lens, zoom and
+recording mode.
 
 **Identical cameras share one lens calibration.** Ten cameras of the same model,
 lens, zoom and recording mode need only one checkerboard: the lens wizard's last
@@ -116,6 +146,25 @@ model still differ slightly, so the wand fine-tunes the focal length of every
 camera sharing a profile. On a test rig that made a shared profile as accurate
 as one per camera (0.34 % camera spacing error against 2.1 % with the focal
 lengths held).
+
+**GoPro footage** (read only for videos straight from a GoPro HERO or Mission; a
+copy another program exported usually loses it). When a GoPro video opens, Kinetrace
+reads what the camera wrote into the file and warns once about what can spoil 3D:
+stabilisation left on (HyperSmooth / EIS re-warp every frame: no lens calibration
+holds), dropped frames, a camera that was knocked or moved during the recording (with
+the frame), and lens modes, frame rates or shutter speeds that differ between cameras.
+**3D → GoPro Cameras…** shows every camera's settings, its tilt from the gravity
+sensor, dropped frames and when it moved (click a *Moved* cell to go there). Every
+GoPro video also carries **GoPro's own lens model** for its recording mode, valid over
+the whole picture: use it as it is (*Use GoPro's lens model…* in that window, or
+*Use GoPro's lens without boards* in the lens wizard; it is the lens design, so each
+unit differs by about 1 % in focal length and ~10 px in centre, which the wand partly
+refines), or, better, choose **GoPro lens from the video + your boards** in the lens
+wizard: GoPro's curve is kept and only the focal length and centre are measured from
+the checkerboard, so the board need not reach the corners. On a real HERO12 2.7K Wide
+video that matched the full checkerboard fit (0.68 px) without its run-away corners.
+With timecode in every camera, Sync Cameras starts its search from the start times
+(the camera clocks are set to about a second: a starting point, not the sync).
 
 ### From cameras to 3D (the **3D** menu)
 
@@ -139,7 +188,7 @@ lengths held).
    from the wand (and, with *lens distortion* ticked, fits the distortion of the
    cameras without a profile).
    **3D → Calibrate Cameras with a Wand…** — calibrate inside the app, no
-   MATLAB: track the two ends of a wand of known length (**Add ▾ → Ball marker**
+   MATLAB: track the two ends of a wand of known length (**Point ▾ → Ball marker**
    on each ball; the same landmark names in every camera), optionally a dropped
    ball for the vertical and an independent scale check, and the wizard solves
    the cameras (sparse bundle adjustment, the easyWand principle) and reports a
@@ -242,7 +291,7 @@ helps and follows the points by transparently re-seeding when they near the
 crop edge.
 
 **Appearance lock:** right-click a point — either its marker on the video or
-its entry in the Points panel — and choose **"Lock to seed appearance"**. For
+its entry in the LAYERS panel — and choose **"Lock to seed appearance"**. For
 a distinct, rigid feature this snaps the track back whenever the point's
 original appearance is found nearby, catching slow drift. Off by default
 because it changes the plain "track the placed location" semantics. It

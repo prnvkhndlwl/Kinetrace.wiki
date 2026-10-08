@@ -11,13 +11,16 @@ to correct a point with the mouse, and export the tracks. Built for long
   picks the point model from your own clicks ([Small, fast targets](Small-Fast-Targets)).
 - **Silhouettes** with Meta's **[SAM 3 / SAM 2](https://github.com/facebookresearch/sam3)**:
   tail tip, midline points, feet and wing tips come from the outline, so thin
-  tails and textureless bodies no longer defeat tracking.
+  tails and textureless bodies no longer defeat tracking. Each animal is a
+  layer with its own points, skeleton and (optional) silhouette, so several
+  animals can be tracked in one video.
 - **Several cameras and 3D**: sync by sound or motion, wand and checkerboard
   calibration, triangulation, world axes of your own choosing, visual-hull
   volume, speeds and accelerations.
 - **Human bodies**: joints and joint angles with
   **[SAM 3D Body](https://github.com/facebookresearch/sam-3d-body)** or ViTPose.
-- **Exports** for DeepLabCut, DLTdv8, MATLAB and plain CSV.
+- **Exports** for DeepLabCut (single and multi-animal), SLEAP, DLTdv8, MATLAB
+  and plain CSV.
 - Written for users with no tracking or calibration background: every control
   explains itself, and every number comes with a plain-language verdict.
 

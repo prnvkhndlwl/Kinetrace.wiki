@@ -3,6 +3,8 @@
 | **Wide CSV** | one row per frame: `frame, P1_x, P1_y, P1_visible, P2_x, …` (blank cells = untracked) | Excel, quick plotting |
 | **Sparse TSV** | one row per tracked (frame, point): `frame  point  x  y  visible` | smallest files, pandas/R |
 | **DeepLabCut CSV** | 3 header rows (`scorer`, `bodyparts`, `coords`), `x, y, likelihood` per landmark, one row per frame | DeepLabCut, Anipose, pose notebooks |
+| **DeepLabCut multi-animal CSV** | 4 header rows (`scorer`, `individuals`, `bodyparts`, `coords`): one individual per animal in LAYERS (body parts = the part names), and the Scene points as DeepLabCut's unique body parts under `single`. Needs at least one animal with points | DeepLabCut multi-animal projects |
+| **SLEAP analysis CSV** | `track, frame_idx, instance.score, <part>.x, <part>.y, <part>.score`: one track per animal, plus a `scene` track for the Scene points. Needs at least one animal with points | SLEAP, sleap-io scripts |
 | **DLTdv8 xypts CSV** | `pt1_cam1_X, pt1_cam1_Y, …`, one row per frame, `NaN` where untracked, **top-left origin, first pixel = 1** (DLTdv8's own convention) + a `*_pointnames.csv` sidecar naming the points (the real names, CSV-quoted) and stating the convention — those two files and nothing else. A separate *bottom-left origin* entry writes the older DLTdv5 / Argus Clicker variant | DLTdv / easyWand 3D workflows |
 | **ALL CAMERAS — DLTdv8 xypts** (two or more cameras) | every camera in one file, `pt1_cam1_X, pt1_cam1_Y, pt1_cam2_X, …`, landmarks matched **by name**; row k = frame k of the reference camera (from 0), each camera sampled through its offset, `NaN` where a camera has no data; top-left, first pixel = 1; the sidecar also names the rows and each camera's video | DLTdv / easyWand / Argus / your own triangulation |
 | **MATLAB .mat** | `tracks (T×N×2)` with NaN where untracked or marked hidden, `visibility`, `manual`, `occluded`, `confidence`, `point_names`, `point_kind`, `point_source`, `point_spec`, `event_*`, `note_*`, `fps`, `segment_*` (presence, score, bbox, centroid, area, 32-point midline), `skeleton_*`, and `pixel_convention` — these pixels count from **0** (OpenCV); add 1 for MATLAB / DLTdv8 | direct MATLAB analysis |
@@ -17,14 +19,18 @@ CSV, the 3D xyzpts) that are then written into the project folder's
 `exports/` after every save — only the files whose data changed, in the
 background — so the latest tracks are always ready for the other program.
 
-**Safe to open in a spreadsheet:** no landmark, event or segment name may
+**Silhouettes** (Ctrl+E → *Silhouette outlines*, JSON polygons, or *Silhouette
+masks*, one PNG per frame) are written one file (or folder) per animal when
+there are several, named after the animal.
+
+**Safe to open in a spreadsheet:** no landmark, event or animal name may
 start with `=`, `+`, `-` or `@` — Excel and other spreadsheets would run such a
 cell as a formula. A name typed like that is refused; one that arrives in a
 file (a project or tracks from someone else, a skeleton template) loses those
 characters. Long exports (*Everything*) run in the background, counting the
 files, and can be stopped between files.
 
-When an animal is defined, the **wide CSV, DeepLabCut CSV and sparse TSV**
+When an animal has a silhouette, the **wide CSV, DeepLabCut CSV and sparse TSV**
 exports also write a `*_segment.csv` sidecar (`frame, present, score, bbox,
 centroid, area, mid0_x … mid31_y`: the 32-point body midline for curvature /
 undulation analysis). The DLTdv exports (one camera, bottom-left, ALL CAMERAS,
