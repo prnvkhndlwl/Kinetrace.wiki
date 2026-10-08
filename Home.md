@@ -36,7 +36,9 @@ tracking? Start with the **[user manual](https://github.com/prnvkhndlwl/Kinetrac
 with its Metal GPU) everything still works, only slower, and the one NVIDIA-only
 feature (SAM 3D Body) is greyed out with the reason. **Everything stays in the
 folder:** nothing is installed into the operating system, deleting the folder
-uninstalls Kinetrace, and it sends no usage data anywhere.
+uninstalls Kinetrace (your projects and exports stay where you saved them;
+**Help → Kinetrace's Folders…** lists every place it uses), and it sends no
+usage data anywhere.
 
 **Licences.** Kinetrace is free for any **non-commercial** use — research,
 teaching, study — under the [PolyForm Noncommercial License 1.0.0](https://github.com/prnvkhndlwl/Kinetrace/blob/main/LICENSE.md)

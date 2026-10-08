@@ -12,7 +12,8 @@ skeleton template is needed.
 
 Supplying SAM 3D Body: request access at
 `huggingface.co/facebook/sam-3d-body-dinov3`, put `model.ckpt` and
-`assets/mhr_model.pt` in `models/sam3d-body-dinov3/`, and clone
+`assets/mhr_model.pt` in `models/sam-3d-body-dinov3/` (the install makes that folder, with a
+`PUT_FILES_HERE.txt`; not on a Mac, where it cannot run), and clone
 `facebookresearch/sam-3d-body` into `models/sam-3d-body/`. Until then the
 Body dialog lists it greyed out and *says what is missing and where to get it*
 — it never fails at run time.
