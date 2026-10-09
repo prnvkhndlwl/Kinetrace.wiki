@@ -89,14 +89,5 @@ white spot over moving water with glints stronger than it — bright spot,
 change, 0.29 px, where the dark-spot cue stops within a few frames. On each,
 the test recommends the right cue with 0 corrections over 29 clicked frames.
 
-Real footage (2026-10-01):
-
-- **A bat over a river** (1920 × 1080, 60 fps): unusual change, 79 frames from
-  one click (AllTracker: lost after 2). **Bats in a cave** (30 fps, the
-  background flips from rock to a dark mouth): 1–16 frames per pass; it stops
-  where what is left of the bat is under a tenth of its usual change, a few
-  frames earlier than a version without that check, which carried on into the
-  dark.
-
 A run that stops is the design, not a failure: the data ends where the spot can
 no longer be told from its background, and one click carries it on.
