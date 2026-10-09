@@ -135,11 +135,16 @@ every time in seconds follow). The same button fixes a single camera's speeds.
 **Keep a lens profile for later.** 3D → **Export Lens Profile…** saves any camera's
 lens profile at any time, however it was made (checkerboard, GoPro's lens model, a
 file): Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, or an Argus `.txt` line for a
-standard lens. 3D → **Load a Lens Profile for This Camera…** attaches a saved one to
-the working camera (the picture size must match, or be the same pictures turned for a
-camera filmed on its side; replacing is asked first) - for the
-same camera in another project, or another camera of the same model, lens, zoom and
-recording mode.
+standard lens. A `.klens.json` measured from a checkerboard names its board video (name and
+path) and the frame numbers of the boards it used, so you can go back to them.
+3D → **Load a Lens Profile for Cameras…** attaches a saved one to every
+camera you tick, in one go (a rig of 5 + 5 or 4 + 4 + 2 identical cameras: one load per
+group). Each camera's row says what it records and what the file does to it: fits, fits
+turned (a camera filmed on its side), does not fit (another picture size, cannot be
+ticked) or replaces its profile (never ticked for you). **Tick every camera it fits**
+ticks the rest; untick cameras of another model, lens or mode - the same picture size
+does not prove the same lens. Use it for the same camera in another project, or for
+other cameras of the same model, lens, zoom and recording mode.
 
 **Identical cameras share one lens calibration.** Ten cameras of the same model,
 lens, zoom and recording mode need only one checkerboard: the lens wizard's last
