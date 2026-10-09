@@ -26,11 +26,10 @@ is for the footage where they fail.
 ## Why the appearance trackers lose a small spot
 
 AllTracker and CoTracker3 follow the *texture* around the click. A white spot a
-few pixels across — a flying squid's head filmed from a ship, 5312 × 2988 — has
-none of its own, the water around it has plenty, so both follow the water.
-Their confidence stays high (0.74–0.98), so auto-pause never fires: on two
-flying squid both were off within 2 frames and needed 17 / 31 corrections over
-29 / 36 clicked frames.
+few pixels across, filmed on water, has none of its own; the water around it has
+plenty, so both follow the water. Their confidence stays high (0.74–0.98), so
+auto-pause never fires: on real footage of such a spot both were off within 2
+frames.
 
 ## How Moving spot works
 
@@ -92,14 +91,6 @@ the test recommends the right cue with 0 corrections over 29 clicked frames.
 
 Real footage (2026-10-01):
 
-- **Two flying squid** filmed from a ship (5312 × 2988, 60 fps; a 4–6 px white
-  head spot, 13–16 px per frame), clicked by hand on 30 and 37 frames. The test:
-  Moving spot (bright spot, 6 px search) **0 corrections** on both, 1.4 / 0.9 px
-  median from the clicks; AllTracker and CoTracker3 **16 and 27 corrections**,
-  every one a silent drift (median 9–10 px off). The whole test took 66 / 109 s
-  on an RTX PRO 5000 (the Moving spot part 4–5 s). Started from the first two
-  clicks, a run follows each squid past the last click and stops where the spot
-  fades into the ripples (frames 111 and 124).
 - **A bat over a river** (1920 × 1080, 60 fps): unusual change, 79 frames from
   one click (AllTracker: lost after 2). **Bats in a cave** (30 fps, the
   background flips from rock to a dark mouth): 1–16 frames per pass; it stops

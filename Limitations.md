@@ -31,6 +31,13 @@
   check names the size; a 4K full-frame window took 18 GB at the full size).
   **Help → System Check…** lists, feature by feature, what this computer runs.
 - **Intel Macs** cannot run Kinetrace (PyTorch no longer builds for them).
+- **Motion sync cannot see a small, far-away mover.** 3D → Sync Cameras → Motion
+  compares how much each picture changes, on a small copy of the picture: a mover
+  under about 1 % of it (on a 2704-pixel GoPro frame, roughly 234 × 234 px or
+  less, such as a wand tip far from the camera) leaves no trace, and the result
+  reads *unclear*. Sync those cameras by **sound** instead (a clap or a beep that
+  every camera hears), or wave something large in front of every camera at the
+  start.
 
 ---
 
