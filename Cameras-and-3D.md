@@ -42,7 +42,10 @@ and keep them in sync.
    cameras' **sound tracks** (claps, voices — with a noise filter; the usual
    way for hand-started cameras) or from *how much the picture changes*
    frame to frame, each camera gets an offset and a verdict (CLEAR / WEAK /
-   NONE). It works on a stretch around the instant on screen — the motion method looks in
+   NONE). The motion method needs a change that is large in the picture (a person or
+   animal crossing, a flash, the wand close to a camera); a small object far away is too
+   little of each frame to be seen, and its verdict is NONE — use sound there. It works on
+   a stretch around the instant on screen — the motion method looks in
    exactly the window you ask for — so park the playhead near the clap first;
    Cancel stops a running search at once (also while sound is being read), and a
    silent track or a file that could not be read is named as such per camera;
