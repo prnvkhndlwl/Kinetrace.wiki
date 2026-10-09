@@ -36,6 +36,27 @@
   keep the videos beside the project folder, or put them in its `videos/`
   folder. A video that is not found where it was is looked for by name in the
   project folder, its `videos/` folder and beside it; only then does the app ask.
+- **The same picture at every frame number, on every computer.** Each OS brings
+  its own video decoder, and phone / action-camera files (edit lists, late
+  starts) have been numbered differently by different versions — with the same
+  frame count, so nothing looked wrong while every track sat a frame off. Each
+  camera's **frame fingerprint** (`cameras/<cam>/fingerprint/`: the 8 moments
+  where the picture changes most, a full-resolution crop of each, and the
+  decoder that made it) is made in the background when a video is opened and
+  saved with the project. On a computer whose decoder or video file differs, the
+  app compares this computer's frames N−2 … N+2 with each crop and says **GOOD —
+  the same pictures**, or opens a window with the evidence: the saved picture
+  beside this computer's N−1, N, N+1, the best match marked, a difference view
+  and one sentence (*cam2 shows the picture 1 frame later than where the project
+  was made*). A video that barely moves gets *cannot tell* with how far a shift
+  could move a track (GOOD < 0.5 px, OK < 2 px, POOR above). **Nothing is ever
+  re-indexed.** File → Check Video Frames on This Computer… runs it by hand; there
+  you can also add a fast-moving frame to the fingerprint of a nearly still video.
+- **Exact frames when jumping.** Every video's seeks are checked when it opens:
+  a file whose jumps land elsewhere than playing from the start (time stamps
+  that skip a dropped frame moved them by a frame here) is then read forward from
+  just before each frame — exact, a little slower; the app says so with a
+  re-encode command. Files whose jumps are exact are not slowed down.
 - **The project changes only when you save.** The files a save replaced are
   kept in the folder's `.history/` — that is the previous save; to go back to
   it run `python -m kinetrace.convert previous name.kinetrace`. A save that is

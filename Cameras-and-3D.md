@@ -136,7 +136,8 @@ every time in seconds follow). The same button fixes a single camera's speeds.
 lens profile at any time, however it was made (checkerboard, GoPro's lens model, a
 file): Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, or an Argus `.txt` line for a
 standard lens. 3D → **Load a Lens Profile for This Camera…** attaches a saved one to
-the working camera (the picture size must match; replacing is asked first) - for the
+the working camera (the picture size must match, or be the same pictures turned for a
+camera filmed on its side; replacing is asked first) - for the
 same camera in another project, or another camera of the same model, lens, zoom and
 recording mode.
 
@@ -177,7 +178,10 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    attached to it at the end; with nothing open the wizard still runs and ends
    by saving a lens file to attach later. Its first page saves the printable
    board (*Save the checkerboard to print…*). Print it, film it with that camera at the **same
-   picture size** as its videos (another size is refused, naming both), and
+   picture size** as its videos (another size is refused, naming both; a camera
+   filmed on its side or upside down records the same size, its video only plays
+   turned: film the board with the camera held normally and the profile is turned
+   to fit, exactly), and
    choose that video on the wizard's second page. The wizard finds the board,
    fits the lens (standard or fisheye model, chosen automatically: *auto* fits
    both to the same boards and says when it leaves the fisheye out because it

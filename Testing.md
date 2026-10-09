@@ -62,7 +62,17 @@ tracking on the CPU. The GitHub workflow *Install check* (started by hand from
 the Actions tab) installs from scratch on Ubuntu 22.04 / 24.04, macOS 14 and
 Windows Server 2022 through the launchers' own `--check` mode — once with a
 Python on the machine and once with every Python hidden, so the launcher has
-to fetch its private copy — then runs the CPU suites. Two audit tools are
+to fetch its private copy — then runs the CPU suites and
+`verify_decode_identity.py`: small clips that stress what differs between FFmpeg
+builds (B-frames behind an edit list, a late start, a dropped frame), generated
+with imageio-ffmpeg and decoded with that OS's OpenCV, must show the same
+picture at each frame number as the Windows fingerprints committed in
+`tests/data/decode_identity`. The frame check itself has `verify_fingerprint.py`
+(no Qt: a shifted start found as −1 / +1, a 1-px-per-frame high-speed clip, a
+still clip's "cannot tell" with its bound, a capture whose seeks land a frame
+late read exactly, a real dropped-frame file) and `verify_fingerprint_gui.py`
+(through the app: the evidence window after Open Project, exact frames typed
+into the frame box, the still-video fallback). Two audit tools are
 not suites: `tests\audit_sweep.py` drives every enabled menu entry, hotkey and
 context-menu entry in every state offscreen and must end with 0 exceptions;
 `tests/audit_gui_real.py` drives the app with real mouse clicks and key
