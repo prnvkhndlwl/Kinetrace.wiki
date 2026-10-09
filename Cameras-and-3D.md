@@ -162,8 +162,12 @@ reads what the camera wrote into the file and warns once about what can spoil 3D
 stabilisation left on (HyperSmooth / EIS re-warp every frame: no lens calibration
 holds), dropped frames, a camera that was knocked or moved during the recording (with
 the frame), and lens modes, frame rates or shutter speeds that differ between cameras.
-**3D → GoPro Cameras…** shows every camera's settings, its tilt from the gravity
-sensor, dropped frames and when it moved (click a *Moved* cell to go there). Every
+**3D → Cameras Overview…** lists every camera (GoPro or not): what it records, its lens
+profile and whether it is used, whether the 3D calibration covers it, and for GoPro
+footage its settings, its tilt from the gravity sensor, dropped frames and when it moved
+(click a *Moved* cell to go there). The same at a glance: each CAMERAS row has a lens
+badge (**lens ✓** / **lens ✗** not used / **no lens**); hover it for the details, click
+it for the overview. Every
 GoPro video also carries **GoPro's own lens model** for its recording mode, valid over
 the whole picture: use it as it is (*Use GoPro's lens model…* in that window, or
 *Use GoPro's lens without boards* in the lens wizard; it is the lens design, so each
