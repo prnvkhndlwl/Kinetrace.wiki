@@ -77,12 +77,13 @@
    fast and slightly sharper on high-contrast markers (0.74 px at 4K after
    refinement). Both get the same silhouette constraint and sub-pixel refinement.
    **Only what is selected in LAYERS is tracked**: a point row is that point,
-   an animal row is its silhouette and all its points (Ctrl+A = every animal
-   and every point). The button says what it covers (*Track · 3 points +
-   silhouette ▶*). A point selected alone is tracked alone — its animal's
-   silhouette does not come along — unless the animal has *Keep its points on
-   its silhouette* ticked (right-click the animal; off by default) or the point
-   is derived from the silhouette. The selection is saved with the project. An
+   an animal row is its silhouette only (Ctrl+click its points to track them
+   with it; Ctrl+A = every animal and every point). The button says what it
+   covers (*Track · 3 points + silhouette ▶*). A handy order: track the
+   animal's silhouette first, then its points. A point selected alone never
+   runs the silhouette; if the animal has *Keep its points on its silhouette*
+   ticked (right-click the animal; off by default) it is held on the
+   silhouette saved earlier. The selection is saved with the project. An
    animal's row is selected for you after **S** + click.
    Each point has its own tracker (AT / CT / MS beside its name; right-click →
    Tracker), and one Track press tracks each with its own — AllTracker and

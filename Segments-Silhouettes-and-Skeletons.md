@@ -14,7 +14,8 @@ The app therefore tracks the **animal as a whole** too:
   click, else the selected point's animal, else Scene. **Drag points** onto
   another animal or onto Scene to move them (or right-click → *Move to ▸*; a
   silhouette landmark needs its animal and does not go to Scene). Track tracks
-  exactly what is selected: an animal row = its silhouette and all its points.
+  exactly what is selected: an animal row = its silhouette only (and the
+  landmarks derived from it); Ctrl+click its points to track them with it.
   **Delete** asks whether an animal's points move to Scene or go with it.
 - **One click defines the animal.** SAM 3 (or SAM 2.1) segments it on that frame
   and, during tracking, on every frame — following it through occlusion with a
@@ -56,8 +57,10 @@ The app therefore tracks the **animal as a whole** too:
   Click it where it really is and press Track. Exempt one point of the animal
   with right-click → *May leave its silhouette (free point)*; a mark that lives
   elsewhere (a ground marker) belongs in Scene, whose points are never held.
-  With it ticked, selecting one of the animal's points brings its silhouette
-  into the run; without it, a point selected alone is tracked alone.
+  The outline it holds to is the one tracked in the same run (the animal's row
+  selected too) or, for points selected alone, the silhouette saved by an
+  earlier run — free on frames that have none. Selecting a point never starts
+  the silhouette program on its own.
 - **Corrections are clicks.** Pause, go to the frame, press **S**, click (or
   Shift+click), press **Track**: the correction applies from that frame on. A
   landmark that leaves the silhouette stops the run (above); one that sits off
