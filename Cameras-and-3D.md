@@ -109,8 +109,9 @@ reads its video; the others stay on the picture they last showed, dimmed and
 captioned "not following", whatever you do, until Sync all views is back or you
 click one to work in it; the guides in the working camera keep working, because
 they come from the other cameras' tracks) or
-**Only the working camera** (Ctrl+2 — the others are hidden and stop decoding,
-which gives scrubbing the whole disk back). With many cameras, choose which are on
+**Only the working camera** (Ctrl+2, or just **M** — the others are hidden and stop
+decoding, which gives scrubbing the whole disk back; **M** again puts every camera
+back in the same order and sizes, hidden ones still hidden). With many cameras, choose which are on
 screen: each camera is ONE line in CAMERAS (its number, name and offset; **▶**
 opens its controls — Align here, the offset box, frame rate, remove) with an
 **eye** that shows / hides its view (a hidden camera is not decoded; its tracks

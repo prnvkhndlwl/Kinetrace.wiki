@@ -47,7 +47,8 @@
 | Delete | Clear the timeline selection (the lanes it covers decide: silhouettes, those points' tracks, or both) — or, with no selection, delete what is selected in LAYERS (also the LAYERS **Delete** button; for an animal it asks whether its points move to Scene or go too; removing an animal cannot be undone) |
 | Esc | In this order: leave the segment tool, cancel point placement (or a half-drawn region), leave the pan tool, cancel a half-marked event, clear the timeline selection, clear the look-here line of an Alt+click, deselect the point |
 | Ctrl+Z | Undo the last tracking run or the last edit (a click, a right-click clear, Ctrl+click, Delete, Shift+X, a timeline clear). Clicks with the segment tool are not part of it (right-click a click → Remove this click) |
-| Ctrl+2 | Show only the working camera (hides the others and stops them decoding); again to show them |
+| M | Several cameras: the working camera alone, filling the view area (the others pause); M again puts every camera back where it was (same order, sizes, hidden ones stay hidden) |
+| Ctrl+2 | Show only the working camera (hides the others and stops them decoding); again to show them — the same switch as M |
 | Ctrl+Shift+2 | Active view only: only the working camera reads its video, the others stay where they are; again for Sync all views (View → Other cameras; **Sync all** in the CAMERAS panel) |
 | Ctrl+1 | Show / hide the Layers panel (View → Layers panel) |
 | Ctrl+3 / Ctrl+4 / Ctrl+5 | Reconstruct 3D landmarks / carve the volume at this frame / show the 3D view |
