@@ -25,7 +25,8 @@ to correct a point with the mouse, and export the tracks. Built for long
   explains itself, and every number comes with a plain-language verdict.
 
 **Quick start.** Get the code (*Code → Download ZIP*, or `git clone`), then
-double-click `run.bat` on Windows, `Kinetrace.command` on an Apple Silicon Mac
+double-click `run.bat` on Windows (afterwards the **Kinetrace** shortcut it
+makes), `Kinetrace.command` on an Apple Silicon Mac
 (macOS 14+), or run `./run.sh` on Ubuntu 22.04+. Nothing needs to be installed
 first — not even Python: the first run sets up everything inside the folder
 without asking anything, and ends with a **system check** saying what your

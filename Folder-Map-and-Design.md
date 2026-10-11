@@ -2,6 +2,9 @@
 run.bat / run.sh        launchers (Windows / Linux + macOS): fetch a private Python if the
                         computer has none, create .venv, install, verify, start; --check = report only
 Kinetrace.command       macOS double-click launcher (opens Terminal and runs run.sh)
+Kinetrace.lnk           Windows shortcut run.bat makes (kinetrace/winapp.py): the folder's pythonw runs
+                        kinetrace/winlaunch.py -- the app with no console, or run.bat when a setup
+                        step is due; Help -> Add Kinetrace to the Start Menu copies it (opt-in)
 update.bat / update.sh / Update.command   update to the newest published version with the app
                         closed (the same as Help -> Check for Updates)
 install.py              installs PyTorch for this machine, then requirements.txt; verifies every
