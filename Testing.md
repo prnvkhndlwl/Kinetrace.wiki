@@ -15,7 +15,12 @@ The verification suites live in `tests/` (run them with the environment's
 Python: `.venv\Scripts\python.exe` on Windows, `.venv/bin/python` on Linux and
 macOS — `tests/verify_<name>.py`; each prints `PASSED` and exits non-zero on
 failure). `tests/run_suites.py --cpu|--gpu` runs a whole group and generates
-the synthetic test videos it needs first. Ball markers have
+the synthetic test videos it needs first; `--affected` runs only the suites
+for the files you changed (the table is `tests/suite_map.py`), and `--stamp`
+prints which suites passed on exactly the current commit, for a pull request.
+Every pull request also runs the suites that need no GPU on Ubuntu and
+Windows on GitHub (the **PR check**), which must pass before it is merged.
+Ball markers have
 `verify_balls.py` and the automatic re-track `verify_retrack.py` (both GPU);
 `verify_sweep_fixes.py` pins the fixes of the 2026-09-22 release sweep —
 camera timing and exports, undo and keyframes, the multi-camera, canvas and
