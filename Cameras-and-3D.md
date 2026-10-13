@@ -229,7 +229,15 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    pairs agree that a camera is off, the page says by how much and with what
    evidence, and offers **Apply these offsets and calibrate** (one Ctrl+Z takes
    the offsets and the calibration made at them back) or **Calibrate with the
-   offsets as they are**. **3D → Export Calibration…** writes
+   offsets as they are**. **Show in 3D** (before *Use this calibration*) draws the
+   calibration: each camera's pose pyramid and its full **field of view** (the
+   picture's border, lens included, turned into rays, to a flat far plane past
+   the wand — Blender / Qualisys style), every wand position used, coloured
+   good / ok / poor / rejected (hover: frame and error), and the space seen by
+   **at least N cameras** (translucent; counted by projecting a voxel grid through
+   each camera, up to its far plane) with "the wand cloud lies x % inside it"
+   and a verdict (≥ 90 % good, ≥ 70 % ok). Every layer is its own tick, and
+   **Cameras ▾** picks the cameras drawn and counted. **3D → Export Calibration…** writes
    a self-describing `.kcal.json` for your animal projects, a `_dltCoefs.csv`
    (MATLAB 1-based pixels) for DLTdv users and the report as text; when a
    camera has a lens correction the csv is for lens-corrected pixels and a
@@ -261,7 +269,9 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    cameras at an instant is triangulated (linear DLT), with DLTdv's residual
    `sqrt(Σe² / (2n−3))` per position. Tracks are interpolated at the fractional
    local frame of each camera. The **3D view** (**3D → Show 3D View**, Ctrl+5)
-   opens and follows the playhead, and a verdict comes with the numbers (GOOD /
+   opens and follows the playhead (with a calibration it also has the wand
+   calibration layers: a click on a wand end jumps to its frame; after a reopen
+   the wand is rebuilt from its two landmarks), and a verdict comes with the numbers (GOOD /
    USABLE, with care / NOT TRUSTWORTHY, the worst landmark named). Where one
    camera disagrees with the others, a magenta band marks the stretch on that
    camera's timeline lanes. **Epipolar guides** (switched on whenever a
