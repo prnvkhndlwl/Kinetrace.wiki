@@ -38,6 +38,11 @@
   reads *unclear*. Sync those cameras by **sound** instead (a clap or a beep that
   every camera hears), or wave something large in front of every camera at the
   start.
+- **The wand's timing check finds whole frames only.** It suggests an offset only
+  when every pair of cameras agrees, and only for a camera that shares at least
+  30 wand frames with another; the fraction of a frame left over is for **3D →
+  Estimate Sub-frame Offsets**. A wand always carried the same way at the same
+  speed cannot time a camera (any offset looks alike): wave it in every direction.
 
 ---
 
