@@ -216,7 +216,29 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    rejected as outliers; *Find it automatically* for the focal length works when
    only some cameras have a lens profile; **Use this calibration** makes it the project's. It
    opens with one camera too, to review the wand tracking, and says a second
-   camera is needed before it can calibrate. **3D → Export Calibration…** writes
+   camera is needed before it can calibrate.
+   **Any of the cameras:** the wand page has a tick per camera (*Cameras to
+   calibrate*); the cameras that share at least 10 wand frames with another are
+   ticked, a camera where the wand was never clicked is unticked and says so,
+   and any camera can be left out by hand. A camera left out is **not
+   calibrated**: 3D (Reconstruct, Volume, the guides, the 3D view) runs on the
+   calibrated cameras — two are enough — and each step names the cameras it
+   left out. Track the wand in them later and calibrate again with them ticked.
+   **Timing check:** before solving, every pair of ticked cameras is tested for
+   a whole-frame sync mistake (the share of wand clicks that fit one epipolar
+   geometry, with one camera's offset moved up to 30 frames each way). When the
+   pairs agree that a camera is off, the page says by how much and with what
+   evidence, and offers **Apply these offsets and calibrate** (one Ctrl+Z takes
+   the offsets and the calibration made at them back) or **Calibrate with the
+   offsets as they are**. **Show in 3D** (before *Use this calibration*) draws the
+   calibration: each camera's pose pyramid and its full **field of view** (the
+   picture's border, lens included, turned into rays, to a flat far plane past
+   the wand — Blender / Qualisys style), every wand position used, coloured
+   good / ok / poor / rejected (hover: frame and error), and the space seen by
+   **at least N cameras** (translucent; counted by projecting a voxel grid through
+   each camera, up to its far plane) with "the wand cloud lies x % inside it"
+   and a verdict (≥ 90 % good, ≥ 70 % ok). Every layer is its own tick, and
+   **Cameras ▾** picks the cameras drawn and counted. **3D → Export Calibration…** writes
    a self-describing `.kcal.json` for your animal projects, a `_dltCoefs.csv`
    (MATLAB 1-based pixels) for DLTdv users and the report as text; when a
    camera has a lens correction the csv is for lens-corrected pixels and a
@@ -232,7 +254,11 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    convention (DLTdv/easyWand count from 1, y down — the default, chosen anew
    for every file; a `.kcal.json` or a K + R/t file states its own and the
    choice is locked). A `dltCoefs.csv` records no picture sizes, so match its
-   columns to your calibration software's camera order.
+   columns to your calibration software's camera order. Every camera can also be
+   set to **not calibrated** (a file with fewer cameras than the project leaves
+   the rest so); the exports then hold the calibrated cameras under their own
+   names, and a `dltCoefs.csv` of such a calibration comes with a README saying
+   which camera each column is.
 7. **3D → Estimate Sub-frame Offsets…** — cameras that were not genlocked differ
    by a *fraction* of a frame; the fraction is found from the tracks themselves
    by minimising the triangulation residual (grid search, then a joint Powell
@@ -244,7 +270,9 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    cameras at an instant is triangulated (linear DLT), with DLTdv's residual
    `sqrt(Σe² / (2n−3))` per position. Tracks are interpolated at the fractional
    local frame of each camera. The **3D view** (**3D → Show 3D View**, Ctrl+5)
-   opens and follows the playhead, and a verdict comes with the numbers (GOOD /
+   opens and follows the playhead (with a calibration it also has the wand
+   calibration layers: a click on a wand end jumps to its frame; after a reopen
+   the wand is rebuilt from its two landmarks - without them, the cameras and the space they cover only), and a verdict comes with the numbers (GOOD /
    USABLE, with care / NOT TRUSTWORTHY, the worst landmark named). Where one
    camera disagrees with the others, a magenta band marks the stretch on that
    camera's timeline lanes. **Epipolar guides** (switched on whenever a
