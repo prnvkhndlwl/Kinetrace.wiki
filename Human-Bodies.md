@@ -67,7 +67,7 @@ for a 113k-triangle body, against 259 ms for one `fillConvexPoly` per
 triangle). `File → Export → Body Side-by-side Video…` writes exactly that to an MP4
 through the same compose function, so the window and the file cannot drift.
 
-**Exports** (**File → Export → Body Joint Positions… / Export Joint Angles…**): joint
+**Exports** (**File → Export → Body Joint Positions… / Body Joint Angles…**): joint
 positions (pixels, plus X/Y/Z in metres in the camera's frame — x right, y
 down, z away — with an `xyz_frame` column when 3D), joint angles with deg/s,
 and a plain-language report — which model, how many frames had a person,
