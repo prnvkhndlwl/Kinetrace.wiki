@@ -285,9 +285,9 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    picture's edges (or ends at the vanishing point / the other camera when that
    is in the picture; dotted where a lens model is only guessing). Once **two
    cameras** have the landmark, each of them shows its **3D rmse** beside it (the
-   reconstruction residual in px, DLTdv's definition: green good, amber usable,
+   reconstruction residual in px, DLTdv's definition: green good, yellow usable,
    red poor; also in the status bar) and the lines turn faint in every camera.
-   With only two cameras the 3D rmse never reads better than amber ("ok"): an
+   With only two cameras the 3D rmse never reads better than yellow ("ok"): an
    error along the line joining the two views is invisible to two cameras.
    Once **two other** cameras have it, a **◇** shows where they put it: **A**, or a click on the ◇, places it exactly there; in a camera that
    already has it, the ◇ says how many px apart the placements are; no ◇ when
