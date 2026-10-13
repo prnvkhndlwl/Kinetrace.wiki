@@ -191,7 +191,8 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    picture size** as its videos (another size is refused, naming both; a camera
    filmed on its side or upside down records the same size, its video only plays
    turned: film the board with the camera held normally and the profile is turned
-   to fit, exactly), and
+   to fit, exactly; a Kinetrace lens file saved before the turn was recorded asks
+   you to *find its checkerboard video* and reads the turn from it), and
    choose that video on the wizard's second page. The wizard finds the board,
    fits the lens (standard or fisheye model, chosen automatically: *auto* fits
    both to the same boards and says when it leaves the fisheye out because it
