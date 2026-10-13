@@ -271,7 +271,7 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    local frame of each camera. The **3D view** (**3D → Show 3D View**, Ctrl+5)
    opens and follows the playhead (with a calibration it also has the wand
    calibration layers: a click on a wand end jumps to its frame; after a reopen
-   the wand is rebuilt from its two landmarks), and a verdict comes with the numbers (GOOD /
+   the wand is rebuilt from its two landmarks - without them, the cameras and the space they cover only), and a verdict comes with the numbers (GOOD /
    USABLE, with care / NOT TRUSTWORTHY, the worst landmark named). Where one
    camera disagrees with the others, a magenta band marks the stretch on that
    camera's timeline lanes. **Epipolar guides** (switched on whenever a
