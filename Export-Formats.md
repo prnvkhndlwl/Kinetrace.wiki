@@ -10,10 +10,10 @@
 | **MATLAB .mat** | `tracks (T×N×2)` with NaN where untracked or marked hidden, `visibility`, `manual`, `occluded`, `confidence`, `point_names`, `point_kind`, `point_source`, `point_spec`, `event_*`, `note_*`, `fps`, `segment_*` (presence, score, bbox, centroid, area, 32-point midline), `skeleton_*`, and `pixel_convention` — these pixels count from **0** (OpenCV); add 1 for MATLAB / DLTdv8 | direct MATLAB analysis |
 | **3D landmarks CSV** | `frame, name_X, name_Y, name_Z, …` per reference frame (NaN where < 2 cameras) + a `*_xyzres.csv` sidecar with each position's residual (px), camera count, and how far each camera disagrees (`name_camK_px`) | 3D positions; the same layout as DLTdv's xyzpts |
 | **3D kinematics CSV** | a first line starting with `#` (unit, fps, the smoothing used — read it with `comment='#'`), then `frame, time_s` and per landmark the smoothed `X Y Z`, `Vx Vy Vz speed`, `Ax Ay Az acc` (project units per second), with the smoothing cutoff (chosen by residual analysis, or yours); stretches shorter than 12 frames keep their positions with blank velocity and acceleration; plus a plain-English `*_report.txt` with hand checks | velocities and accelerations |
-| **Mesh (3D → Export Mesh of This Frame…)** | the carved volume hull of one frame as OBJ or PLY, in the calibration's world units | Blender, MeshLab, MATLAB `stlread`/`readSurfaceMesh` |
-| **Everything** | every format of the export dialog with one base name — the DLTdv8 convention once (no bottom-left copy), ALL CAMERAS only with two or more cameras, the 3D files only once there is a reconstruction (the mesh is exported from the 3D menu); the events / segment files once, beside the wide CSV. Runs in the background with a count and a Cancel; a format that cannot be written (a `.mat` open in MATLAB) does not stop the others, and the failures are listed at the end | — |
+| **Mesh (File → Export → Mesh of This Frame…)** | the carved volume hull of one frame as OBJ or PLY, in the calibration's world units | Blender, MeshLab, MATLAB `stlread`/`readSurfaceMesh` |
+| **Everything** | every format of the export dialog with one base name — the DLTdv8 convention once (no bottom-left copy), ALL CAMERAS only with two or more cameras, the 3D files only once there is a reconstruction (the mesh is exported from File → Export → Mesh of This Frame); the events / segment files once, beside the wide CSV. Runs in the background with a count and a Cancel; a format that cannot be written (a `.mat` open in MATLAB) does not stop the others, and the failures are listed at the end | — |
 
-**Kept up to date at every save:** **File → Keep Exports Up to Date…** ticks
+**Kept up to date at every save:** **File → Export → Keep Exports Up to Date…** ticks
 formats (DLTdv8 per camera or every camera for 3D, DeepLabCut, MATLAB, wide
 CSV, the 3D xyzpts) that are then written into the project folder's
 `exports/` after every save — only the files whose data changed, in the
@@ -40,8 +40,8 @@ and segment files go with the other exports, not beside xypts files.
 In a multi-camera project the suggested file names carry the camera's name
 (`myproject_cam2_tracks.csv`, `…_overlay.mp4`), so one camera's files never
 overwrite another's. 3D points are always exported in the same world as the
-cameras of **3D → Export Calibration…** (and **3D → Set World Axes…** lets you
-choose that world). **File → Export Overlay Video…** writes an MP4 that plays at
+cameras of **File → Export → Calibration…** (and **3D → Set World Axes…** lets you
+choose that world). **File → Export → Overlay Video…** writes an MP4 that plays at
 the video file's own frame rate.
 
 Coordinates are pixels in the native video resolution, x right, y down, with

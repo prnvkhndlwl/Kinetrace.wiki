@@ -64,10 +64,10 @@ backend returns a mesh it is drawn (the right way out) as a shaded **3D body sha
 stick figure (`BodyTrack.mesh`, float16, sparse per (frame, person), ~110 kB a
 frame; batched depth-sliced painter's algorithm with backface culling — 48 ms
 for a 113k-triangle body, against 259 ms for one `fillConvexPoly` per
-triangle). `Body → Export Side-by-side Video…` writes exactly that to an MP4
+triangle). `File → Export → Body Side-by-side Video…` writes exactly that to an MP4
 through the same compose function, so the window and the file cannot drift.
 
-**Exports** (**Body → Export Joint Positions… / Export Joint Angles…**): joint
+**Exports** (**File → Export → Body Joint Positions… / Export Joint Angles…**): joint
 positions (pixels, plus X/Y/Z in metres in the camera's frame — x right, y
 down, z away — with an `xyz_frame` column when 3D), joint angles with deg/s,
 and a plain-language report — which model, how many frames had a person,

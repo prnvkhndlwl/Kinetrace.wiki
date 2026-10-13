@@ -10,16 +10,16 @@ converter for scripts.
 | You have | Menu | Kinetrace reads |
 |---|---|---|
 | 2D tracks | **File → Import → Tracks…** | (the message counts only what was written and names any landmark it left alone because it comes from the silhouette or is a ball) DeepLabCut CSV (from analysing a video; single animal), SLEAP CSV (1.x analysis CSV, sleap-io's `sleap` / `instances` / `points` / `frames`; one track), DLTdv / Argus xypts (one camera or all; top-left or bottom-left, from the `_pointnames.csv` sidecar), a Kinetrace `tracks.csv`. Points are matched by name; frames the file has no position for keep yours |
-| a camera calibration | **File → Import → Calibration…** (also in the 3D menu) | Kinetrace `.kcal.json`, DLTdv / easyWand / Argus `dltCoefs.csv`, `easyWandData.mat`, a DLTdv8 project, **Anipose** `calibration.toml`, **OpenCV** `.yml` / `.json`, **MATLAB** `.mat` with a `cameras` struct, K + R/t JSON or text |
+| a camera calibration | **File → Import → Calibration…** | Kinetrace `.kcal.json`, DLTdv / easyWand / Argus `dltCoefs.csv`, `easyWandData.mat`, a DLTdv8 project, **Anipose** `calibration.toml`, **OpenCV** `.yml` / `.json`, **MATLAB** `.mat` with a `cameras` struct, K + R/t JSON or text |
 | 3D points | **File → Import → 3D Points…** | Anipose `points_3d` CSV, DLTdv xyzpts, Kinetrace's xyz CSV — for the 3D view and the kinematics export |
 | camera offsets | **File → Import → Camera Offsets…** | CSV `camera, name, offset, rate` (matched by camera name). Re-based on your project's first camera — a table saying camA 120, camB 97, camC 130 becomes 0, −23, 10 when camA is first; a file with no row for your first camera asks whether to apply its numbers as written |
 | silhouettes | **File → Import → Silhouettes (mask images)…** | a folder of black / white masks named with their frame number (`mask_000012.png`), the size of the video. All or nothing: one wrong-sized or unreadable image refuses the folder, naming it, and nothing is stored |
-| a lens profile | 3D → Calibrate a Lens → *I already have a lens file…* (and the wand wizard's Cameras page) | Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, Argus profile lines |
+| a lens profile | 3D → Calibrate → Calibrate a Lens → *I already have a lens file…* (and the wand wizard's Cameras page) | Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, Argus profile lines |
 
 | You want | Menu | Kinetrace writes |
 |---|---|---|
-| the calibration for another program | **3D → Export Calibration…** (tick one or all) | `.kcal.json` + `dltCoefs.csv` (MATLAB pixels, for DLTdv / easyWand) + report; **Anipose** `calibration.toml`; **OpenCV** `.yml` / `.json` (K, distortion, R, t per camera); **MATLAB** `.mat` (MATLAB's fields — 1-based `K`, `IntrinsicMatrix`, `RotationMatrix` … — and OpenCV's); a **Blender** script that makes the cameras; lens profiles; `offsets.csv` |
-| 2D tracks | **File → Export Tracks…** (Ctrl+E) | wide CSV, DeepLabCut CSV, **DeepLabCut multi-animal** CSV (one individual per animal, Scene points under `single`), **SLEAP** analysis CSV (one track per animal + a `scene` track), DLTdv8 xypts (one camera, or all cameras for 3D), sparse TSV, MATLAB |
+| the calibration for another program | **File → Export → Calibration…** (tick one or all) | `.kcal.json` + `dltCoefs.csv` (MATLAB pixels, for DLTdv / easyWand) + report; **Anipose** `calibration.toml`; **OpenCV** `.yml` / `.json` (K, distortion, R, t per camera); **MATLAB** `.mat` (MATLAB's fields — 1-based `K`, `IntrinsicMatrix`, `RotationMatrix` … — and OpenCV's); a **Blender** script that makes the cameras; lens profiles; `offsets.csv` |
+| 2D tracks | **File → Export → Tracks…** (Ctrl+E) | wide CSV, DeepLabCut CSV, **DeepLabCut multi-animal** CSV (one individual per animal, Scene points under `single`), **SLEAP** analysis CSV (one track per animal + a `scene` track), DLTdv8 xypts (one camera, or all cameras for 3D), sparse TSV, MATLAB |
 | 3D | Ctrl+E | Kinetrace xyz CSV, **Anipose** `points_3d` CSV, **DLTdv** xyzpts, 3D kinematics |
 | silhouettes | Ctrl+E | polygons per frame (JSON), one PNG mask per frame — one file / folder per animal when there are several |
 
@@ -39,10 +39,10 @@ agree with Kinetrace's to about a thousandth of a pixel.
 
 1. Open one video per camera (File → Open Folder of Videos… for a folder of them,
    or File → Open Video, then ＋ Add video in the CAMERAS panel), line the
-   cameras up (3D → Sync Cameras), and calibrate
-   (3D → Calibrate a Lens for wide-angle cameras, then 3D → Calibrate Cameras
+   cameras up (3D → Sync → Sync Cameras), and calibrate
+   (3D → Calibrate → Calibrate a Lens for wide-angle cameras, then 3D → Calibrate → Calibrate Cameras
    with a Wand).
-2. **3D → Export Calibration…** and tick the program you use next: Anipose's
+2. **File → Export → Calibration…** and tick the program you use next: Anipose's
    `calibration.toml` goes in Anipose's calibration folder (rename it
    `calibration.toml`); the OpenCV files load with `cv2.FileStorage`; the
    MATLAB file with `load`; the Blender script runs in Blender's Scripting tab;
@@ -93,7 +93,7 @@ writable without Kinetrace: open `cameras/<camera>/tracks/<landmark>.csv` in
 any program. Every file and column is described in
 **[docs/FORMAT.md](https://github.com/prnvkhndlwl/Kinetrace/blob/main/docs/FORMAT.md)**,
 with a Python reader and a three-file project you can write by hand. For
-DeepLabCut, DLTdv and MATLAB's own formats, **File → Keep Exports Up to Date…**
+DeepLabCut, DLTdv and MATLAB's own formats, **File → Export → Keep Exports Up to Date…**
 writes them into the project's `exports/` folder at every save.
 
 ## Pixel conventions at a glance

@@ -31,7 +31,7 @@
   check names the size; a 4K full-frame window took 18 GB at the full size).
   **Help → System Check…** lists, feature by feature, what this computer runs.
 - **Intel Macs** cannot run Kinetrace (PyTorch no longer builds for them).
-- **Motion sync cannot see a small, far-away mover.** 3D → Sync Cameras → Motion
+- **Motion sync cannot see a small, far-away mover.** 3D → Sync → Sync Cameras → Motion
   compares how much each picture changes, on a small copy of the picture: a mover
   under about 1 % of it (on a 2704-pixel GoPro frame, roughly 234 × 234 px or
   less, such as a wand tip far from the camera) leaves no trace, and the result
@@ -41,6 +41,7 @@
 - **The wand's timing check finds whole frames only.** It suggests an offset only
   when every pair of cameras agrees, and only for a camera that shares at least
   30 wand frames with another; the fraction of a frame left over is for **3D →
+  Sync →
   Estimate Sub-frame Offsets**. A wand always carried the same way at the same
   speed cannot time a camera (any offset looks alike): wave it in every direction.
 

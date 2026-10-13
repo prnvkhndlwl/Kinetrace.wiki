@@ -209,7 +209,7 @@ again* (*Not now* asks again next time).
    **E** again — the name dialog offers your **existing event types in a
    dropdown**, so tagging another occurrence of "swing" is one click (type a
    new name to create a new type). All occurrences of a type share one color
-   on the timeline, and the Events menu groups them ("swing (3×)" opens the
+   on the timeline, and they are grouped in Edit → Events ("swing (3×)" opens the
    list of its occurrences). Click a ribbon to select its window and jump
    there; right-click to rename, retime, or delete. Events are saved in the
    project and included in exports.

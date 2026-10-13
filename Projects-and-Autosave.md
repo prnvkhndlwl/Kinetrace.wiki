@@ -68,12 +68,12 @@
   unchanged); a file it cannot read is named in the message, with the row for a
   table. A project that stores no video path for a camera asks you to locate
   the video.
-- **One file to send:** **File → Export Project as One File…** writes the whole
+- **One file to send:** **File → Export → Project as One File…** writes the whole
   project as one `.kinetrace` file (a zip of the same files) to e-mail or
   archive; File → Open Project opens it. A project saved before 2026-09-29 is
   such a single file: its first Save offers to turn it into a folder (the file
   is kept as `name.kinetrace.bak`).
-- **Files for other programs at every save:** **File → Keep Exports Up to Date…**
+- **Files for other programs at every save:** **File → Export → Keep Exports Up to Date…**
   ticks DLTdv8 (one file per camera, or every camera for 3D), DeepLabCut, MATLAB,
   a wide CSV or the 3D xyzpts; they are then written into the project's
   `exports/` folder after every save, only when their data changed.

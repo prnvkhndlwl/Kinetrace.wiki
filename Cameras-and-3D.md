@@ -38,7 +38,7 @@ and keep them in sync.
    0*. A camera switched on N frames **after** the reference has offset **−N**;
    one switched on earlier has +N. That meaning does not change when you switch
    which camera you are working in.
-   The quick way is **3D → Sync Cameras (Sound / Motion)…**: from the
+   The quick way is **3D → Sync → Sync Cameras (Sound / Motion)…**: from the
    cameras' **sound tracks** (claps, voices — with a noise filter; the usual
    way for hand-started cameras) or from *how much the picture changes*
    frame to frame, each camera gets an offset and a verdict (CLEAR / WEAK /
@@ -133,12 +133,12 @@ playback, so the file says 30 while the camera filmed at 240 or 1000 — click
 the button and enter the real rate (marked **\***; offsets are kept, the ×n and
 every time in seconds follow). The same button fixes a single camera's speeds.
 
-**Keep a lens profile for later.** 3D → **Export Lens Profile…** saves any camera's
+**Keep a lens profile for later.** File → Export → **Lens Profile…** saves any camera's
 lens profile at any time, however it was made (checkerboard, GoPro's lens model, a
 file): Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, or an Argus `.txt` line for a
 standard lens. A `.klens.json` measured from a checkerboard names its board video (name and
 path) and the frame numbers of the boards it used, so you can go back to them.
-3D → **Load a Lens Profile for Cameras…** attaches a saved one to every
+3D → Calibrate → **Load a Lens Profile for Cameras…** attaches a saved one to every
 camera you tick, in one go (a rig of 5 + 5 or 4 + 4 + 2 identical cameras: one load per
 group). Each camera's row says what it records and what the file does to it: fits, fits
 turned (a camera filmed on its side), does not fit (another picture size, cannot be
@@ -182,7 +182,7 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
 
 ### From cameras to 3D (the **3D** menu)
 
-6. **3D → Calibrate a Lens (checkerboard)…** — for wide-angle / action
+6. **3D → Calibrate → Calibrate a Lens (checkerboard)…** — for wide-angle / action
    cameras (needed) or when unsure (the report says in pixels whether it
    matters). Best with the project of that camera open, so the profile can be
    attached to it at the end; with nothing open the wizard still runs and ends
@@ -205,7 +205,7 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    lengths from the checkerboards, with only some it refines the focal lengths
    from the wand (and, with *lens distortion* ticked, fits the distortion of the
    cameras without a profile).
-   **3D → Calibrate Cameras with a Wand…** — calibrate inside the app, no
+   **3D → Calibrate → Calibrate Cameras with a Wand…** — calibrate inside the app, no
    MATLAB: track the two ends of a wand of known length (**Point ▾ → Ball marker**
    on each ball; the same landmark names in every camera), optionally a dropped
    ball for the vertical and an independent scale check, and the wizard solves
@@ -240,12 +240,12 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    **at least N cameras** (translucent, drawn over the fields of view; counted by projecting a voxel grid through
    each camera, up to its far plane) with "the wand cloud lies x % inside it"
    and a verdict (≥ 90 % good, ≥ 70 % ok). Every layer is its own tick, and
-   **Cameras ▾** picks the cameras drawn and counted. **3D → Export Calibration…** writes
+   **Cameras ▾** picks the cameras drawn and counted. **File → Export → Calibration…** writes
    a self-describing `.kcal.json` for your animal projects, a `_dltCoefs.csv`
    (MATLAB 1-based pixels) for DLTdv users and the report as text; when a
    camera has a lens correction the csv is for lens-corrected pixels and a
    `_dltCoefs_README.txt` says so.
-   **3D → Import Calibration…** — a `.kcal.json`, or the 11-parameter DLT that
+   **File → Import → Calibration…** — a `.kcal.json`, or the 11-parameter DLT that
    DLTdv / easyWand / Argus write (`…dltCoefs.csv`, one column per camera), an
    `…easyWandData.mat`, a DLTdv8 `…dvProject.mat` saved as MATLAB v7, which
    also carries DLTdv's lens undistortion (its local-weighted-mean transform is
@@ -261,7 +261,7 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    the rest so); the exports then hold the calibrated cameras under their own
    names, and a `dltCoefs.csv` of such a calibration comes with a README saying
    which camera each column is.
-7. **3D → Estimate Sub-frame Offsets…** — cameras that were not genlocked differ
+7. **3D → Sync → Estimate Sub-frame Offsets…** — cameras that were not genlocked differ
    by a *fraction* of a frame; the fraction is found from the tracks themselves
    by minimising the triangulation residual (grid search, then a joint Powell
    refinement) and applied after you confirm. A card counts the tests and has a
@@ -310,7 +310,7 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    where a camera cuts the animal at its picture edge it cannot, and the app
    warns (*Volume partly checked by two cameras only*) when more than about a
    tenth of the volume was checked by fewer than three cameras.
-   **3D → Export Mesh of This Frame…** writes OBJ/PLY. **3D → Set World Axes…** (needs a 3D
+   **File → Export → Mesh of This Frame…** writes OBJ/PLY. **3D → Set World Axes…** (needs a 3D
    result) lets you choose the world yourself: pick the landmark for the origin,
    one that +X points toward and one that +Y points toward, either at the frame
    on screen or as each landmark's median position over the whole result (for
