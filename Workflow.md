@@ -1,7 +1,8 @@
 New here? **Help → Take the Interface Tour** lights each part of the window in turn
 (→ / Enter next, ← back, Esc leave) and changes nothing you have set up; with no
 video open it first opens a demo video Kinetrace makes, already tracked on its first
-100 frames, to try things on. The first start offers it once.
+100 frames, its points selected so Track carries them on at once. The first start
+offers it once.
 
 1. **Open a video** (Ctrl+O) — any common format/codec via OpenCV/FFmpeg. A card
    in the window shows each step while it opens (a 4K file takes a few seconds;
