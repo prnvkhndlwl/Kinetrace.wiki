@@ -31,7 +31,8 @@ makes), `Kinetrace.command` on an Apple Silicon Mac
 first — not even Python: the first run sets up everything inside the folder
 without asking anything, and ends with a **system check** saying what your
 computer can run — details in **[Install & run](Install-and-Run)**. New to
-tracking? Start with the **[user manual](https://github.com/prnvkhndlwl/Kinetrace/blob/main/docs/MANUAL.md)**.
+tracking? The first start offers a one-minute **tour of the window** on a demo video
+(again any time: Help → Take the Interface Tour); then the **[user manual](https://github.com/prnvkhndlwl/Kinetrace/blob/main/docs/MANUAL.md)**.
 
 **Any computer:** an NVIDIA GPU is used when present; without one (or on a Mac,
 with its Metal GPU) everything still works, only slower, and the one NVIDIA-only

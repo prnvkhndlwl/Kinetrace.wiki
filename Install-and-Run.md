@@ -250,7 +250,8 @@ still missing.
 **Inside the Kinetrace folder** (deleting the folder removes all of these):
 the environment (`.venv`), the models (`models/`), the error and install logs
 (`logs/`), unsaved-work recovery copies (`recovery/`), saved skeletons
-(`skeletons/`), your settings (`settings.ini`), on a Mac `Kinetrace.app` and on
+(`skeletons/`), the tour's demo video (`demo/`, made by Help → Take the Interface
+Tour), your settings (`settings.ini`), on a Mac `Kinetrace.app` and on
 Windows the `Kinetrace` shortcut (its icon is `.venv\kinetrace.ico`).
 
 **Outside it:**
@@ -326,7 +327,7 @@ made with `git clone` is updated with git: on a Mac whose Command Line Tools
 are missing or broken (often after a macOS upgrade), *Update now* stays off and
 the window says how to repair them (`xcode-select --install` in Terminal), or
 run `git pull` in the folder yourself. Only changed files are replaced; `.venv/`,
-`models/`, `recovery/`, `logs/`, `skeletons/`, `settings.ini` and your footage
+`models/`, `recovery/`, `logs/`, `skeletons/`, `demo/`, `settings.ini` and your footage
 are never touched. When the app will not start, double-click `update.bat`
 (Windows) or `Update.command` (Mac), or run `bash update.sh` (`--check` only
 looks).
