@@ -233,9 +233,11 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    offsets as they are**. **Show in 3D** (before *Use this calibration*) draws the
    calibration: each camera's pose pyramid and its full **field of view** (the
    picture's border, lens included, turned into rays, to a flat far plane past
-   the wand — Blender / Qualisys style), every wand position used, coloured
-   good / ok / poor / rejected (hover: frame and error), and the space seen by
-   **at least N cameras** (translucent; counted by projecting a voxel grid through
+   the wand — Blender / Qualisys style — its four sides filled faintly in the
+   camera's colour, denser where fields overlap), every wand position used as
+   small dots, coloured good / ok / poor / rejected (hover: frame and error;
+   zoom in to tell single positions apart), and the space seen by
+   **at least N cameras** (translucent, drawn over the fields of view; counted by projecting a voxel grid through
    each camera, up to its far plane) with "the wand cloud lies x % inside it"
    and a verdict (≥ 90 % good, ≥ 70 % ok). Every layer is its own tick, and
    **Cameras ▾** picks the cameras drawn and counted. **3D → Export Calibration…** writes
