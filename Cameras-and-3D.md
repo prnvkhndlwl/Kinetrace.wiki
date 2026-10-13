@@ -253,9 +253,13 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    (a K matrix per camera plus R/t, as JSON or text; also an OpenCV `.yml` /
    `.yaml` / `.xml` / `.json` camera file). Map file columns to
    cameras (by picture size where the file records it) and state the pixel
-   convention (DLTdv/easyWand count from 1, y down — the default, chosen anew
-   for every file; a `.kcal.json` or a K + R/t file states its own and the
-   choice is locked). A `dltCoefs.csv` records no picture sizes, so match its
+   convention: a `dltCoefs.csv` or an easyWand file does not say, so the choice
+   starts empty and OK waits for it (DLTdv8 / easyWand count from 1, y down —
+   the first choice; a wrong one moves every 3D point by about a pixel with a
+   normal-looking residual, so it is asked, never guessed); a `.kcal.json`, a
+   DLTdv8 project or a K + R/t file states its own and the choice is locked.
+   Inside Kinetrace every calibration is then kept 0-based, y down; the
+   DLTdv / easyWand / MATLAB exports add the 1 back. A `dltCoefs.csv` records no picture sizes, so match its
    columns to your calibration software's camera order. Every camera can also be
    set to **not calibrated** (a file with fewer cameras than the project leaves
    the rest so); the exports then hold the calibrated cameras under their own

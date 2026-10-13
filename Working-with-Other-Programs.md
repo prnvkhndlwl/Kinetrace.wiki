@@ -104,6 +104,10 @@ writes them into the project's `exports/` folder at every save.
 | DLTdv8, easyWand, MATLAB | 1 | down |
 | older DLTdv, Argus Clicker | 1 | **up** from the bottom edge |
 
+A calibration is converted to Kinetrace's own pixels once, when it is imported, and back when it is
+exported; a `dltCoefs.csv` does not say which row of this table it came from, so the import asks
+(the command line wants `--pixels`).
+
 ---
 
 [← Export formats](Export-Formats) &nbsp;|&nbsp; [Home](Home) &nbsp;|&nbsp; [Projects & autosave →](Projects-and-Autosave)
