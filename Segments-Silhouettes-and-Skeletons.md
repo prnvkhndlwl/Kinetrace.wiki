@@ -9,7 +9,9 @@ The app therefore tracks the **animal as a whole** too:
   the silhouette is optional — and **＋ Point** a point in the selected animal.
   A point of an animal is named "&lt;animal&gt; &lt;part&gt;" everywhere (exports, 3D,
   the other cameras), e.g. *squirrel snout*; the tree shows just *snout*.
-  Renaming an animal renames its points in every camera. A new point (N + click)
+  Renaming an animal renames its points in every camera. Names that differ only in
+  capitals are one name: *head* beside *Head* becomes *head (2)* (cameras join points by name).
+  A new point (N + click)
   joins the selected animal, else the animal whose silhouette is under the
   click, else the selected point's animal, else Scene. **Drag points** onto
   another animal or onto Scene to move them (or right-click → *Move to ▸*; a
