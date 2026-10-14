@@ -58,9 +58,11 @@ python -m kinetrace.convert info     FILE
 python -m kinetrace.convert check    FILE          # exit 0 clean, 1 warnings, 2 errors
 python -m kinetrace.convert calibration IN OUT [--to anipose|opencv-yaml|opencv-json|matlab|blender|dlt|kcal]
                                              [--size WxH ...] [--pixels matlab|bottom-left|opencv]
+                                             (--pixels is needed for a dltCoefs.csv or easyWand file)
 python -m kinetrace.convert tracks   IN OUT (--video V | --size WxH --frames N)
                                              [--to dlc|dltdv|dltdv-bottomleft|wide|sparse|kinetrace]
-python -m kinetrace.convert points3d IN OUT [--to kinetrace|dltdv|anipose] [--calibration CAL [--size WxH ...]]
+python -m kinetrace.convert points3d IN OUT [--to kinetrace|dltdv|anipose]
+                                             [--calibration CAL [--size WxH ...] [--pixels P]]
 python -m kinetrace.convert masks    PROJECT OUT [--camera NAME] [--animal NAME] [--to json|png]
                                              (--animal is needed when the camera has several animals)
 python -m kinetrace.convert offsets  PROJECT OUT
@@ -104,9 +106,10 @@ writes them into the project's `exports/` folder at every save.
 | DLTdv8, easyWand, MATLAB | 1 | down |
 | older DLTdv, Argus Clicker | 1 | **up** from the bottom edge |
 
-A calibration is converted to Kinetrace's own pixels once, when it is imported, and back when it is
-exported; a `dltCoefs.csv` does not say which row of this table it came from, so the import asks
-(the command line wants `--pixels`).
+A calibration is converted to Kinetrace's own pixels once, when it is imported. The dltCoefs.csv and
+MATLAB exports are in DLTdv8's convention (first pixel 1, y down), whatever the imported file used: a
+file counted from the bottom edge comes back top-left. A `dltCoefs.csv` or easyWand file does not say
+which row of this table it came from, so the import asks (the command line wants `--pixels`).
 
 ---
 
