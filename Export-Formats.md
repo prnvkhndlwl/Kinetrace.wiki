@@ -47,10 +47,11 @@ the video file's own frame rate, or at the **Speed** you choose against real tim
 to real time, skipping frames evenly). The video says how much it is slowed down
 ("4x slower" under the frame number); the time shown stays in real seconds. In a
 project with several cameras, **Views → All shown cameras together** writes ONE
-video of the cameras shown in the window, in the window's grid and order, each
-camera at the frame its sync offset and rate match to the working camera's
-(a camera not recording at that instant shows a dark tile saying so); the
-picture fits 4K.
+video of the cameras shown in the window, laid out as the window shows them (the
+same grid and order, every cell the shape the views have on screen), each camera
+under a title bar with its name, frame and sync offset, at the frame its sync
+offset and rate match to the working camera's (a camera not recording at that
+instant shows a dark tile saying so); the picture fits 4K.
 
 Coordinates are pixels in the native video resolution, x right, y down, with
 the centre of the top-left pixel at (0, 0) (OpenCV's convention — your clicks
