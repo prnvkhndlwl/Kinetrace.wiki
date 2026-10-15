@@ -45,7 +45,12 @@ choose that world). **File → Export → Overlay Video…** writes an MP4 that 
 the video file's own frame rate, or at the **Speed** you choose against real time
 (2x, 4x, 5x, 10x, 20x slower or any factor; a high-speed clip can also be sped up
 to real time, skipping frames evenly). The video says how much it is slowed down
-("4x slower" under the frame number); the time shown stays in real seconds.
+("4x slower" under the frame number); the time shown stays in real seconds. In a
+project with several cameras, **Views → All shown cameras together** writes ONE
+video of the cameras shown in the window, in the window's grid and order, each
+camera at the frame its sync offset and rate match to the working camera's
+(a camera not recording at that instant shows a dark tile saying so); the
+picture fits 4K.
 
 Coordinates are pixels in the native video resolution, x right, y down, with
 the centre of the top-left pixel at (0, 0) (OpenCV's convention — your clicks

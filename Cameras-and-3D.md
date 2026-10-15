@@ -99,7 +99,8 @@ and keep them in sync.
    which video is cam1, cam2, …. The shared point list keeps the names equal in
    every camera, so each landmark lines up. The ordinary 2D exports stay per camera and default
    to `<project>_<camera>_tracks.csv`, so one camera's files never overwrite
-   another's.
+   another's. To SEE the cameras together, File → Export → Overlay Video → **Views: All shown
+   cameras together** writes one synced video of the cameras shown in the window.
 
 **View → Other cameras** (or **Sync all** in the CAMERAS panel) decides how the
 other cameras follow the playhead: **Sync all views** (the default — every
