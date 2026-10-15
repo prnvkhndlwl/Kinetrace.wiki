@@ -41,8 +41,8 @@ The app therefore tracks the **animal as a whole** too:
   midline can cut through the contact: tail tip, midline points and feet are
   then wrong for as long as it lasts. The program detects it (an enclosed gap
   in the outline AND a midline clearly shorter than the last one without such
-  a gap) and marks those landmarks 30 % confident on every frame of the
-  contact (red on the timeline, **J** stops there). Positions are not changed,
+  a gap) and marks those landmarks 30 % confident from there until the outline
+  encloses no gap at all (red on the timeline, **J** stops there). Positions are not changed,
   the centroid is not affected, and a foot simply resting on the body (gap, but
   the same length) is not marked. A run that starts in contact is marked until
   the contact ends.
