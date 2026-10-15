@@ -61,7 +61,7 @@
 | eye / title bar | CAMERAS: the eye shows / hides a camera's view; drag a view's title bar onto another view to move it (display only); right-click a title bar: hide it, show every camera, camera order |
 | Ctrl+S / Ctrl+Shift+S | Save project / save as (Ctrl+S during a run: saved as soon as the run stops) |
 | Ctrl+E | Export tracks |
-| File → Export → Overlay Video… | An MP4 with markers, names, skeleton, silhouette, trails, frame counter, events and notes drawn on it |
+| File → Export → Overlay Video… | An MP4 with markers, names, skeleton, silhouette, trails, frame counter, events and notes drawn on it; **Speed** slows it down against real time (2x-20x or any factor) and the video says "4x slower" |
 
 ---
 
