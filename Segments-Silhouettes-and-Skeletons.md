@@ -32,8 +32,20 @@ The app therefore tracks the **animal as a whole** too:
   protrusions on each side — feet, wing or patagium tips). They are ordinary
   points in the export. Left and right are named **as seen from above** (a
   dorsal view): filmed from below, the animal's left and right swap, so rename
-  those landmarks (or swap their rules). Exports made before 2026-09-22 from
-  dorsal footage had them the wrong way round.
+  those landmarks (or swap their rules). The same swap happens on the frames
+  where an animal filmed from above rolls onto its back; the program cannot
+  tell a roll from a turn, so check such stretches by eye. Exports made before
+  2026-09-22 from dorsal footage had them the wrong way round.
+- **When the body touches itself** (the tail over the flank, a foot on an
+  upturned tail, a fish's closed C-curl) the outline closes a loop and the
+  midline can cut through the contact: tail tip, midline points and feet are
+  then wrong for as long as it lasts. The program detects it (an enclosed gap
+  in the outline AND a midline clearly shorter than the last one without such
+  a gap) and marks those landmarks 30 % confident on every frame of the
+  contact (red on the timeline, **J** stops there). Positions are not changed,
+  the centroid is not affected, and a foot simply resting on the body (gap, but
+  the same length) is not marked. A run that starts in contact is marked until
+  the contact ends.
 - **Skeletons** give every landmark a fixed name so exports line up across
   videos and, later, across cameras. Built-in templates cover lizards, generic
   quadrupeds, gliding mammals, flying lizards, undulating bodies and birds/bats;
