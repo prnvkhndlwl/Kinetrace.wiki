@@ -40,10 +40,15 @@
   start.
 - **The wand's timing check finds whole frames only.** It suggests an offset only
   when every pair of cameras agrees, and only for a camera that shares at least
-  30 wand frames with another; the fraction of a frame left over is for **3D →
-  Sync →
-  Estimate Sub-frame Offsets**. A wand always carried the same way at the same
+  30 wand frames with another; a fraction of a frame is named and left to
+  **Refine offsets with the wand**. A wand always carried the same way at the same
   speed cannot time a camera (any offset looks alike): wave it in every direction.
+- **One offset per camera.** A camera whose clock runs at a slightly different
+  rate (a drift) or that dropped a frame cannot be fitted by one offset; the
+  timing checks say so but do not correct frame rates. The refine's verdicts were
+  tuned on a synthetic rig: on a real rig they can be strict (rows read *ok* that
+  the other cameras' prediction says improved) - nothing is applied unless you
+  tick it.
 
 ---
 

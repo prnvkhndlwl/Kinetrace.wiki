@@ -228,10 +228,29 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    **Timing check:** before solving, every pair of ticked cameras is tested for
    a whole-frame sync mistake (the share of wand clicks that fit one epipolar
    geometry, with one camera's offset moved up to 30 frames each way). When the
-   pairs agree that a camera is off, the page says by how much and with what
-   evidence, and offers **Apply these offsets and calibrate** (one Ctrl+Z takes
-   the offsets and the calibration made at them back) or **Calibrate with the
-   offsets as they are**. **Show in 3D** (before *Use this calibration*) draws the
+   pairs agree that a camera is a whole frame or more off, the page says by how
+   much and with what evidence, and offers **Apply these offsets and calibrate**
+   or **Calibrate with the offsets as they are**. A camera off by a *fraction* of a
+   frame is named (*"about +0.29"*), never rounded into a whole one, and a camera
+   it cannot time gets the reason (too few shared frames, or no clear peak).
+   **Offsets applied in the wizard wait for Finish:** the page says what the
+   calibration is made at (old → new), the button reads *Use this calibration and
+   the new offsets*, and only then do the offsets and the calibration go into the
+   project together (one Ctrl+Z takes both back); Cancel leaves the project as it
+   was. **Camera timing:** after every calibration the report checks the timing
+   with the wand — each camera's wand ends as the OTHER cameras put them (median
+   px, good / ok / poor: a camera whose offset is off stands out), wand length
+   against wand speed, a fixed-calibration estimate (an under-estimate), and the
+   start / middle / end of the recording (a drift or a dropped frame is said,
+   never corrected). **Refine offsets with the wand** (optional) calibrates,
+   estimates the offsets with that calibration fixed, calibrates again, … until
+   nothing moves (at most 4 rounds), so the calibration it offers is made at
+   exactly the offsets it suggests; it catches a camera a frame or two off too.
+   A table gives each camera's offset now → refined, the other cameras'
+   prediction now → refined and a verdict (good rows ticked); **Apply the ticked
+   offsets** then pends them as above. The first ticked camera is the run's clock.
+   **The 3D picture opens by itself** after each calibration (**Show in 3D**
+   brings it back). It draws the
    calibration: each camera's pose pyramid and its full **field of view** (the
    picture's border, lens included, turned into rays, to a flat far plane past
    the wand — Blender / Qualisys style — its four sides filled faintly in the
@@ -272,7 +291,10 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    refinement) and applied after you confirm. A card counts the tests and has a
    Cancel; when the landmarks do not move enough in the window to time anything,
    the verdict reads *flat: the landmarks do not move enough to time it* and it
-   advises against applying. Whole-frame alignment by eye first, this afterwards.
+   advises against applying. Each camera is judged on the landmarks it shares
+   with the others (fewer than 30: at most *weak*). Whole-frame alignment by eye
+   first, this afterwards. On the wand recording itself use **Refine offsets with
+   the wand** instead: it calibrates again at every step.
 8. **3D → Reconstruct 3D Landmarks** (Ctrl+3) — every landmark seen by ≥ 2
    cameras at an instant is triangulated (linear DLT), with DLTdv's residual
    `sqrt(Σe² / (2n−3))` per position. Tracks are interpolated at the fractional
