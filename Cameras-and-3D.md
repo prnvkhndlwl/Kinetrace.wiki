@@ -298,8 +298,20 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
 8. **3D → Reconstruct 3D Landmarks** (Ctrl+3) — every landmark seen by ≥ 2
    cameras at an instant is triangulated (linear DLT), with DLTdv's residual
    `sqrt(Σe² / (2n−3))` per position. Tracks are interpolated at the fractional
-   local frame of each camera. The **3D view** (**3D → Show 3D View**, Ctrl+5)
-   opens and follows the playhead (with a calibration it also has the wand
+   local frame of each camera. **With a calibration the 3D result keeps itself
+   up to date**: a click, a move, Delete, a rename, Ctrl+Z or the end of a
+   tracking run recomputes only the frames that changed (the same numbers Ctrl+3
+   gives, bit for bit); new offsets, a new calibration or a camera added,
+   removed or reordered recompute it all. An imported 3D result is left alone
+   until Ctrl+3, which still recomputes everything with its verdict. At
+   fractional offsets an instant reads each camera's two neighbouring frames, so
+   one lone click gives no 3D point there: click the next frame too. The **3D
+   view** (**3D → Show 3D View**, Ctrl+5) opens and follows the playhead: one
+   soft colour per landmark, a yellow / red ring for an ok / poor point, a
+   **Grid** box on round ticks around the whole result (floor and back walls
+   that swap as you orbit, numbered in the calibration's unit), a **Trail**
+   (±1 s fading, or the whole path), a **Light background** for papers
+   (remembered) and **Save picture…** (PNG at twice the window's resolution) (with a calibration it also has the wand
    calibration layers: a click on a wand end jumps to its frame; after a reopen
    the wand is rebuilt from its two landmarks - without them, the cameras and the space they cover only), and a verdict comes with the numbers (GOOD /
    USABLE, with care / NOT TRUSTWORTHY, the worst landmark named). Where one
@@ -345,7 +357,9 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    right-hand rule, which also gives a mirrored (left-handed) easyWand / DLTdv
    world a proper right-handed one. The calibration and the 3D result are
    re-expressed in that frame; the pictures and every camera's pixels are
-   unchanged. A volume carved earlier is cleared (carve again), and the
+   unchanged. The 3D view draws the chosen world (its **World axes** tick):
+   arrows along +X, +Y, +Z from the origin and the three landmarks named
+   "origin", "+X", "+Y"; the choice is saved with the project. A volume carved earlier is cleared (carve again), and the
    calibration and 3D points should be exported again. **Ctrl+E → 3D landmarks**
    writes the xyz CSV + residual sidecar, **Ctrl+E → 3D kinematics** smoothed
    velocities and accelerations. Exported 3D points are always in the same world as exported cameras. A
