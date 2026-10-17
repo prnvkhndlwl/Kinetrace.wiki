@@ -7,6 +7,14 @@
   its `kinetrace.json`. Choosing an existing project folder in the save window
   (which opens the folder when you pick its name) asks whether to save your work
   *as* that project; the project already open is simply saved.
+- **Open Recent:** **File → Open Recent** (and the empty window at start-up)
+  lists the last 10 projects opened or saved, newest first; one click opens one,
+  **Clear List** empties it. A project folder that was moved or renamed shows
+  *(not found)*: click it, **Locate…** its `kinetrace.json`, and the list follows
+  it (opening it with Open Project does the same: the entry is matched by the
+  project's id). **Remove from List** drops an entry; a copied folder gets its own
+  entry. The list lives in the Kinetrace folder's `settings.ini` (Windows, macOS
+  and Linux alike).
 - **What a save touches:** only the files the previous save wrote. Your own
   files inside the project folder (a spreadsheet made from a table, a note) are
   never removed, hidden files (`.DS_Store`, a Mac's `._…` files) are ignored,
