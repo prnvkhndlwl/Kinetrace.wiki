@@ -13,7 +13,7 @@
   *(not found)*: click it, **Locate…** its `kinetrace.json`, and the list follows
   it (opening it with Open Project does the same: the entry is matched by the
   project's id). **Remove from List** drops an entry; a copied folder gets its own
-  entry. The list lives in the Kinetrace folder's `settings.ini` (Windows, macOS
+  entry, and two projects of the same name show their folders. The list lives in the Kinetrace folder's `settings.ini` (Windows, macOS
   and Linux alike).
 - **What a save touches:** only the files the previous save wrote. Your own
   files inside the project folder (a spreadsheet made from a table, a note) are
