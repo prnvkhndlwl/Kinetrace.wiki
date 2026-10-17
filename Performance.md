@@ -4,6 +4,15 @@ Because decoding is the bottleneck, a faster GPU does little; these help:
   so a whole working region of 4K frames stays in memory and re-scrubbing a
   stretch you are correcting is instant. Override with the `KINETRACE_CACHE_GB`
   environment variable if you want more or less.
+- **Scrub window (several cameras)** — that one budget is shared by every
+  camera shown in Sync all: each keeps up to about ±20 frames around the
+  playhead (more of them the way you are moving, and at least one keyframe
+  interval behind, since a step back past it re-decodes a whole interval),
+  filled in the background with the same decoder, so the pictures are exactly
+  the ones reading the file from the start gives. Help → System Check… shows
+  the window each camera got and a verdict; hiding cameras or Active view only
+  gives the others more. 4 cameras at 4K need about 4 GB for ±20 (a 16 GB
+  computer's whole budget); 10 cameras on 16 GB get about ±7.
 - **Decode backend** — hardware decode roughly doubles *sequential* decode
   (long tracking runs) but is not automatically better for seeking. Measure
   your own footage, then apply the winner:
