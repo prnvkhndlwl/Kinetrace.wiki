@@ -6,8 +6,8 @@ Because decoding is the bottleneck, a faster GPU does little; these help:
   environment variable if you want more or less.
 - **Scrub window (several cameras)** — that one budget is shared by every
   camera shown in Sync all: each keeps up to about ±20 frames around the
-  playhead (more of them the way you are moving, and at least one keyframe
-  interval behind, since a step back past it re-decodes a whole interval),
+  playhead (two thirds the way you are moving; behind, one keyframe interval
+  when that fits, since a step back past it re-decodes a whole interval),
   filled in the background with the same decoder, so the pictures are exactly
   the ones reading the file from the start gives. Help → System Check… shows
   the window each camera got and a verdict; hiding cameras or Active view only
