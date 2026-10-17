@@ -105,7 +105,9 @@ and keep them in sync.
 **View → Other cameras** (or **Sync all** in the CAMERAS panel) decides how the
 other cameras follow the playhead: **Sync all views** (the default — every
 camera shows the playhead's instant, and a single step shows every camera's new
-picture at once), **Active view only** (Ctrl+Shift+2 — only the working camera
+picture at once; each camera shown keeps up to about ±20 frames around the
+playhead in memory, read in the background with the same decoder, so steps are
+instant and the pictures exact — see [[Performance]]), **Active view only** (Ctrl+Shift+2 — only the working camera
 reads its video; the others stay on the picture they last showed, dimmed and
 captioned "not following", whatever you do, until Sync all views is back or you
 click one to work in it; the guides in the working camera keep working, because
