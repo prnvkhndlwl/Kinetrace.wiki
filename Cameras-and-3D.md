@@ -253,16 +253,19 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    offsets** then pends them as above. The first ticked camera is the run's clock.
    **The 3D picture opens by itself** after each calibration (**Show in 3D**
    brings it back). It draws the
-   calibration: each camera's pose pyramid and its full **field of view** (the
-   picture's border, lens included, turned into rays, to a flat far plane past
-   the wand — Blender / Qualisys style — its four sides filled faintly in the
-   camera's colour, denser where fields overlap), every wand position used as
+   calibration: each camera's pose pyramid and, for the cameras picked in
+   **Fields of view ▾** (all of them from *Show in 3D*), its **field of view**
+   (the picture's border, lens included, turned into rays, cut to the box
+   around the 3D points or the wand: its sides filled faintly in the camera's
+   colour where they cross the box, and the box walls it sees tinted; the
+   legend says how much of the box each one sees), every wand position used as
    small dots, coloured good / ok / poor / rejected (hover: frame and error;
    zoom in to tell single positions apart), and the space seen by
    **at least N cameras** (translucent, drawn over the fields of view; counted by projecting a voxel grid through
    each camera, up to its far plane) with "the wand cloud lies x % inside it"
-   and a verdict (≥ 90 % good, ≥ 70 % ok). Every layer is its own tick, and
-   **Cameras ▾** picks the cameras drawn and counted. **File → Export → Calibration…** writes
+   and a verdict (≥ 90 % good, ≥ 70 % ok). Every layer has its own control;
+   **Cameras ▾** picks the cameras whose pyramids are drawn and which are
+   counted, **Fields of view ▾** whose field of view is drawn. **File → Export → Calibration…** writes
    a self-describing `.kcal.json` for your animal projects, a `_dltCoefs.csv`
    (MATLAB 1-based pixels) for DLTdv users and the report as text; when a
    camera has a lens correction the csv is for lens-corrected pixels and a
@@ -315,11 +318,12 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    (±1 s fading, or the whole path), a **Light background** for papers
    (remembered) and **Save picture…** (PNG at twice the window's resolution).
    During a tracking run it shows the tracked points in 3D as they are tracked
-   (the run's landmarks, triangulated by the same code as the saved result, at
-   most 10 times a second; the saved result is updated when the run ends). A
-   landmark with no 3D position on screen is named in the top line with the
-   reason (only one camera has it here; or a camera has only one of the two
-   frames a fractional instant needs). **Rays ▾** (a tick per landmark, All / None, Follow the main window's selection) draws a
+   (the run's landmarks, triangulated by the same code as the saved result, up
+   to 10 times a second, fewer on a big rig so it takes at most 15 % of the window's time, the trail showing the
+   last second; the saved result is updated when the run ends). A
+   landmark with no 3D position on screen is named in the top line (its reason in
+   the line's tooltip and in the legend: only one camera has it here; or a camera has only one of the two
+   frames a fractional instant needs; or the 3D result is still being updated, or imported). **Rays ▾** (a tick per landmark, All / None, Follow the main window's selection) draws a
    line from every camera that made a 3D point to it, as Qualisys and other
    motion-capture software do, coloured by that camera's own reprojection error
    against the residual bands (green / yellow / red), tagged with the camera's
