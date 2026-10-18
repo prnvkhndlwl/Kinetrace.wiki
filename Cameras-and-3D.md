@@ -313,7 +313,18 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    **Grid** box on round ticks around the whole result (floor and back walls
    that swap as you orbit, numbered in the calibration's unit), a **Trail**
    (±1 s fading, or the whole path), a **Light background** for papers
-   (remembered) and **Save picture…** (PNG at twice the window's resolution) (with a calibration it also has the wand
+   (remembered) and **Save picture…** (PNG at twice the window's resolution).
+   During a tracking run it shows the tracked points in 3D as they are tracked
+   (the run's landmarks, triangulated by the same code as the saved result, at
+   most 10 times a second; the saved result is updated when the run ends). A
+   landmark with no 3D position on screen is named in the top line with the
+   reason (only one camera has it here; or a camera has only one of the two
+   frames a fractional instant needs). **Rays** (Off / selected / all) draws a
+   line from every camera that made a 3D point to it, as Qualisys and other
+   motion-capture software do, coloured by that camera's own reprojection error
+   against the residual bands (green / yellow / red) and labelled with its name
+   and the error in px. A click on a dot selects that landmark in the main
+   window (with a calibration it also has the wand
    calibration layers: a click on a wand end jumps to its frame; after a reopen
    the wand is rebuilt from its two landmarks - without them, the cameras and the space they cover only), and a verdict comes with the numbers (GOOD /
    USABLE, with care / NOT TRUSTWORTHY, the worst landmark named). Where one
