@@ -319,7 +319,7 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    most 10 times a second; the saved result is updated when the run ends). A
    landmark with no 3D position on screen is named in the top line with the
    reason (only one camera has it here; or a camera has only one of the two
-   frames a fractional instant needs). **Rays** (Off / selected / all) draws a
+   frames a fractional instant needs). **Rays ▾** (a tick per landmark, All / None, Follow the main window's selection) draws a
    line from every camera that made a 3D point to it, as Qualisys and other
    motion-capture software do, coloured by that camera's own reprojection error
    against the residual bands (green / yellow / red), tagged with the camera's
@@ -327,7 +327,7 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    (colour, number, full name, ray error) and the landmarks (colour, name, how
    many cameras and the verdict, or why there is no 3D here); on the picture
    only the landmark names, camera numbers and grid numbers stay. A click on a
-   dot selects that landmark in the main window. **Fields of view ▾** picks
+   dot or a legend row turns that landmark's rays on / off. **Fields of view ▾** picks
    the cameras whose field of view is drawn (none at first), each cut to the
    box around the 3D points (with a calibration it also has the wand
    calibration layers: a click on a wand end jumps to its frame; after a reopen
