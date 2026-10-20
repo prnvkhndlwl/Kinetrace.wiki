@@ -440,8 +440,8 @@ up to 1.5 px, a click 2-3 px off, a landmark in one camera, a little folded skin
 fewer than 3 in 4 landmarks in two cameras, or no click. The fit never changes a click, the 3D result, the
 calibration or the offsets; when any of them (or the model) changes, it says **out of date** until it is fitted
 again. A mirrored (left-handed) calibration world - DLTdv / easyWand worlds usually are - is detected and the model
-is mirrored into it. Saved with the project in `models/<animal>/`; not on Ctrl+Z (*Remove the Model…*). On the
-author's lizard glide the fit reproduces the method's research version exactly (clicks 0.62 px median).
+is mirrored into it. Saved with the project in `models/<animal>/`; not on Ctrl+Z (*Remove the Model…*). On a real
+hand-clicked recording the fit reproduces the method's research version exactly.
 
 ### Checking a lens calibration
 
