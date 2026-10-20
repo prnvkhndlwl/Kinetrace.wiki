@@ -272,8 +272,9 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    `_dltCoefs_README.txt` says so.
    **File → Import → Calibration…** — a `.kcal.json`, or the 11-parameter DLT that
    DLTdv / easyWand / Argus write (`…dltCoefs.csv`, one column per camera), an
-   `…easyWandData.mat`, a DLTdv8 `…dvProject.mat` saved as MATLAB v7, which
-   also carries DLTdv's lens undistortion (its local-weighted-mean transform is
+   `…easyWandData.mat`, a DLTdv8 `…dvProject.mat` (MATLAB v7.3 or v7), which
+   also carries DLTdv's lens undistortion (the whole project, videos and clicks
+   too: **File → Import → DLTdv Project…**) (its local-weighted-mean transform is
    rebuilt from the control points stored in the file), or OpenCV-style cameras
    (a K matrix per camera plus R/t, as JSON or text; also an OpenCV `.yml` /
    `.yaml` / `.xml` / `.json` camera file). Map file columns to
