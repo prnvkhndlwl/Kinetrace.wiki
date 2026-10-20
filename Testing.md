@@ -86,6 +86,12 @@ page and menu into `tests\out\gui_real\`, and checks that nothing raises,
 menus show their tooltips, hotkeys work wherever the focus is, the view never
 moves on its own, a pause lands within a second and nothing is clipped at
 1366×768 (`--no-gpu` skips the segment and tracking states).
+The animal model has three (I311, G212, G213): `verify_meshio.py` (STL / OBJ / glTF reading, the skin, Blender's
+sparse shape keys, refusals in words), `verify_modelfit.py` (the rig against textbook glTF skinning, the fit on a
+synthetic skinned animal with known truth: noise-free, noise, a bad click, missing points, a mirrored world,
+windows, Stop, leave-one-out; the saved model; the exports against the truth) and `verify_model_gui.py` (the
+menus, the setup dialog by clicks on the model, the run with Stop, the overlays at each camera's own time, the
+verdict strip, the 3D tick, the check panel, rename + Ctrl+Z, save and open, the export, closing during a fit).
 The 3D layer has two of its own: `verify_3d.py` (cameras, triangulation,
 undistortion, sub-frame sync, visual hull — synthetic ground truth, no GPU)
 and `verify_3d_gui.py` (the 3D menu end to end, offscreen). The body layer has

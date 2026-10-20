@@ -22,6 +22,7 @@ converter for scripts.
 | the calibration for another program | **File → Export → Calibration…** (tick one or all) | `.kcal.json` + `dltCoefs.csv` (MATLAB pixels, for DLTdv / easyWand) + report; **Anipose** `calibration.toml`; **OpenCV** `.yml` / `.json` (K, distortion, R, t per camera); **MATLAB** `.mat` (MATLAB's fields — 1-based `K`, `IntrinsicMatrix`, `RotationMatrix` … — and OpenCV's); a **Blender** script that makes the cameras; lens profiles; `offsets.csv` |
 | 2D tracks | **File → Export → Tracks…** (Ctrl+E) | wide CSV, DeepLabCut CSV, **DeepLabCut multi-animal** CSV (one individual per animal, Scene points under `single`), **SLEAP** analysis CSV (one track per animal + a `scene` track), DLTdv8 xypts (one camera, or all cameras for 3D), sparse TSV, MATLAB |
 | 3D | Ctrl+E | Kinetrace xyz CSV, **Anipose** `points_3d` CSV, **DLTdv** xyzpts, 3D kinematics |
+| an animal's fitted 3D model | **File → Export → Animal Model Shapes and Tables…** | a closed STL / OBJ per frame in the world (right-handed, the exported cameras' world) and in the body frame, and the pose / shape / residual / verdict / derived tables. In **Blender**, its own STL (or Wavefront OBJ) import for each frame, with the scale left at 1 (the files are in the calibration's unit); the cameras from **File → Export → Calibration… → Blender** line up with them |
 | silhouettes | Ctrl+E | polygons per frame (JSON), one PNG mask per frame — one file / folder per animal when there are several |
 
 Two things the calibration export tells you about when they happen:

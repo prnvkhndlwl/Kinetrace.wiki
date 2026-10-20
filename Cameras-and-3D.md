@@ -413,6 +413,36 @@ applies to **plain points only**: a circled region doesn't need it (its
 center is already stabilized by the member fit), so the menu shows it
 grayed out there.
 
+### An animal's 3D model (3D → Animal Model)
+
+With a 3D model of the animal **that has a skeleton** (a `.glb` / `.gltf` from Blender or another modelling
+program, or a Kinetrace template `.npz`; a plain `.stl` / `.obj` is refused with a sentence for now),
+Kinetrace bends and places the model on every frame so that its landmarks land on the clicks in every camera:
+the animal's whole, closed surface at every frame.
+
+1. **3D → Animal Model → Import a 3D Model…** (or the animal's LAYERS menu → 3D model). Three pages: which
+   way the model faces (guessed; check it), **where each landmark is on the model** (click the spot on the
+   model, drag to turn it; or a joint; *Mirror to the other side* for left / right twins), which joints bend
+   and how far (by default those between the root and the landmarks).
+2. **Fit the Model to the Points**: one shape for the animal (its size, the lengths of its parts) and one pose
+   per frame, 2D against every camera's clicks at **that camera's own moment** (the sub-frame offsets), robust
+   to a wrong click. In the background, with **Stop**; a long recording in parts, each shown when done.
+3. The outline and the model's landmarks on every camera (a red line where a click is more than ~2 px from the
+   model), the **Animal model** tick in the 3D view, a verdict strip along the animal's timeline row
+   (good / ok / poor per frame, hover for why), a **3D model** row with its own eye in LAYERS.
+4. **Check the Fit…**: the clicks' distance from the model per landmark, **leave-one-out** (the model's
+   prediction of each landmark it was not given), the worst clicks and poor frames (double-click: go there),
+   the shape in words, and what the points set versus what comes from the model (a wing's width, curve and
+   twist, the body's thickness, joints with no landmark beyond them).
+
+A frame is good below 0.7 px (median, 1080p-scaled) with every landmark in two cameras and no folded skin; ok
+up to 1.5 px, a click 2-3 px off, a landmark in one camera, a little folded skin; poor above, a click > 3 px off,
+fewer than 3 in 4 landmarks in two cameras, or no click. The fit never changes a click, the 3D result, the
+calibration or the offsets; when any of them (or the model) changes, it says **out of date** until it is fitted
+again. A mirrored (left-handed) calibration world - DLTdv / easyWand worlds usually are - is detected and the model
+is mirrored into it. Saved with the project in `models/<animal>/`; not on Ctrl+Z (*Remove the Model…*). On the
+author's lizard glide the fit reproduces the method's research version exactly (clicks 0.62 px median).
+
 ### Checking a lens calibration
 
 A calibration is a number you cannot eyeball, so the lens wizard shows its
