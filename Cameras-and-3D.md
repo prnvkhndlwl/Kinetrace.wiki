@@ -274,8 +274,10 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    DLTdv / easyWand / Argus write (`…dltCoefs.csv`, one column per camera), an
    `…easyWandData.mat`, a DLTdv8 `…dvProject.mat` (MATLAB v7.3 or v7), which
    also carries DLTdv's lens undistortion (the whole project, videos and clicks
-   too: **File → Import → DLTdv Project…**) (its local-weighted-mean transform is
-   rebuilt from the control points stored in the file), or OpenCV-style cameras
+   too: **File → Import → DLTdv Project…**) (DLTdv's own lens model — the GoPro
+   fisheye or a camera profile's — is found again from the control points of the
+   local-weighted-mean map stored in the file and used exactly; a lens made another
+   way uses that map, approximately, and says so), or OpenCV-style cameras
    (a K matrix per camera plus R/t, as JSON or text; also an OpenCV `.yml` /
    `.yaml` / `.xml` / `.json` camera file). Map file columns to
    cameras (by picture size where the file records it) and state the pixel
