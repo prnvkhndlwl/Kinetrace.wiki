@@ -163,7 +163,7 @@ again* (*Not now* asks again next time).
    off by default): then it keeps tracked points in sight while zoomed in,
    following the *selected* point (holding still across gaps in its track),
    or — with nothing selected — re-framing **all** points as they move. **R**
-   always fits the whole frame. If a
+   always fits the whole frame (**Shift+R**: in every camera). If a
    marker hides the exact spot it sits on (a ball close to the camera, or
    zoomed way in), shrink the **marker px** size in the control panel —
    markers keep a fixed on-screen size by design, but you pick that size.

@@ -42,6 +42,7 @@
 | Home / End | First / last frame |
 | E | Mark event start / end at the current frame |
 | R | Reset view (fit video to window; also the fit button in the picture's lower-right corner) |
+| Shift+R | Reset every camera's view at once (R fits only the camera you work in) |
 | Shift+C | Clear the frame cache and re-decode the current frame (failsafe for a stale/garbled picture) |
 | Shift+drag (timeline) | Select a frame window **and the lanes under the drag** — silhouette lanes, point lanes, or both |
 | Delete | Clear the timeline selection (the lanes it covers decide: silhouettes, those points' tracks, or both) — or, with no selection, delete what is selected in LAYERS (also the LAYERS **Delete** button; for an animal it asks whether its points move to Scene or go too; removing an animal cannot be undone) |
