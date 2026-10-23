@@ -25,7 +25,8 @@
   up: …* — the save itself is complete and the next save tries again.
 - **Every table is a CSV you can open directly** in Excel, MATLAB, R or Python —
   there is nothing to unzip: one file per landmark and camera
-  (`cameras/cam1/tracks/snout.csv`: `frame,x,y,confidence,visible,hand_placed,hidden`,
+  (`cameras/cam1/tracks/snout.csv`: `frame,x,y,confidence,visible,hand_placed,imported,hidden` — `imported` = a
+  hand-placed row that came in with an import,
   one row per frame that has data, pixel centres counted from 0), the landmarks
   and their settings in `points.csv` (with the `animal` each belongs to; empty =
   Scene), `events.csv`, `notes.csv`, each animal's silhouette per frame in

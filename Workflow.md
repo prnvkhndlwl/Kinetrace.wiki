@@ -99,9 +99,18 @@ again* (*Not now* asks again next time).
    one just made, so SAM runs once and the second pass's on-body points are
    held to the same outlines), a point that stops ending the run for all. A
    pass whose points have no position on this frame is left out and the other
-   still runs. The question before overwriting an already-tracked stretch counts
-   only the points being tracked, and a point you placed by hand on the frame
-   you start from keeps its ◆. A frame that fails to read once is read again; if
+   still runs. **Your clicks are the truth:** a run never changes a frame you
+   placed by hand (◆) — it writes around it; a Moving spot point starts again
+   from your clicks and, when lost with a click further on, is cut there and
+   picked up at that click instead of stopping the run (AllTracker / CoTracker3
+   points keep your clicks but do not restart from them yet). When the points
+   you track already have data after where you start (in any camera of the
+   press), Track asks first, with the counts: **Keep my clicks, replace the
+   rest**, or **Fresh run** (the run ignores your clicks, then everything after
+   the last frame it reached is erased, clicks included; X erases nothing).
+   *Use this every time* = Track ▾ → *When there is data ahead*; F never asks.
+   Clicks imported with a DLTdv / SLEAP project count as yours (the timeline
+   says *imported click*). A frame that fails to read once is read again; if
    the second try works, the notice says "press Track again" instead of
    blaming the file. The third, **Moving spot**, is only for a target small enough to be one
    point — a dot with no visible shape, often over water, sky or leaves, where
@@ -178,8 +187,8 @@ again* (*Not now* asks again next time).
      with the Pan tool on, a right click does nothing).
    Markers are never dragged: holding the left button and moving pans the view.
    Each of these is one undo step (Ctrl+Z). A landmark derived from the
-   silhouette cannot be placed by hand: switch it first with right-click →
-   **Data source → Track by appearance**.
+   silhouette is placed by hand the same way on a frame where the outline gets
+   it wrong; tracking the silhouette again keeps your click.
    **Points under the wrong names** (left and right feet swapped where they
    crossed, two balls that traded places): **Edit → Point Tools…** swaps two
    points, moves a stretch of one point's data to another, fills one point's
@@ -190,7 +199,7 @@ again* (*Not now* asks again next time).
    the working camera only.
 6. Press **Track** again: the points **selected in the right panel** re-seed from
    their positions on the current frame (your corrections included) and re-track
-   forward, overwriting later frames. Press Ctrl+A to select every animal and
+   forward, replacing later frames except your own clicks. Press Ctrl+A to select every animal and
    every point (nothing selected = nothing tracked); Ctrl/Shift+click to pick several. `Ctrl+Z` (**Edit → Undo Last Run / Edit**) undoes the whole last tracking run — or the last hand edit — if needed.
    **Bulk cleanup:** to wipe a bad stretch, **Shift+drag on the timeline**
    across the frames *and* the lanes you want gone, then press **Delete**.

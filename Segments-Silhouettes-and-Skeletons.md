@@ -58,8 +58,10 @@ The app therefore tracks the **animal as a whole** too:
   points and bones as a skeleton template…* makes it reusable from Skeleton ▾.
   Deleting a point removes its bones. Right-click any point
   → **Data source** to switch it between appearance tracking and a silhouette
-  rule (it asks before erasing the point's existing track; Ctrl+Z brings it
-  back).
+  rule (your hand-placed frames stay; it asks before erasing what the other
+  rule made, with both counts; Ctrl+Z brings it back). A silhouette landmark can
+  also be clicked by hand on a frame where the outline gets it wrong: the
+  silhouette fills the other frames and keeps the click.
 - **Points can be kept on the animal.** With the animal's *Keep its points on
   its silhouette* ticked (right-click the animal; off by default), a
   tracked point the model puts just outside the silhouette (within about 3 % of
