@@ -75,7 +75,11 @@ and keep them in sync.
    live in its own view (the button reads "Track ▶ · 3 cams"; semi-automatic F
    steps a frame in every camera; X stops every camera at once; one Ctrl+Z undoes
    it in every camera; a point lost in one camera does not stop the others, and
-   the playhead ends where it was lost). The cameras take turns on the graphics
+   the playhead ends where it was lost). Each camera tracks a point with **its
+   own tracker** (right-click → Tracker → *Only in this camera*: AllTracker where
+   the landmark is large, Moving spot where it is a dot, *Hand only* where you
+   click it yourself); LAYERS shows the tag of the camera on screen, and a camera
+   added later starts its points on the project's point model. The cameras take turns on the graphics
    card a frame at a time: the memory of one run, and each camera's result is
    exactly what tracking it alone gives. The Track ▾ menu stays open while you
    tick, so the run mode, Every camera and the point model combine; if only the

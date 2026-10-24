@@ -92,14 +92,22 @@ again* (*Not now* asks again next time).
    ticked (right-click the animal; off by default) it is held on the
    silhouette saved earlier. The selection is saved with the project. An
    animal's row is selected for you after **S** + click.
-   Each point has its own tracker (AT / CT / MS beside its name; right-click →
-   Tracker), and one Track press tracks each with its own — AllTracker and
+   Each point has its own tracker (AT / CT / MS / H beside its name; right-click →
+   Tracker — in every camera, or **Only in this camera**: the same landmark can
+   use another tracker in a camera that sees it smaller), and one Track press
+   tracks each with its own — in every camera of the press, each with that
+   camera's choice — AllTracker and
    CoTracker3 points one after the other over the same frames (the pass with
    the head landmark first; the second pass reuses the silhouettes the first
    one just made, so SAM runs once and the second pass's on-body points are
-   held to the same outlines), a point that stops ending the run for all. A
+   held to the same outlines), a point that stops ending the run for all in
+   that camera; a camera with no point of the first pass's model runs the
+   second pass to its own end. A
    pass whose points have no position on this frame is left out and the other
-   still runs. **Your clicks are the truth:** a run never changes a frame you
+   still runs. **Hand only (no tracker)** (right-click → Tracker, tag **H**): Track
+   never runs that point — its clicks are its data, the status line names it, the
+   Track pop-up does not count it and a Fresh run never erases it; with only such
+   points selected Track says so and starts nothing. **Your clicks are the truth:** a run never changes a frame you
    placed by hand (◆) — it writes around it; a Moving spot point starts again
    from your clicks and, when lost with a click further on, is cut there and
    picked up at that click instead of stopping the run (AllTracker / CoTracker3

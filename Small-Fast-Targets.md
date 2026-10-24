@@ -7,9 +7,11 @@ follow only the centre of a blob, and the test says so.
 
 Kinetrace has three **point models** — the methods that follow the points you
 click. They sit in the **Track ▾** menu; the choice applies to the next run, can
-be changed at any time. **Each point has its own tracker** (AT / CT / MS beside
-its name in LAYERS; right-click → Tracker), saved with the project, and a Track
-press tracks every selected point with its own.
+be changed at any time. **Each point has its own tracker** (AT / CT / MS / H beside
+its name in LAYERS; right-click → Tracker, in every camera or only in the camera
+on screen), saved with the project, and a Track press tracks every selected point
+with its own — in each camera with that camera's. **H** = *Hand only (no
+tracker)*: Track leaves the point alone and your clicks are its data.
 
 | Your footage | Point model | Clicking needed |
 |---|---|---|
@@ -72,8 +74,9 @@ turning or dodging animal is offered a wide enough search;
 AllTracker and CoTracker3 (ticked by default with a GPU) are re-tracked from
 every correction. The fewest corrections win, then the fewest silent drifts,
 then the median error; a tie goes to AllTracker. The button names the winner and the point
-(*Use Moving spot for P1*) and sets the tracker of **that point only** (the project's default
-and your other points are untouched); for Moving spot it also stores the
+(*Use Moving spot for P1*) and sets the tracker of **that point only, in the camera you
+tested it in** (the test ran on that camera's clicks; the project's default, your other
+points and the other cameras are untouched); for Moving spot it also stores the
 settings it found on that point (`cameras/<cam>/spots.json`).
 
 The app suggests the test in two situations: a point tracked by AllTracker /
