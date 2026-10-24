@@ -107,7 +107,8 @@ again* (*Not now* asks again next time).
    still runs. **Hand only (no tracker)** (right-click → Tracker, tag **H**): Track
    never runs that point — its clicks are its data, the status line names it, the
    Track pop-up does not count it and a Fresh run never erases it; with only such
-   points selected Track says so and starts nothing. **Your clicks are the truth:** a run never changes a frame you
+   points selected Track says so and starts nothing (with Every camera / Shift+T,
+   a camera that gives them a tracker still tracks them there). **Your clicks are the truth:** a run never changes a frame you
    placed by hand (◆) — it writes around it; a Moving spot point starts again
    from your clicks and, when lost with a click further on, is cut there and
    picked up at that click instead of stopping the run (AllTracker / CoTracker3
