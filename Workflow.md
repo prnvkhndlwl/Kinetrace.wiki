@@ -120,13 +120,20 @@ again* (*Not now* asks again next time).
    clicks** (after placing the point by hand on 20 frames in a row) recommends
    one — see [Small, fast targets](Small-Fast-Targets). The choice is saved with
    the project and can be changed at any time.
-   The Track button's dropdown offers two modes:
+   The Track button's dropdown offers three modes:
    - **Automatic** (default): run to the end of the video.
    - **Semi-automatic**: each press of **F** tracks *one* frame forward and
      pauses. Check the result, fix anything, press **F** again — every step
      re-seeds from what you see, so you supervise the track frame by frame.
      (Where no point has data, F just moves forward as usual; B always just
      steps back.)
+   - **Manual — no tracker**: nothing is tracked and no model runs (T, S, ball
+     markers, the point-model test, Re-track and Body say they are off). Each
+     click places the selected point exactly where you click and the video
+     moves on: **Track ▾ → After a click** = the next frame (default), the step
+     box's frames, the next point of the animal (then the next frame), or stay.
+     F / B step frames; Ctrl+Z takes a click back and returns to its frame.
+     Saved with the project; Automatic switches the trackers on again.
 4. **Pause any time**: press **X**, Space, or the Track button (it reads
    **Pause ■ (X)** during a run). It stops within a fraction of a second. With
    **Auto-pause** on (default), the app also stops *itself* when it loses a

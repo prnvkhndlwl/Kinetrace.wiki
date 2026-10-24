@@ -29,11 +29,11 @@
 | two points of one animal → right-click | *Connect them with a bone* (again: *Remove the bone between them*); bones are drawn on the video and in the 3D view |
 | Segment ▾ | Pick the segmentation model (SAM 3 / SAM 2.1), with each entry's weight status; last entry opens Settings |
 | Ctrl+, | Settings: segmentation model (SAM 3 / SAM 2.1), Hugging Face token, mask opacity — also the last entry of the **Segment ▾** dropdown |
-| T | Start tracking / pause (semi-automatic mode: one step); with Track ▾ → Every camera, in each camera that has the points |
+| T | Start tracking / pause (semi-automatic mode: one step; Manual mode: nothing is tracked, T says so); with Track ▾ → Every camera, in each camera that has the points |
 | Shift+T | Several cameras: this run in every camera that has the points here, all at the same time (X stops them all; one Ctrl+Z undoes all) |
 | Space | Play / pause preview — pauses tracking while a run is live |
 | X | Pause tracking |
-| F / B | Frame forward / back (in semi-automatic mode, F *tracks* one frame forward) |
+| F / B | Frame forward / back (in semi-automatic mode, F *tracks* one frame forward; in Manual mode a click also moves on, Track ▾ → After a click) |
 | Shift+F / Shift+B | Jump forward / back by the *step* size (toolbar spinner) |
 | H | Pan tool — a tool for looking: a click or right click on a marker edits nothing while it is on (middle-drag always pans). H or Esc ends it; so does picking Point (N) or Segment (S): only one of Pan / Point / Segment is on at a time |
 | + / − (or =) | Zoom the video in / out around the pointer (also the zoom buttons in the picture's lower-right corner) |
