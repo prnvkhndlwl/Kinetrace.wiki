@@ -15,7 +15,7 @@ converter for scripts.
 | 3D points | **File → Import → 3D Points…** | Anipose `points_3d` CSV, DLTdv xyzpts, Kinetrace's xyz CSV — for the 3D view and the kinematics export |
 | camera offsets | **File → Import → Camera Offsets…** | CSV `camera, name, offset, rate` (matched by camera name). Re-based on your project's first camera — a table saying camA 120, camB 97, camC 130 becomes 0, −23, 10 when camA is first; a file with no row for your first camera asks whether to apply its numbers as written |
 | silhouettes | **File → Import → Silhouettes (mask images)…** | a folder of black / white masks named with their frame number (`mask_000012.png`), the size of the video. All or nothing: one wrong-sized or unreadable image refuses the folder, naming it, and nothing is stored |
-| a lens profile | 3D → Calibrate → Calibrate a Lens → *I already have a lens file…* (and the wand wizard's Cameras page) | Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, Argus profile lines |
+| a lens profile | 3D → Calibrate → Calibrate a Lens → *I already have a lens file…* (and the wand wizard's Cameras page) | Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, Argus profile lines (a y-up line, as Argus's ChArUco script writes `camera_profile.txt`, is turned back) |
 
 | You want | Menu | Kinetrace writes |
 |---|---|---|
@@ -23,6 +23,8 @@ converter for scripts.
 | 2D tracks | **File → Export → Tracks…** (Ctrl+E) | wide CSV, DeepLabCut CSV, **DeepLabCut multi-animal** CSV (one individual per animal, Scene points under `single`), **SLEAP** analysis CSV (one track per animal + a `scene` track), DLTdv8 xypts (one camera, or all cameras for 3D), sparse TSV, MATLAB |
 | 3D | Ctrl+E | Kinetrace xyz CSV, **Anipose** `points_3d` CSV, **DLTdv** xyzpts, 3D kinematics |
 | silhouettes | Ctrl+E | polygons per frame (JSON), one PNG mask per frame — one file / folder per animal when there are several |
+| every camera's lens for **Argus** | **File → Export → Lens Profile…** → *Every camera with a lens — one Argus camera_profile.txt* | Argus's `camera_profile.txt`: a tab-separated line per camera (numbered as the project's cameras), `cam fx w h cx cy AR k1 k2 p1 p2 k3`, pixels y up (cy' = h − cy, AR negative) |
+| a ChArUco board run for **Argus Wand** | the ChArUco wizard's **Save for Argus…** (3D → Calibrate → Calibrate Cameras with a ChArUco Board…) | `camera_profile.txt`, `paired_pts-xypts.csv` (the board's long edge at each instant as the wand) and `unpaired_pts-xypts.csv` (the other shared corners), raw pixels, y up, `nan` where unseen — as Argus's ChArUco script writes them |
 
 Two things the calibration export tells you about when they happen:
 coefficients from easyWand or DLTdv usually describe a **mirrored**
@@ -42,7 +44,8 @@ agree with Kinetrace's to about a thousandth of a pixel.
    or File → Open Video, then ＋ Add video in the CAMERAS panel), line the
    cameras up (3D → Sync → Sync Cameras), and calibrate
    (3D → Calibrate → Calibrate a Lens for wide-angle cameras, then 3D → Calibrate → Calibrate Cameras
-   with a Wand).
+   with a Wand; or both at once from one printed board filmed by every camera:
+   3D → Calibrate → Calibrate Cameras with a ChArUco Board…, the route Argus takes).
 2. **File → Export → Calibration…** and tick the program you use next: Anipose's
    `calibration.toml` goes in Anipose's calibration folder (rename it
    `calibration.toml`); the OpenCV files load with `cv2.FileStorage`; the

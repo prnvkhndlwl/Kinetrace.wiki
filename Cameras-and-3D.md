@@ -143,8 +143,11 @@ every time in seconds follow). The same button fixes a single camera's speeds.
 **Keep a lens profile for later.** File → Export → **Lens Profile…** saves any camera's
 lens profile at any time, however it was made (checkerboard, GoPro's lens model, a
 file): Kinetrace `.klens.json`, OpenCV `.yml` / `.json`, or an Argus `.txt` line for a
-standard lens. A `.klens.json` measured from a checkerboard names its board video (name and
-path) and the frame numbers of the boards it used, so you can go back to them.
+standard lens; with two or more cameras profiled, **Every camera with a lens — one Argus
+camera_profile.txt** writes them all in one file for Argus Wand (a line per camera,
+pixels y up as Argus counts them; Kinetrace reads it back). A `.klens.json` measured from
+a checkerboard or a ChArUco board names its board video (name and path), the board, and
+the frame numbers of the boards it used, so you can go back to them.
 3D → Calibrate → **Load a Lens Profile for Cameras…** attaches a saved one to every
 camera you tick, in one go (a rig of 5 + 5 or 4 + 4 + 2 identical cameras: one load per
 group). Each camera's row says what it records and what the file does to it: fits, fits
@@ -189,12 +192,20 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
 
 ### From cameras to 3D (the **3D** menu)
 
-6. **3D → Calibrate → Calibrate a Lens (checkerboard)…** — for wide-angle / action
+6. **3D → Calibrate → Calibrate a Lens (checkerboard or ChArUco)…** — for wide-angle / action
    cameras (needed) or when unsure (the report says in pixels whether it
    matters). Best with the project of that camera open, so the profile can be
    attached to it at the end; with nothing open the wizard still runs and ends
    by saving a lens file to attach later. Its first page saves the printable
-   board (*Save the checkerboard to print…*). Print it, film it with that camera at the **same
+   board (*Save the checkerboard to print…*, or *Save a ChArUco board to print…*: 7 × 5
+   squares of 30 mm with 22 mm markers). **A ChArUco board** (a marker in every white
+   square) names each corner by its markers, so a board half out of the picture or partly
+   covered still counts — choose *ChArUco board* under *Board* on the second page and type
+   its squares across × down, the square and marker sizes and the marker dictionary (a
+   board that cannot exist is said at once; one printed with OpenCV's older layout is
+   recognised). Its corners are never dragged on the review page (none can be out of
+   order): untick a board you do not trust. The ChArUco route follows Argus (Jackson et al.
+   2016), adapted with its authors' permission. Print it, film it with that camera at the **same
    picture size** as its videos (another size is refused, naming both; a camera
    filmed on its side or upside down records the same size, its video only plays
    turned: film the board with the camera held normally and the profile is turned
@@ -212,6 +223,27 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    lengths from the checkerboards, with only some it refines the focal lengths
    from the wand (and, with *lens distortion* ticked, fits the distortion of the
    cameras without a profile).
+   **3D → Calibrate → Calibrate Cameras with a ChArUco Board…** — one printed ChArUco
+   board filmed by **every camera at once** gives each camera's lens (focal length,
+   centre, distortion) **and** where the cameras are; or choose *Lenses only*, or *Camera
+   positions only* with the lens profiles the cameras have. Set the offsets first (3D →
+   Sync); move the board slowly through the animal's space, tilted, into each picture's
+   corners. *Find the board* looks at 50 instants (Argus's choice; more finds more) and says
+   per camera how many boards it saw and how many are good enough for its lens (15+ is good),
+   and how many instants place the cameras (30+ is good); a fractional offset is handled by
+   interpolating the corners between a camera's two frames. *Calibrate now* fits each lens
+   on that camera's own boards (centre fitted, fisheye model offered), then solves the
+   cameras with the board's **long edge as the wand** (its length = the square size typed ×
+   the squares along it: measure it on the print as the hand check) and every other shared
+   corner as an extra point, through the same solver as the wand. **Save for Argus…** writes
+   `camera_profile.txt`, `paired_pts-xypts.csv` and `unpaired_pts-xypts.csv` as Argus's
+   ChArUco script does (raw pixels, y up) to carry on in Argus Wand. The last button says
+   what it does (*Use these lenses and this calibration* …); **one Ctrl+Z** takes back the
+   lenses and the calibration together; the offsets are never changed here (no timing check
+   or refine: they need tracked wand ends). On a synthetic three-camera rig with fractional
+   offsets: focal lengths within 0.25 %, camera spacing within 0.4 %. The route is Argus's
+   (Jackson et al. 2016, *Biology Open*), adapted with its authors' permission — please cite
+   it.
    **3D → Calibrate → Calibrate Cameras with a Wand…** — calibrate inside the app, no
    MATLAB: track the two ends of a wand of known length (**Point ▾ → Ball marker**
    on each ball; the same landmark names in every camera), optionally a dropped
