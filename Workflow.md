@@ -109,15 +109,23 @@ again* (*Not now* asks again next time).
    Track pop-up does not count it and a Fresh run never erases it; with only such
    points selected Track says so and starts nothing (with Every camera / Shift+T,
    a camera that gives them a tracker still tracks them there). **Your clicks are the truth:** a run never changes a frame you
-   placed by hand (◆) — it writes around it; a Moving spot point starts again
-   from your clicks and, when lost with a click further on, is cut there and
-   picked up at that click instead of stopping the run (AllTracker / CoTracker3
-   points keep your clicks but do not restart from them yet). When the points
-   you track already have data after where you start (in any camera of the
-   press), Track asks first, with the counts: **Keep my clicks, replace the
-   rest**, or **Fresh run** (the run ignores your clicks, then everything after
-   the last frame it reached is erased, clicks included; X erases nothing).
-   *Use this every time* = Track ▾ → *When there is data ahead*; F never asks.
+   placed by hand (◆) — it writes around it, and every point starts again from
+   your clicks (an AllTracker / CoTracker3 point in its own tracker from each
+   click on, the points you did not click going on exactly as without the
+   clicks; a Moving spot point inside its run). A point lost with a click further
+   on is cut there and picked up at that click instead of stopping the run; one
+   with no position where you start joins at its first click. The video waits a
+   moment while a point starts again, never goes back; a press that may not fit
+   the graphics card asks first. When the points you track already have data
+   after where you start (in any camera of the press), Track asks first, with
+   the counts: **Keep my clicks, replace the rest**, **Only fill the gaps**
+   (nothing that exists is touched: each empty stretch is tracked from the frame
+   before it - skipped, and named, where the point left the picture or is
+   hidden; the frames between two clicks are left to Fill gaps; only the frames
+   around the gaps are read), or **Fresh run** (the run ignores your clicks,
+   then everything after the last frame it reached is erased, clicks included;
+   X erases nothing). *Use this every time* = Track ▾ → *When there is data
+   ahead*; F never asks.
    Clicks imported with a DLTdv / SLEAP project count as yours (the timeline
    says *imported click*). A frame that fails to read once is read again; if
    the second try works, the notice says "press Track again" instead of
