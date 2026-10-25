@@ -113,8 +113,10 @@ again* (*Not now* asks again next time).
    your clicks (an AllTracker / CoTracker3 point in its own tracker from each
    click on, the points you did not click going on exactly as without the
    clicks; a Moving spot point inside its run). A point lost with a click further
-   on is cut there and picked up at that click instead of stopping the run; one
-   with no position where you start joins at its first click. The video waits a
+   on is cut there and picked up at that click instead of stopping the run (an
+   AllTracker / CoTracker3 point is found lost by Auto-pause: with it off, its
+   track up to your click is the tracker's best guess); one with no position
+   where you start joins at its first click. The video waits a
    moment while a point starts again, never goes back; a press that may not fit
    the graphics card asks first. When the points you track already have data
    after where you start (in any camera of the press), Track asks first, with
