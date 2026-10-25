@@ -105,7 +105,8 @@ again* (*Not now* asks again next time).
    second pass to its own end. A
    pass whose points have no position on this frame is left out and the other
    still runs. **Hand only (no tracker)** (right-click → Tracker, tag **H**): Track
-   never runs that point — its clicks are its data, the status line names it, the
+   never runs that point — its clicks are its data (an animal's head: they anchor
+   its silhouette landmarks on the frames clicked after the start), the status line names it, the
    Track pop-up does not count it and a Fresh run never erases it; with only such
    points selected Track says so and starts nothing (with Every camera / Shift+T,
    a camera that gives them a tracker still tracks them there). **Your clicks are the truth:** a run never changes a frame you
