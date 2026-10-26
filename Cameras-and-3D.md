@@ -438,7 +438,9 @@ high-resolution frame — say three balls on a stick somewhere in a 4K shot —
 the tracker automatically works inside a crop around them, so the model sees
 the objects with several times more detail. It engages only when it clearly
 helps and follows the points by transparently re-seeding when they near the
-crop edge.
+crop edge. With CoTracker3 the crop has the model's own picture shape (4:3)
+wherever the picture leaves room for it, so a long animal is not squashed on
+its way into the model.
 
 **Appearance lock:** right-click a point — either its marker on the video or
 its entry in the LAYERS panel — and choose **"Lock to seed appearance"**. For
