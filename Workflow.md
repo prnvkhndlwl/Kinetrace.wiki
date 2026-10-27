@@ -29,7 +29,7 @@ again* (*Not now* asks again next time).
    robustly fitted center. Regions survive rotation, partial occlusion, and background
    changes far better than a single point (draw the circle to match the
    object, not larger — the tracked points are sampled *inside* it). A region
-   that has turned or shrunk is laid out again as it is *now* when the zoomed
+   that has turned (5° or more) or resized (by more than a tenth) is laid out again as it is *now* when the zoomed
    view moves and when you press Track again on it (while the project stays
    open; after reopening, a resumed Track starts from the outline as drawn).
    **Balls** — wand balls, reflective markers, a dropped ball — get **Point ▾ →
