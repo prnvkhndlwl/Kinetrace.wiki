@@ -28,7 +28,10 @@ again* (*Not now* asks again next time).
    tracked as a cloud of internal points and exported as **one** point — its
    robustly fitted center. Regions survive rotation, partial occlusion, and background
    changes far better than a single point (draw the circle to match the
-   object, not larger — the tracked points are sampled *inside* it).
+   object, not larger — the tracked points are sampled *inside* it). A region
+   that has turned or shrunk is laid out again as it is *now* when the zoomed
+   view moves and when you press Track again on it (while the project stays
+   open; after reopening, a resumed Track starts from the outline as drawn).
    **Balls** — wand balls, reflective markers, a dropped ball — get **Point ▾ →
    Ball marker (SAM circle)** instead: click the ball, and on every frame SAM
    outlines it, a circle is fitted and its centre is the point (balls about
@@ -159,13 +162,20 @@ again* (*Not now* asks again next time).
      click back and returns to its frame. Adding a point (N) stays on its
      frame. Saved with the project; Automatic switches the trackers on again.
 4. **Pause any time**: press **X**, Space, or the Track button (it reads
-   **Pause ■ (X)** during a run). It stops within a fraction of a second. With
+   **Pause ■ (X)** during a run). It stops within a fraction of a second, also
+   while the first Track of a session is still loading its model (nothing is
+   written; the model keeps loading in the background for the next Track). With
    **Auto-pause** on (default), the app also stops *itself* when it loses a
    point (low confidence for 16 frames in a row): it jumps back to the first
    unreliable frame, selects the point, and **cuts that point's track there** —
    what the run wrote for it from that frame on is cleared, so its data ends
    where it stopped being trustworthy (your own clicks there, and the frames
-   you marked hidden, stay). Ordinary occlusion does not trigger it.
+   you marked hidden, stay). Ordinary occlusion does not trigger it. With
+   Auto-pause off a lost point is left **blank from the first frame of the
+   loss** and the run goes on. With **ROI** on it also stops on a point that is
+   **hidden just as the zoomed view has to move** and has been hidden too long
+   to move it from an earlier frame (the message says so); Auto-pause off: that
+   point's track ends there, named at the end.
    A Moving spot that stops ends the run there, and the other points of the
    run keep every frame up to that stop.
    When an animal has *Keep its points on its silhouette* ticked, a landmark of

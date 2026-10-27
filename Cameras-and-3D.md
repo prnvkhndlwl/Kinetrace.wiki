@@ -438,14 +438,18 @@ high-resolution frame — say three balls on a stick somewhere in a 4K shot —
 the tracker automatically works inside a crop around them, so the model sees
 the objects with several times more detail. It engages only when it clearly
 helps and follows the points by transparently re-seeding when they near the
-crop edge. With CoTracker3 the crop has the model's own picture shape (4:3)
+crop edge. The re-seed starts from a recent frame on which every point is in
+view, so a point hidden at that moment is never re-learned from whatever covers
+it; one hidden too long stops the run with a message (Auto-pause off: its track
+ends there and is named at the end). With CoTracker3 the crop has the model's own picture shape (4:3)
 wherever the picture leaves room for it, so a long animal is not squashed on
 its way into the model.
 
 **Appearance lock:** right-click a point — either its marker on the video or
 its entry in the LAYERS panel — and choose **"Lock to seed appearance"**. For
-a distinct, rigid feature this snaps the track back whenever the point's
-original appearance is found nearby, catching slow drift. Off by default
+a distinct, rigid feature this snaps the track back when the point's original
+appearance is found **more than about 1 px** from the track, catching slow drift;
+where the two agree the tracker's own, more precise position is kept. Off by default
 because it changes the plain "track the placed location" semantics. It
 applies to **plain points only**: a circled region doesn't need it (its
 center is already stabilized by the member fit), so the menu shows it
