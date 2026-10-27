@@ -164,7 +164,8 @@ again* (*Not now* asks again next time).
    point (low confidence for 16 frames in a row): it jumps back to the first
    unreliable frame, selects the point, and **cuts that point's track there** —
    what the run wrote for it from that frame on is cleared, so its data ends
-   where it stopped being trustworthy. Ordinary occlusion does not trigger it.
+   where it stopped being trustworthy (your own clicks there, and the frames
+   you marked hidden, stay). Ordinary occlusion does not trigger it.
    A Moving spot that stops ends the run there, and the other points of the
    run keep every frame up to that stop.
    When an animal has *Keep its points on its silhouette* ticked, a landmark of

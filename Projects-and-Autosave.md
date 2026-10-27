@@ -19,7 +19,8 @@
   files inside the project folder (a spreadsheet made from a table, a note) are
   never removed, hidden files (`.DS_Store`, a Mac's `._…` files) are ignored,
   a file in `.history/` open in another program does not block a save, renaming
-  a landmark in capital letters only (`snout` → `Snout`) keeps its data, and
+  a landmark in capital letters only (`snout` → `Snout`) keeps its data (also
+  when that save fails or is cut short), and
   after a failed first save the same name can be used again. If only the tidying
   after a save fails, the notice reads *Saved. Not everything could be tidied
   up: …* — the save itself is complete and the next save tries again.
@@ -76,7 +77,11 @@
   time the project opens (the copy in `.cache/` is used only while the CSV is
   unchanged); a file it cannot read is named in the message, with the row for a
   table. A project that stores no video path for a camera asks you to locate
-  the video.
+  the video. Two hand edits open with a notice instead of a refusal: a
+  landmark whose CSV is **missing** opens empty, and Save writes no empty file
+  in its place until the landmark has data again (so a file a sync folder is
+  still bringing back is never replaced); a **note or event outside the video**
+  is named by its row and kept exactly as it is.
 - **One file to send:** **File → Export → Project as One File…** writes the whole
   project as one `.kinetrace` file (a zip of the same files) to e-mail or
   archive; File → Open Project opens it. A project saved before 2026-09-29 is
@@ -109,7 +114,9 @@
   where you left it anyway.
 - **Opening another video or project** (Open Video, Open Project, Open Folder of
   Videos, Recover Unsaved Work) with unsaved changes asks the same Save / Discard /
-  Cancel first; Cancel opens nothing.
+  Cancel first; Cancel opens nothing. Discard drops the unsaved work only once
+  the new project has opened: one that cannot be read leaves your work, and its
+  recovery copy, as they were.
 - A Save that fails (a full disk, a CSV open in Excel) says so, undoes itself
   and leaves the previous save as it was; your work stays in the program and in
   its recovery copy — use **File → Save Project As…** to save somewhere else.
