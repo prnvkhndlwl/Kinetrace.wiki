@@ -96,8 +96,9 @@ and keep them in sync.
    file with `pt1_cam1_X, pt1_cam1_Y, pt1_cam2_X, …` columns, matching
    landmarks **by name** across cameras — the input DLTdv / Argus / a
    triangulation script expects. **Row k is frame k of the reference (first)
-   camera, counting from 0**; the other cameras are sampled at the same instant
-   through their offsets, and `NaN` fills every cell a camera has no data for.
+   camera, counting from 0**; the other cameras are read at their nearest whole
+   frame through their offsets (DLTdv works in whole frames; the sidecar gives each
+   camera's offset and rate), and `NaN` fills every cell a camera has no data for.
    Pixels are DLTdv8's: top-left origin, first pixel = 1. The
    `*_pointnames.csv` sidecar names the points, the convention, the rows and
    which video is cam1, cam2, …. The shared point list keeps the names equal in
@@ -161,7 +162,9 @@ other cameras of the same model, lens, zoom and recording mode.
 lens, zoom and recording mode need only one checkerboard: the lens wizard's last
 page offers *Also use it for the other cameras with … pictures*, and the wand
 wizard's Cameras page has **Use for all** on each camera's lens row (a camera
-with a different profile of its own is replaced only after a yes). Units of one
+with a different profile of its own is replaced only after a yes). The lens rows
+change nothing until *Use this calibration*: Cancel leaves every lens as it was,
+and one Ctrl+Z after Finish takes the lenses back with the calibration. Units of one
 model still differ slightly, so the wand fine-tunes the focal length of every
 camera sharing a profile. On a test rig that made a shared profile as accurate
 as one per camera (0.34 % camera spacing error against 2.1 % with the focal
@@ -214,7 +217,8 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    choose that video on the wizard's second page. The wizard finds the board,
    fits the lens (standard or fisheye model, chosen automatically: *auto* fits
    both to the same boards and says when it leaves the fisheye out because it
-   runs away at the edges), shows a verdict with reasons and a before/after picture, and **Attach to …** gives
+   runs away at the edges; a standard model that folds back inside the picture
+   counts as running away too, and no 3D point is made past the fold), shows a verdict with reasons and a before/after picture, and **Attach to …** gives
    the profile to the camera; *I already have a lens file…* takes a
    `.klens.json` or an Argus / DLTdv profile instead and skips to the last page.
    The wand wizard's Cameras page opens the same wizard per camera
@@ -315,7 +319,9 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    local-weighted-mean map stored in the file and used exactly; a lens made another
    way uses that map, approximately, and says so), or OpenCV-style cameras
    (a K matrix per camera plus R/t, as JSON or text; also an OpenCV `.yml` /
-   `.yaml` / `.xml` / `.json` camera file). Map file columns to
+   `.yaml` / `.xml` / `.json` camera file). An import is one Ctrl+Z (the earlier
+   calibration comes back); a DLTdv column of zeros (a video it did not calibrate)
+   comes in as *not calibrated*. Map file columns to
    cameras (by picture size where the file records it) and state the pixel
    convention: a `dltCoefs.csv` or an easyWand file does not say, so the choice
    starts empty and OK waits for it (DLTdv8 / easyWand count from 1, y down —
@@ -336,8 +342,12 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    Cancel; when the landmarks do not move enough in the window to time anything,
    the verdict reads *flat: the landmarks do not move enough to time it* and it
    advises against applying. Each camera is judged on the landmarks it shares
-   with the others (fewer than 30: at most *weak*). Whole-frame alignment by eye
-   first, this afterwards. On the wand recording itself use **Refine offsets with
+   with the others (fewer than 30: at most *weak*). Each camera is searched over
+   ±1 of its own frames, or ±its rate ratio (a 240 fps camera in a 120 fps rig:
+   ±2, as far as motion sync can leave it). The search never scores an offset on
+   fewer cells than it chose (it stops where a camera's data runs out), and its
+   robust pass blames one camera for a bad cell only when that camera clearly is
+   the one. Whole-frame alignment by eye or sync first, this afterwards. On the wand recording itself use **Refine offsets with
    the wand** instead: it calibrates again at every step.
 8. **3D → Reconstruct 3D Landmarks** (Ctrl+3) — every landmark seen by ≥ 2
    cameras at an instant is triangulated (linear DLT), with DLTdv's residual
@@ -350,7 +360,9 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    until Ctrl+3, which still recomputes everything with its verdict. At
    fractional offsets an instant reads each camera's two neighbouring frames, so
    one lone click gives no 3D point there: click the next frame too. The **3D
-   view** (**3D → Show 3D View**, Ctrl+5) opens and follows the playhead: one
+   view** (**3D → Show 3D View**, Ctrl+5) opens and follows the playhead (a
+   mirrored easyWand / DLTdv world is drawn as the room looks, and its top line says
+   so): one
    soft colour per landmark, a yellow / red ring for an ok / poor point, a
    **Grid** box on round ticks around the whole result (floor and back walls
    that swap as you orbit, numbered in the calibration's unit), a **Trail**
@@ -423,7 +435,10 @@ With timecode in every camera, Sync Cameras starts its search from the start tim
    "origin", "+X", "+Y"; the choice is saved with the project. A volume carved earlier is cleared (carve again), and the
    calibration and 3D points should be exported again. **Ctrl+E → 3D landmarks**
    writes the xyz CSV + residual sidecar, **Ctrl+E → 3D kinematics** smoothed
-   velocities and accelerations. Exported 3D points are always in the same world as exported cameras. A
+   velocities and accelerations. Exported 3D points are always in the same world as exported cameras
+   (DLTdv xyzpts with the dltCoefs.csv: the calibration's own world). A camera's own
+   error cannot always name the camera that is wrong: a camera that alone pins a
+   direction (two cameras side by side, one from the side) absorbs its own slip. A
    DLTdv xyzpts file keeps frames with no 3D position as empty frames, so later
    frames stay on their own rows. Calibration, offsets and 3D live in the
    project. Most 3D entries stay clickable with one camera or no calibration

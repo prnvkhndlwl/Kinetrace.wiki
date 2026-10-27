@@ -34,7 +34,9 @@ same way); and DLTdv's own lens correction is not an OpenCV model, so one is
 fitted to it and its largest error is named. **3D → Set World Axes…** (an origin
 and +X / +Y from three landmarks, +Z by the right-hand rule) gives such a
 calibration a right-handed world, so nothing is mirrored on export. Exported 3D
-points are always in the same world as the exported cameras. A DLTdv export
+points are always in the same world as the exported cameras: the dltCoefs.csv is
+not mirrored (a DLT can hold a mirrored world), so DLTdv xyzpts stay in the
+calibration's own world with it, exactly as DLTdv writes them. A DLTdv export
 (xypts or xyzpts) is only the points file and its quoted `_pointnames.csv`. Otherwise the exported cameras
 agree with Kinetrace's to about a thousandth of a pixel.
 

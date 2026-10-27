@@ -42,7 +42,8 @@ In a multi-camera project the suggested file names carry the camera's name
 (`myproject_cam2_tracks.csv`, `…_overlay.mp4`), so one camera's files never
 overwrite another's. 3D points are always exported in the same world as the
 cameras of **File → Export → Calibration…** (and **3D → Set World Axes…** lets you
-choose that world). **File → Export → Overlay Video…** writes an MP4 that plays at
+choose that world): DLTdv xyzpts pair with the dltCoefs.csv (the calibration's own
+world), the Anipose / Kinetrace points with the K + R/t camera files. **File → Export → Overlay Video…** writes an MP4 that plays at
 the video file's own frame rate, or at the **Speed** you choose against real time
 (2x, 4x, 5x, 10x, 20x slower or any factor; a high-speed clip can also be sped up
 to real time, skipping frames evenly). The video says how much it is slowed down
