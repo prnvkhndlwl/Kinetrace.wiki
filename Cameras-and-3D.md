@@ -481,7 +481,11 @@ colour-coded. **Click a board** to open the full-resolution frame and drag a
 corner onto where it belongs — the drop is `cornerSubPix`-refined, so a rough
 drag still lands sub-pixel. **Tick or untick any image** to choose what the fit
 uses, with *Best spread* / *All* / *None* / *Drop the worst* as shortcuts (*All* fits every
-ticked board). The board size is locked while the scan runs, holding the board
+ticked board). A board that reads **poor: corners merged** had two neighbouring corners
+found on one spot (squares only a few pixels wide, near a fisheye picture's edge, are
+smaller than the corner search): its corners are several pixels wrong, so *Best spread*
+and *Drop the worst* always leave it out, while *All* or your own tick still use it; the
+tooltip names the two corners. The board size is locked while the scan runs, holding the board
 still counts as one pose (distinct poses are what make a view count), the lens
 verdicts' pixel limits use the picture's longer side (a portrait video is judged
 like a landscape one), and the printable board saves into folders with accented
