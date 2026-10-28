@@ -131,7 +131,8 @@ by its **title bar** onto another to move it there — only the screen changes,
 the cameras keep their numbers; right-click a title bar to hide it or put the
 views back in camera order. The choice is kept with the project. The timeline
 always shows the **working** camera (outlined in blue); where only another
-camera has a body part, its row shows a thin line (hover it: which cameras),
+camera has a body part (on the frame that camera's view shows), its row shows a
+thin line (hover it: which cameras),
 so a point tracked in another view never looks lost. Cameras may run at
 *different frame rates and resolutions*: a camera at twice the reference rate is
 marked **×2** in the panel, steps two of its frames per reference frame, and
