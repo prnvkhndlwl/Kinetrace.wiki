@@ -46,6 +46,8 @@
   keep the videos beside the project folder, or put them in its `videos/`
   folder. A video that is not found where it was is looked for by name in the
   project folder, its `videos/` folder and beside it; only then does the app ask.
+  A camera that is still not found is left out of that session only: Save asks for a new name, and *Save As*
+  onto that same project asks first, naming the cameras it would drop.
 - **The same picture at every frame number, on every computer.** Each OS brings
   its own video decoder, and phone / action-camera files (edit lists, late
   starts) have been numbered differently by different versions — with the same
@@ -96,7 +98,9 @@
   your project. If the app or the machine dies, you lose at most 30 seconds:
   reopening the project (or, if it was never saved, the video) offers the
   unsaved work — opening just one camera's video of an unsaved multi-camera
-  session brings back every camera, each on its own video. At start-up a notice says when unsaved work is waiting:
+  session brings back every camera, each on its own video; with a calibration, the 3D landmarks of restored
+  work are made again once as it opens (the copy may have been kept mid-run). At start-up a notice says when
+  unsaved work is waiting:
   click it (or **File → Recover Unsaved Work…**) for the list.
 - The recovery copy is found by the project itself, so **moving or renaming the
   project folder does not lose it**. Unsaved work from another copy of the same

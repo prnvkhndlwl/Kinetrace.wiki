@@ -128,7 +128,7 @@ again* (*Not now* asks again next time).
    (nothing that exists is touched: each empty stretch is tracked from the frame
    before it - skipped, and named, where the point left the picture or is
    hidden; the frames between two clicks are left to Fill gaps; only the frames
-   around the gaps are read), or **Fresh run** (the run ignores your clicks,
+   around the gaps are read; Ctrl+S meanwhile saves once the last gap is done), or **Fresh run** (the run ignores your clicks,
    then everything after the last frame it reached is erased, clicks included;
    X erases nothing). *Use this every time* = Track ▾ → *When there is data
    ahead*; F never asks.

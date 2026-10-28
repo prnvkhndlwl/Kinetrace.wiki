@@ -49,7 +49,7 @@ know which way the subject faces: it uses the nose and toes where seen, else the
 way the person usually faces over the clip, and is left blank where even that is
 unclear.
 
-**Side-by-side view** (**Ctrl+6**) — the footage with the skeleton on it
+**Side-by-side view** (**Ctrl+6**, greyed out until a run has made a pose) — the footage with the skeleton on it
 (left green, right orange, so a swapped leg is obvious), the pose on its own
 (orbitable when the backend gives 3D), and the joint angles against time with a
 playhead; the **Plot angles** menu chooses which are drawn (a group — arms, legs,
