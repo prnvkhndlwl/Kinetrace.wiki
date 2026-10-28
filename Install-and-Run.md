@@ -320,7 +320,8 @@ Your projects and exports are not touched by any of this.
 
 **Help → Check for Updates…** asks GitHub for the newest version (one request;
 nothing about you is sent, and nothing is checked unless you ask), shows what is
-new, and **Update now** installs it. When you have not checked for 30 days, a
+new, and **Update now** installs it (**Restart now** starts the new version; **Later**
+keeps the one you are running until you next start Kinetrace). When you have not checked for 30 days, a
 note at start says so (click it to check; it comes back at most once a week
 until you do); that reminder only counts days, it never goes online. A folder
 made with `git clone` is updated with git: on a Mac whose Command Line Tools
