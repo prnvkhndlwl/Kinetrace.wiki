@@ -57,7 +57,10 @@ instant shows a dark tile saying so); the picture fits 4K.
 
 Coordinates are pixels in the native video resolution, x right, y down, with
 the centre of the top-left pixel at (0, 0) (OpenCV's convention — your clicks
-are stored that way too); only the DLTdv exports add 1. A cell marked hidden
+are stored that way too); only the DLTdv exports add 1. The picture's outer
+edges are at -0.5 and width - 0.5, so a point on the outer half of the first
+column or row can read slightly below 0 (for example x = -0.3: still on the
+first pixel; DLTdv's 0.7). A cell marked hidden
 (Shift+X) exports blank, like an untracked one.
 `visible = 0` means the model believes the point is occluded on that frame
 (its position is still predicted). Silhouette-derived landmarks have data

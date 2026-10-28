@@ -112,6 +112,10 @@ writes them into the project's `exports/` folder at every save.
 | DLTdv8, easyWand, MATLAB | 1 | down |
 | older DLTdv, Argus Clicker | 1 | **up** from the bottom edge |
 
+In Kinetrace a pixel's centre is a whole number, so the picture runs from -0.5 to width - 0.5: a point on the
+left half of the first column is stored as, say, x = -0.3 (inside the picture, on pixel 0), and one at
+width - 0.3 is outside. An imported file is read the same way.
+
 A calibration is converted to Kinetrace's own pixels once, when it is imported. The dltCoefs.csv and
 MATLAB exports are in DLTdv8's convention (first pixel 1, y down), whatever the imported file used: a
 file counted from the bottom edge comes back top-left. A `dltCoefs.csv` or easyWand file does not say
