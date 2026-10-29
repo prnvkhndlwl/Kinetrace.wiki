@@ -84,7 +84,7 @@ again* (*Not now* asks again next time).
    accumulate drift along a uniform body — measured on a real lizard clip it keeps
    head and hip on the animal for 270 frames where CoTracker3 slides off, and it
    halves the error on a small textured feature. CoTracker3 is about twice as
-   fast and slightly sharper on high-contrast markers (0.74 px at 4K after
+   fast and slightly sharper on high-contrast markers (0.75 px at 4K after
    refinement). Both get the same silhouette constraint and sub-pixel refinement.
    **Only what is selected in LAYERS is tracked**: a point row is that point,
    an animal row is its silhouette only (Ctrl+click its points to track them
