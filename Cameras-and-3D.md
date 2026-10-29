@@ -60,8 +60,9 @@ and keep them in sync.
    and scrub it to the moment, click each other camera and scrub it to the same
    moment, then press **Align all cameras to their current visible frame** above
    the list. Example: camera 1 shows the flash at its frame 600 and camera 5 at
-   its frame 540, so camera 5's offset becomes −60. A camera you did not click
-   keeps its offset (the status bar names it); Ctrl+Z undoes the press. The panel
+   its frame 540, so camera 5's offset becomes −60. A camera counts as parked only
+   once you have moved it: one you never clicked, or only looked at, keeps its offset,
+   a measured sub-frame one too (the status bar names it); Ctrl+Z undoes the press. The panel
    then tells you the **overlap** — the frames for which every camera has a
    picture.
 3. **Work one camera at a time.** The camera you track is the one selected in the
