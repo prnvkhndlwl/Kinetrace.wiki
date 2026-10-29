@@ -6,8 +6,9 @@ second stage at native resolution — a gated Lucas-Kanade refinement seeded
 from the model's own prediction, chained from your exact seed click and
 re-anchored to the model every frame (it can never drift more than a few
 pixels from the model's track). Measured result on 4K ground truth:
-**≈0.7 px mean / 1.8 px max**. At ≤720p the model is already at native scale
-and refinement automatically stays out of the way. ROI zoom attacks the same
+**≈0.7 px mean / 1.8 px max**. On a small video (long side 768 px or less,
+say 640×480) the model is already at native scale and refinement
+automatically stays out of the way; 720p and up are refined. ROI zoom attacks the same
 root cause from the other side: inside a crop, small objects reach the model
 at several times the detail, which is what makes tracking robust to
 background changes around them.

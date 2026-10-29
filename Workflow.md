@@ -118,8 +118,9 @@ again* (*Not now* asks again next time).
    click on, the points you did not click going on exactly as without the
    clicks; a Moving spot point inside its run). A point lost with a click further
    on is cut there and picked up at that click instead of stopping the run (an
-   AllTracker / CoTracker3 point is found lost by Auto-pause: with it off, its
-   track up to your click is the tracker's best guess); one with no position
+   AllTracker / CoTracker3 point is found lost by Auto-pause: with it off, a
+   stretch the tracker calls out of sight and unsure for 16 frames is left
+   blank, and a merely unsure one keeps the tracker's best guess, red); one with no position
    where you start joins at its first click. The video waits a
    moment while a point starts again, never goes back; a press that may not fit
    the graphics card asks first. When the points you track already have data
@@ -171,8 +172,9 @@ again* (*Not now* asks again next time).
    what the run wrote for it from that frame on is cleared, so its data ends
    where it stopped being trustworthy (your own clicks there, and the frames
    you marked hidden, stay). Ordinary occlusion does not trigger it. With
-   Auto-pause off a lost point is left **blank from the first frame of the
-   loss** and the run goes on. With **ROI** on it also stops on a point that is
+   Auto-pause off the run goes on: a point the tracker calls out of sight and
+   unsure for 16 frames is left **blank from the first of those frames**, and
+   a merely unsure stretch keeps its positions, drawn red. With **ROI** on it also stops on a point that is
    **hidden just as the zoomed view has to move** and has been hidden too long
    to move it from an earlier frame (the message says so); Auto-pause off: that
    point's track ends there, named at the end.

@@ -35,8 +35,8 @@
 | F / B | Frame forward / back (in semi-automatic mode, F *tracks* one frame forward; in Manual mode a click also moves on, Track ▾ → After a click) |
 | Shift+F / Shift+B | Jump forward / back by the *step* size (toolbar spinner) |
 | H | Pan tool — a tool for looking: a click or right click on a marker edits nothing while it is on (middle-drag always pans). H or Esc ends it; so does picking Point (N) or Segment (S): only one of Pan / Point / Segment is on at a time |
-| = / − (or the keypad's +) | Zoom the video in / out around the pointer (also the zoom buttons in the picture's lower-right corner; + too, on a keyboard where it needs no Shift) |
-| Shift+= / Shift+− | Zoom the timeline's time axis (on a US keyboard + is Shift+=, so it zooms the timeline too; also Ctrl+wheel over it, or the three magnifier buttons in the timeline's top-left corner) |
+| = / + / − without Shift (or the keypad's + / −) | Zoom the video in / out around the pointer (also the zoom buttons in the picture's lower-right corner) |
+| = / + / − with Shift | Zoom the timeline's time axis (a key that needs Shift counts: + on a US keyboard, = on a German one; also Ctrl+wheel over it, or the three magnifier buttons in the timeline's top-left corner) |
 | ← / → (Shift: ±step) | Step frames |
 | Home / End | First / last frame |
 | E | Mark event start / end at the current frame |
