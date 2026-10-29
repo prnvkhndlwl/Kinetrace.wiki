@@ -18,9 +18,11 @@ kinetrace/          the application (calib.py / hull.py / view3d.py = the 3D lay
                         spots.py / pointtest.py = the Moving spot point model and the
                         test that picks a point model from the user's clicks;
                         appicon.py = the app icon, drawn in code: a viewfinder, three tracked trails)
-.github/workflows/      install-check.yml (install on every OS, by hand) and release.yml
-                        (publishes a release when APP_VERSION changes on main)
-docs/                   the user manual (also in the app, F1) and the developer handbook
+.github/workflows/      install-check.yml (install on every OS, by hand), pr-check.yml (every pull
+                        request: install on Ubuntu and Windows and run the suites that need no GPU)
+                        and release.yml (publishes a release when APP_VERSION changes on main)
+docs/                   the user manual (also in the app, F1), the file format (FORMAT.md) and
+                        the install guide (INSTALL.md)
 tests/                  verification suites and audit tools (tests/out/ is scratch)
 tools/                  developer tools (a decode benchmark)
 make_test_video.py      synthetic test videos with ground truth
@@ -32,6 +34,10 @@ created on your computer (never in the repository):
   models/               the point, segmentation and body models
   skeletons/            your own skeleton templates (JSON)
   logs/                 the error log (kinetrace.log, kinetrace-crash.log; Help -> Error Report)
+  recovery/             unsaved-work recovery copies (File -> Recover Unsaved Work...)
+  demo/                 the tour's demo video (Help -> Take the Interface Tour)
+  settings.ini          your settings and recent projects
+  Kinetrace.app         on a Mac, the app the launcher makes (kinetrace/macapp.py)
   .kinetrace-release.json   the files the installed release put here (a ZIP install, after an update)
 ```
 

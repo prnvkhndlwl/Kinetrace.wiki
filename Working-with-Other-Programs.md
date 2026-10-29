@@ -81,7 +81,8 @@ python -m kinetrace.convert previous PROJECT                       (back one sav
 `tracks --camera K` refuses an all-cameras file for K above 1 (its rows are
 frames of the reference camera: use `import`, which maps them through the
 project's offsets); `points3d --calibration` writes the 3D points in the same
-world as the cameras `calibration` exports from that file. The output format
+world as the cameras `calibration` exports from that file (`--to dltdv`: the
+world of its dltCoefs.csv, as DLTdv's own xyzpts are). The output format
 follows `--to`, or else the output's name (`.toml`,
 `.yml`, `.mat`, `.kinetrace` …). A `dltCoefs.csv` records no picture sizes:
 give `--size` once for all cameras or once per camera. `import` writes the

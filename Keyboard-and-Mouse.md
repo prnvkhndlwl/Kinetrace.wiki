@@ -10,7 +10,7 @@
 | Alt+click | With a calibration: where this spot can be in the other cameras (nothing is edited; Esc clears it) |
 | Shift+< / Shift+> | First / last frame the selected point has data on; with nothing selected, the silhouette's first / last frame |
 | , / . | Previous / next hand-placed frame of the selected point |
-| T / Track | Track ONLY what is selected in LAYERS: a point row = that point, an animal row = its silhouette only (Ctrl+click its points to track both; nothing selected = nothing tracked). A point selected alone never runs the silhouette; if its animal has *Keep its points on its silhouette* ticked, it is held on the silhouette saved by an earlier run (free on frames without one). Landmarks derived from the silhouette fill in whenever the animal's row is tracked. The button says what it covers (*Track · 3 points + silhouette ▶*). The selection is saved with the project |
+| T / Track | Start tracking / pause (semi-automatic mode: one step; Manual mode: nothing is tracked, T says so); with Track ▾ → Every camera, in each camera that has the points. It tracks ONLY what is selected in LAYERS: a point row = that point, an animal row = its silhouette only (Ctrl+click its points to track both; nothing selected = nothing tracked). A point selected alone never runs the silhouette; if its animal has *Keep its points on its silhouette* ticked, it is held on the silhouette saved by an earlier run (free on frames without one). Landmarks derived from the silhouette fill in whenever the animal's row is tracked. The button says what it covers (*Track · 3 points + silhouette ▶*). The selection is saved with the project |
 | Ctrl+A | Select everything to track: every animal and every point (Edit → Select Everything to Track) |
 | click / Ctrl+click / Shift+click (LAYERS) | Select only that row / add a row / add a range — like a list of files |
 | several selected + right click (LAYERS) / hold right on one of their markers | One menu for all of them: track these, clear here / in the window / whole tracks, delete, hidden here, show / hide, Tracker, fill gaps, Move to (another animal / Scene), and for two points of one animal *Connect them with a bone* (+ an animal's silhouette when its row is selected); a short right click on one of their markers clears all of them on this frame |
@@ -28,16 +28,15 @@
 | Keep its points on its silhouette (animal menu, off by default) | Its points tracked by appearance stay on its silhouette: a point a few pixels outside is nudged back; a landmark that really leaves it **stops the run at that frame** (its track ends on the frame before). Right-click a point → *May leave its silhouette (free point)* to exempt it; Scene points are never held |
 | two points of one animal → right-click | *Connect them with a bone* (again: *Remove the bone between them*); bones are drawn on the video and in the 3D view |
 | Segment ▾ | Pick the segmentation model (SAM 3 / SAM 2.1), with each entry's weight status; last entry opens Settings |
-| Ctrl+, | Settings: segmentation model (SAM 3 / SAM 2.1), Hugging Face token, mask opacity — also the last entry of the **Segment ▾** dropdown |
-| T | Start tracking / pause (semi-automatic mode: one step; Manual mode: nothing is tracked, T says so); with Track ▾ → Every camera, in each camera that has the points |
+| Ctrl+, | Settings: your name (Annotator), segmentation model (SAM 3 / SAM 2.1), Hugging Face token, mask opacity — also the last entry of the **Segment ▾** dropdown |
 | Shift+T | Several cameras: this run in every camera that has the points here, all at the same time (X stops them all; one Ctrl+Z undoes all) |
 | Space | Play / pause preview — pauses tracking while a run is live |
 | X | Pause tracking |
 | F / B | Frame forward / back (in semi-automatic mode, F *tracks* one frame forward; in Manual mode a click also moves on, Track ▾ → After a click) |
 | Shift+F / Shift+B | Jump forward / back by the *step* size (toolbar spinner) |
 | H | Pan tool — a tool for looking: a click or right click on a marker edits nothing while it is on (middle-drag always pans). H or Esc ends it; so does picking Point (N) or Segment (S): only one of Pan / Point / Segment is on at a time |
-| + / − (or =) | Zoom the video in / out around the pointer (also the zoom buttons in the picture's lower-right corner) |
-| Shift+ + / Shift+ − | Zoom the timeline's time axis (also Ctrl+wheel over it, or the three magnifier buttons in the timeline's top-left corner) |
+| = / − (or the keypad's +) | Zoom the video in / out around the pointer (also the zoom buttons in the picture's lower-right corner; + too, on a keyboard where it needs no Shift) |
+| Shift+= / Shift+− | Zoom the timeline's time axis (on a US keyboard + is Shift+=, so it zooms the timeline too; also Ctrl+wheel over it, or the three magnifier buttons in the timeline's top-left corner) |
 | ← / → (Shift: ±step) | Step frames |
 | Home / End | First / last frame |
 | E | Mark event start / end at the current frame |

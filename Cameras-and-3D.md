@@ -29,9 +29,10 @@ and keep them in sync.
    chosen in one camera is given to the others, and a camera added later gets the
    whole list. Switching cameras keeps the selected point selected. Up to 15
    cameras. Adding a
-   camera to a calibrated project keeps the calibration, but 3D needs every
-   camera calibrated: calibrate again with all of them, or remove the new one
-   with its **×** to get 3D back.
+   camera to a calibrated project keeps the calibration, and 3D goes on with
+   the calibrated cameras (two are enough), leaving the new one out and saying
+   so. To bring it in, track the wand in it and calibrate again, or import a
+   calibration that includes it.
 2. **Line them up.** The **first camera you load is the reference** — its offset
    is always 0 and is not editable. Every other camera carries a **frame
    offset**: *the frame this camera shows when the reference is at its frame
