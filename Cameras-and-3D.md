@@ -50,13 +50,18 @@ and keep them in sync.
    exactly the window you ask for — so park the playhead near the clap first;
    Cancel stops a running search at once (also while sound is being read), and a
    silent track or a file that could not be read is named as such per camera;
-   then press **Apply the ticked offsets**. The manual way (the reference camera's offset box and ◂ ▸ are greyed out: it is
+   then press **Apply the ticked offsets**. The manual way (the reference camera's offset box and its ▲▼ are greyed out: it is
    the clock): scrub to something every camera saw — a flash, a
-   clap, the first contact — then nudge that camera's offset with **◂ ▸**
-   (or type it) until the same moment is on screen in both views, or press
-   **Align here** to take what you are looking at as the match (on the
-   reference camera's row it retimes the camera you are working in, since
-   the reference is the clock and never moves). The panel
+   clap, the first contact — then step that camera's offset with the box's
+   **▲** (one frame later) / **▼** (earlier), or type it, until the same moment
+   is on screen in both views. Only that camera's picture moves, also when it is
+   the camera you are working in (the playhead moves with it). Or line every
+   camera up in one press: untick **Sync all** (Active view only), click camera 1
+   and scrub it to the moment, click each other camera and scrub it to the same
+   moment, then press **Align all cameras to their current visible frame** above
+   the list. Example: camera 1 shows the flash at its frame 600 and camera 5 at
+   its frame 540, so camera 5's offset becomes −60. A camera you did not click
+   keeps its offset (the status bar names it); Ctrl+Z undoes the press. The panel
    then tells you the **overlap** — the frames for which every camera has a
    picture.
 3. **Work one camera at a time.** The camera you track is the one selected in the
@@ -122,7 +127,7 @@ they come from the other cameras' tracks) or
 decoding, which gives scrubbing the whole disk back; **M** again puts every camera
 back in the same order and sizes, hidden ones still hidden). With many cameras, choose which are on
 screen: each camera is ONE line in CAMERAS (its number, name and offset; **▶**
-opens its controls — Align here, the offset box, frame rate, remove) with an
+opens its controls — the offset box, frame rate, remove) with an
 **eye** that shows / hides its view (a hidden camera is not decoded; its tracks
 still count for 3D and the guides; **Show all** brings them back). With
 **Track ▾ → Every camera**, a hidden camera is **tracked too, without being
