@@ -18,8 +18,8 @@
   video could not be decoded") and keeps everything before it; scrubbing onto
   it shows a blank frame and says so (Shift+C retries).
 - Tracking speed depends on the point model and the picture size (measured on
-  an NVIDIA GPU with refinement: ≈40 fps at 1080p with CoTracker3; at 4K ≈14 fps
-  with AllTracker, the default, and 32–42 fps with CoTracker3). A full 40k-frame
+  an NVIDIA GPU with refinement: ≈40 fps at 1080p with CoTracker3; at 4K ≈13 fps
+  with AllTracker, the default, and ≈23 fps with CoTracker3). A full 40k-frame
   4K pass with AllTracker is roughly an hour — pause/resume and autosave make
   that practical.
 - **Without an NVIDIA GPU** (a PC with no graphics card, or a Mac, which uses its
