@@ -73,7 +73,7 @@ and keep them in sync.
    another camera's picture only switches to it; with **N** (Point) armed the click
    switches **and places the point there** in one go. A switch puts the segment
    tool down and drops a half-marked event (they belong to the camera you left),
-   while the toggles — Follow, Auto-pause, ROI, Mask, the point model — stay as
+   while the toggles — Follow, Auto-pause, ROI, the point model — stay as
    you set them. Every camera has the same list of points, in the same order;
    **＋ Point** above the LAYERS tree makes one with no position yet in every
    camera, ready to be clicked in each. **Track ▾ → Every camera** (or
